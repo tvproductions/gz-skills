@@ -6,7 +6,9 @@ fleet updates.
 
 ## Unreleased
 
-- Candidate **0.15.0** retires the publisher Python package, snapshot CLI,
+## 0.15.0 - 2026-11-28
+
+- Bundle **0.15.0** retires the publisher Python package, snapshot CLI,
   bundled scripts and Python tests. Native Codex, Claude Code and OpenCode 2.x
   plugins share the catalog. The publisher gate uses `gzlite catalog check`
   and the retained adapter test.
