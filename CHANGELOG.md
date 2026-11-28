@@ -6,6 +6,17 @@ fleet updates.
 
 ## Unreleased
 
+- Candidate **0.15.0** retires the publisher Python package, snapshot CLI,
+  bundled scripts and Python tests. Native Codex, Claude Code and OpenCode 2.x
+  plugins share the catalog. The publisher gate uses `gzlite catalog check`
+  and the retained adapter test.
+- Router 0.7.0 → 0.8.0 routes portability and idiomatic refactoring to their
+  new canonical IDs. Update saved invocations. Tier adopters preview
+  `gzlite freshen` or `gzlite migrate` against a published tier revision.
+  For project-owned vendoring, use `gzlite vendor` and
+  [reconcile renamed lock entries](docs/provenance.md) before applying updates.
+  Native subscribers update the project-scoped release selection after publication.
+
 - `gzs-project-setup` 0.5.0 replaces its bundled Python helper with the tier's
   `project-settings` command and adds a manual fallback. Existing two-field
   settings remain valid. Python setup guidance is now a separate reference,

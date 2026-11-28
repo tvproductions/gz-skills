@@ -3,9 +3,9 @@
 ## Authority
 
 The operator designated
-[GZ Starter](https://github.com/tvproductions/gz-starter)
+[GZ Lite](https://github.com/tvproductions/gzlite)
 as the authoritative shared engineering and release policy alignment source.
-Its [versioning policy](https://github.com/tvproductions/gz-starter/blob/main/docs/versioning.md)
+Its [versioning policy](https://github.com/tvproductions/gzlite/blob/main/docs/versioning.md)
 owns SemVer classification, 0.x treatment, coherent minor-release bundles,
 compatible patches, newly written PRDs for every major including 1.0.0,
 independent component versions and immutable release identities.
@@ -24,7 +24,7 @@ scoped maintenance. This release-policy alignment does not certify broader
 Python/tooling conformance or authorize dependency/runtime changes.
 Local departures require evidence, maintainer approval, an owner and dated revisit.
 
-### Astral/uv alignment clarification — November 8, 2026
+### Historical Astral/uv alignment clarification — November 8, 2026
 
 The maintainer explicitly reaffirmed a strict Astral/uv alignment preference for
 gz-skills, consistent with gz-skills-first-starter. Rechecked canonical source
@@ -41,6 +41,10 @@ a dated revisit. Prior releases' bounded-scope deferrals remain historical;
 they do not establish continuing alignment. This clarification does not certify
 full conformance, formally adopt the starter, change a published release, or
 authorize a backend migration or new consumer requirement by itself.
+
+## November 28, 2026 publisher transition
+
+For 0.15.0 the shared policy source is [GZ Lite at the reviewed revision](https://github.com/tvproductions/gzlite/tree/16de1d10e7f6b39e5a6a54b6c6156b789a652a38). The published 0.14.0 tier baseline is [5cfbf95](https://github.com/tvproductions/gzlite/tree/5cfbf9552cb6b4d1e63b582b90b3d4a9d92342b0). Apply its version decision and verification policies to the [selected minor scope](roadmap.md#pending-0150-scope). The publisher removes its Python distribution and uses the released tier catalog checker. The earlier Python packaging decisions below describe the former publisher. Consumers and companion products retain their own runtime and release ownership.
 
 ## Check in with the source
 
@@ -159,7 +163,7 @@ arrival separately from unavailable exact-commit hosted quality evidence.
 
 PRDs guide major releases; selected work and requirements drive minor releases;
 fixes drive patch releases. Follow the canonical starter policy at
-https://github.com/tvproductions/gz-skills-first-starter/blob/main/docs/versioning.md#plan-releases-from-their-governing-work
+https://github.com/tvproductions/gzlite/blob/main/docs/versioning.md#plan-releases-from-their-governing-work
 and this project binding. Every major, including 1.0.0, requires a newly written
 PRD defining that major's outcomes, requirements and acceptance criteria.
 

@@ -38,15 +38,15 @@ corroborating implementations from other `tvproductions` repositories:
 - `gzs-agent-context-diet`
 - `gzs-architectural-decisions`
 - `gzs-change-review`
-- `gzs-cross-platform-python`
+- `gzs-cross-platform`
 - `gzs-dependency-risk-audit`
 - `gzs-git-sync`
 - `gzs-hexagonal-architecture-audit`
 - `gzs-intent-audit`
 - `gzs-plan-audit`
 - `gzs-project-setup`
-- `gzs-pythonic-pattern-apply`
-- `gzs-pythonic-pattern-detect`
+- `gzs-idiomatic-pattern-apply`
+- `gzs-idiomatic-pattern-detect`
 - `gzs-quality-gate`
 - `gzs-release`
 - `gzs-repository-hygiene`
@@ -66,10 +66,7 @@ The preserved raw-name summary and user-owned candidate ledger are under
 [`docs/inventory/`](docs/inventory/), and the one-by-one review queue is
 [`docs/review/README.md`](docs/review/README.md).
 Release-facing changes are maintained in [`CHANGELOG.md`](CHANGELOG.md).
-Bundle 0.14.0 adds behavioral checks for changed or relocated binding instructions. The [release record](docs/evidence/2026-11-21-0.14.0-release.md) tracks source and channel verification.
-
-Release examples select `v0.14.0`. The catalog remains in the SemVer 0.x
-development series while the one-by-one behavioral review matures toward 1.0.0.
+The published bundle is [0.14.0](docs/evidence/2026-11-21-0.14.0-release.md). This checkout prepares 0.15.0. The skill list above describes the candidate. See [Unreleased](CHANGELOG.md#unreleased) for the migration and [release scope](docs/roadmap.md) for remaining gates.
 
 ## Release management
 
@@ -83,10 +80,10 @@ adds the skill to the tagged canonical
 catalog. Native installation and fresh-session workflow execution are separate acceptance evidence.
 
 For this repository's own releases, [the policy binding](docs/release-policy.md)
-adopts gz-skills-first-starter as the authoritative alignment source, including
+adopts GZ Lite as the authoritative alignment source, including
 new PRDs for future major releases and recurring source consistency checks.
 [Backplane owns lite/heavy mode definitions](https://github.com/tvproductions/superpowers-backplane/blob/main/docs/superpowers-backplane/modes.md)
-and product continuity. The setup helper records an explicit choice; it does
+and product continuity. Setup records an explicit choice; it does
 not establish Backplane readiness. Portable skills still follow consumer policy.
 
 ## Python-version-aware workflows
@@ -110,8 +107,7 @@ record are described in [`docs/roadmap.md`](docs/roadmap.md).
 ## Boundary
 
 This repository owns reusable workflow intent, completion criteria, safety
-invariants, optional references, and deterministic helpers that travel with a
-skill. It does not own a consuming project's commands, quality policy, branch
+invariants and language-specific references. Tier packages own deterministic operations. It does not own a consuming project's commands, quality policy, branch
 policy, or generated harness mirrors.
 
 The `gzs-` prefix identifies skills whose canonical source and release contract
@@ -134,13 +130,10 @@ third-party skills retain their upstream names.
 ## Project profile
 
 For an adopting repository, use `$gzs-project-setup` after enabling this plugin
-for the project. The skill's Python helper checks for `.gzkit/`, then creates
+for the project. The skill uses the project's tier command or its documented manual fallback to check for `.gzkit/` and initialize
 `.gz-skills/settings.json` with `schema_version: 1` and a pending `profile`.
 The skill asks whether the project uses `lite` or `heavy`; it never guesses.
-Lite uses the portable skills without project-wide feature, requirements,
-backlog, or release management. Heavy records intent to integrate this catalog,
-Superpowers, and Superpowers Backplane. Selecting heavy does not establish that
-integration; installation and alignment still require native-harness checks.
+Lite leaves work progression with the project. Heavy selects Superpowers Backplane to drive work, design and feature progression once the project has integrated it. Record installation, alignment and native-harness checks separately.
 A user may promote lite to heavy; reversal is not yet supported. The settings
 file contains no installed-plugin inventory.
 
@@ -156,7 +149,7 @@ baseline; missing governing authority remains an explicit unresolved decision.
 Keep durable workflow customization in project instructions, documented
 commands, or a separate project-prefixed skill that composes portable skills.
 Keep application configuration in its own namespace or settings file, with
-loader precedence and validation defined by the project. The profile helper
+loader precedence and validation defined by the project. The profile settings contract
 accepts only `schema_version` and `profile` in `.gz-skills/settings.json`;
 additional fields require a designed and tested schema migration. Managed
 plugin caches remain upstream-owned; locally modified vendored skills block
@@ -197,135 +190,41 @@ adopting heavy projects. It calls for incremental refactoring guidance rather
 than a blanket rewrite. Its first-use routing, compatible plugin set, MPAS
 curations, and SP-BP delivery model still need implementation and cross-harness
 proof. The supported harnesses are Codex, Claude Code, and OpenCode; each
-adopting project verifies only the harnesses it uses. The present setup helper
+adopting project verifies only the harnesses it uses. Setup
 records only `schema_version` and `profile`.
 
-The standalone setup helper supports Python 3.11 or newer. Installing this
-bundle's Python CLI requires the Python 3.14 family (`>=3.14,<3.15`). A missing interpreter is
-reported without changing the repository. The plugin managers own plugin
-installation; the project profile is not a request to copy skill trees.
+## Install a released native plugin
 
-## Install
+Use the project's selected release and one discovery source per scope. The examples use the published v0.14.0. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
-Choose one of the two supported contracts for a given agent scope. Installing
-the same skill through both creates duplicate discovery. See
-[`docs/packaging.md`](docs/packaging.md) for ownership, version decisions,
-and publication gates.
-For new lite/heavy profile adoption, use repo-scoped native plugin enablement:
-Claude Code project scope, a Codex repository marketplace and project config, or an
-OpenCode project `opencode.jsonc`. These settings live in the project while the
-harness manages plugin files in its own cache. The Python snapshot installer
-below is an existing alternate contract; it is not used by project setup.
+- **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
 
-### 1. Native managed plugins (preferred for adopting projects)
+  ```toml
+  [marketplaces.gz-skills]
+  source_type = "git"
+  source = "https://github.com/tvproductions/gz-skills.git"
+  ref = "0cbd2359c64b473d6c109e1296118f2475057fbc"
 
-The repository contains native Codex, Claude Code, and OpenCode plugin adapters
-over the same canonical `skills/` tree.
-
-- Codex can install the released bundle from this repository marketplace:
-
-  ```text
-  codex plugin marketplace add tvproductions/gz-skills@v0.14.0
-  codex plugin add gz-skills@gz-skills
+  [plugins."gz-skills@gz-skills"]
+  enabled = true
   ```
 
-  A listing in the universal public Plugins Directory requires separate review
-  and publication.
+- **Claude Code.** From the adopting project, register a local checkout of the published tag with `claude plugin marketplace add <reviewed-checkout> --scope project`. Install with `claude plugin install gz-skills@gz-skills --scope project`. Inspect the project's marketplace and enabled-plugin entries and verify the installed revision.
+- **OpenCode 2.x.** Place the tagged Git package in the project's `opencode.jsonc` and verify skill loading through the adapter. Follow the [OpenCode installation guide](.opencode/INSTALL.md).
 
-- Claude Code can use the repository marketplace, whose plugin source is pinned
-  to the latest released Git tag:
+## Vendor snapshots with GZ Lite
 
-  ```text
-  /plugin marketplace add tvproductions/gz-skills
-  /plugin install gz-skills@gz-skills
-  ```
+Projects that own checked-in skill copies can use the separate GZ Lite 0.14.0 CLI. Choose a published gz-skills commit, use the project lock, and keep a single copy per discovery scope.
 
-- OpenCode v2 can install the `v0.14.0` Git package per project. The
-  earlier `v0.4.0` package uses the OpenCode v1 adapter.
-
-  In each adopting repository, add this to its `opencode.jsonc`:
-
-  ```jsonc
-  {
-    "$schema": "https://opencode.ai/config.json",
-    "plugins": [
-      "git+https://github.com/tvproductions/gz-skills.git#v0.14.0"
-    ]
-  }
-  ```
-
-  OpenCode registers the canonical `skills/` tree through its v2 skill
-  transform. See [the OpenCode install guide](.opencode/INSTALL.md) for
-  verification and update notes.
-
-A managed plugin is a read-only subscription to the released bundle. Do not
-edit its installed cache; update it through the harness's plugin manager.
-
-### 2. Python vendoring and fleet administration
-
-Use the Python CLI when a repository must carry pinned, reviewable skill
-snapshots. The consumer needs `uv`, not Node.js. Install directly from an
-immutable release tag:
-
-```powershell
-uvx --from git+https://github.com/tvproductions/gz-skills.git@v0.14.0 `
-  gz-skills install `
-  --project C:\path\to\project `
-  gzs-git-sync gzs-quality-gate
+```text
+gzlite vendor install --project <project> --revision <gz-skills-commit> gzs-quality-gate
+gzlite vendor status --lock <project>/gz-skills.lock.json
+gzlite vendor update --lock <project>/gz-skills.lock.json --revision <gz-skills-commit>
 ```
 
-The default `agents` surface writes to `.agents/skills`. Use `--all` for the
-complete catalog. Every install writes `gz-skills.lock.json` with source
-identity, independent skill version, complete tree hash, and installed path.
+Review the update preview before any authorized apply. A newly named skill requires explicit reconciliation of the old copy and lock entry. A retired ID can remain unavailable while other clean entries update during apply. Preserve local edits. See the [provenance contract](docs/provenance.md).
 
-For development from this checkout, run the same CLI through `uv`:
-
-
-```powershell
-uv run gz-skills list
-uv run gz-skills install `
-  --project C:\path\to\project `
-  gzs-git-sync gzs-quality-gate
-```
-
-Other supported surfaces are `claude`, `codex`, and `github`;
-`--target` accepts an exact skills directory. Prefer native plugins for Codex,
-Claude Code, and OpenCode unless the repository specifically requires
-checked-in snapshots.
-
-## Update and propagate
-
-Preview one consumer:
-
-```powershell
-uvx --from git+https://github.com/tvproductions/gz-skills.git@v0.14.0 `
-  gz-skills update --lock C:\path\to\project\gz-skills.lock.json
-```
-
-Apply safe updates:
-
-```powershell
-uvx --from git+https://github.com/tvproductions/gz-skills.git@v0.14.0 `
-  gz-skills update `
-  --lock C:\path\to\project\gz-skills.lock.json `
-  --apply
-```
-
-Preview or apply every consumer below a repository collection:
-
-```powershell
-uvx --from git+https://github.com/tvproductions/gz-skills.git@v0.14.0 `
-  gz-skills propagate C:\Users\Jeff\source\repos
-uvx --from git+https://github.com/tvproductions/gz-skills.git@v0.14.0 `
-  gz-skills propagate C:\Users\Jeff\source\repos --apply
-```
-
-An update replaces only an installed tree that still matches its prior lock.
-Select the release tag whose snapshots should become available before applying
-an update.
-Missing or locally edited copies block propagation and require reconciliation;
-they are never silently overwritten. See
-[`docs/provenance.md`](docs/provenance.md) for the full contract.
+GZ Lite adopters preview tier updates with `gzlite freshen --project <project> --starter-ref <published-gzlite-commit>`. Projects migrating from GZ Starter use `gzlite migrate` with the same arguments. Select a released tier revision that actually pins the desired bundle. Standalone plugin subscribers update through their native project configuration.
 
 ## Future public directory listings
 
@@ -362,9 +261,8 @@ GitHub release; do not claim a listing from a submission or local install.
 ```text
 gz-skills/
 |-- skills/                 # canonical Agent Skills
-|-- src/gz_skills/          # installer and propagation CLI
-|-- scripts/                # maintainer inventory tooling
-|-- schemas/                # consumer lock contract
+|-- adapters/opencode/      # OpenCode 2.x distribution adapter
+|-- catalog-check.json      # publisher catalog requirements
 |-- docs/                   # provenance and extraction evidence
 `-- tests/
 ```
@@ -382,29 +280,15 @@ become portable merely because several projects copied it.
 
 ## Validate
 
-Local development uses managed Python 3.14.10 from `.python-version`. This
-ordinary Python project declares `>=3.14,<3.15` and accepts uv >=0.13.5 without
-an upper bound. These repository-owned choices do not set consumer runtimes.
-Release 0.9.0 raises the Python CLI floor from the 0.8.3 baseline.
-Use Python 3.14 for the snapshot CLI; native skill plugins do not require it.
+Run these checks at the repository root with the released GZ Lite catalog checker and Node available on the publisher machine.
 
-```powershell
-uv run --locked python -m unittest discover -s tests -v
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked ty check
-
-Get-ChildItem .\skills -Directory | ForEach-Object {
-    uv run --locked agentskills validate $_.FullName
-}
-
-uv build
+```text
+gzlite catalog check --root .
+node --test tests/opencode_adapter.test.mjs
 ```
 
-Ruff, ty and the Agent Skills reference validator are development dependencies
-resolved in `uv.lock`. `uv sync --locked` installs the selected versions; the
-commands above use those project tools even when older global tools exist.
+Expect an empty catalog findings list and passing adapter tests. Validate each skill directory with the Agent Skills reference validator and check relative links. See [packaging](docs/packaging.md) for native acceptance and release checks.
 
 ## License
 
-`gz-skills` is available under the [MIT License](LICENSE).
+[MIT License](LICENSE).

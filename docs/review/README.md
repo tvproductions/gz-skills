@@ -5,18 +5,16 @@ stable release. Review the skill body, activation boundary, provenance,
 portability, side effects, and behavioral scenarios; do not batch-approve the
 catalog from structural validation alone.
 
-This table covers all twenty-one implemented skills, reconciled on 2026-11-15. The current
+This table covers all twenty-one implemented skills, reconciled on 2026-11-28. The current
 backlog and historical promotion record are in [`docs/roadmap.md`](../roadmap.md).
 Pending means stable-contract acceptance has not been recorded; a release or
-structural validation alone does not complete that review. The release primitive
-is the latest implemented addition; see its
-[initial behavioral review](gzs-release-2026-10-11.md).
+structural validation alone does not complete that review. See the [release primitive’s initial behavioral review](gzs-release-2026-10-11.md).
 
 | Order | Skill | Review status | Why this position |
 | ---: | --- | --- | --- |
 | 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.6.0 workflow-entry review ([cases](adopter-workflows-2026-11-14.md)); stable acceptance pending | Historical [0.5.1 inference](gzs-router-2026-10-25-opencode-followup.md) covers orientation, not the new action contract. Qualify standalone/complementary behavior and invocation robustness before stable acceptance. |
 | 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.0.0 baseline stable contract accepted ([decision](gzs-git-sync-2026-10-25-acceptance.md)); current 1.1.0 additions need qualification | Preserve the accepted baseline. The later release checkpoint and applicability corrections have case/process evidence; do not extend the original native matrix to untested behavior. |
-| 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | Initial 0.4.1 review complete ([review](gzs-update-dependencies-2026-11-08.md)); current 0.5.0 behavioral qualification pending | The direct-update contract changed in [0.12.0 maintenance](../evidence/2026-11-14-dependency-maintenance.md). Keep historical review evidence; qualify current authority, execution and handback. |
+| 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | Initial 0.4.1 review complete ([review](gzs-update-dependencies-2026-11-08.md)); candidate 0.5.1 behavioral qualification pending | The direct-update contract changed in [0.12.0 maintenance](../evidence/2026-11-14-dependency-maintenance.md). Keep historical review evidence; qualify current authority, execution and handback. |
 | 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | Pending | Shared completion contract used by other workflows. |
 | 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | Pending | Includes conditional cleanup authority and artifact classification. |
 | 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | Pending | Explicit continuity workflow with durable artifact choices. |
@@ -24,7 +22,7 @@ is the latest implemented addition; see its
 | 8 | [`gzs-plan-audit`](../../skills/gzs-plan-audit/SKILL.md) | Pending | Defines pre-implementation alignment evidence. |
 | 9 | [`gzs-intent-audit`](../../skills/gzs-intent-audit/SKILL.md) | Pending | Defines post-delivery fulfillment evidence. |
 | 10 | [`gzs-tech-debt-review`](../../skills/gzs-tech-debt-review/SKILL.md) | Pending | Must distinguish evidenced risk from preference. |
-| 11 | [`gzs-cross-platform-python`](../../skills/gzs-cross-platform-python/SKILL.md) | Pending | Narrower Python-specific portability discipline. |
+| 11 | [`gzs-cross-platform`](../../skills/gzs-cross-platform/SKILL.md) | Pending | Review shared portability checks and language-specific evidence. |
 | 12 | [`gzs-root-cause-debugging`](../../skills/gzs-root-cause-debugging/SKILL.md) | Pending | First horizontal primitive explicitly composed beneath project-owned workflows. |
 | 13 | [`gzs-hexagonal-architecture-audit`](../../skills/gzs-hexagonal-architecture-audit/SKILL.md) | Pending | Read-only architecture analysis must remain helpful, language-aware, and distinct from plan and intent audits. |
 | 14 | [`gzs-change-review`](../../skills/gzs-change-review/SKILL.md) | Pending | Must prioritize concrete defects without duplicating intent audit, debt review, or project-owned approval. |
@@ -32,8 +30,8 @@ is the latest implemented addition; see its
 | 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | Pending | Explicit activation must preserve a meaningful red while adapting to difficult behavioral seams. |
 | 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | Pending stable-contract review | Version recommendations, publication authority and partial-release recovery require behavioral evidence. |
 | 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | Pending | Review first-use selection, preservation of settings, gzkit exclusion, promotion boundaries and honest heavy-readiness claims. |
-| 19 | [`gzs-pythonic-pattern-detect`](../../skills/gzs-pythonic-pattern-detect/SKILL.md) | Pending | Review concrete candidate evidence, project-version policy and read-only scope without requiring an external scanner or corpus. |
-| 20 | [`gzs-pythonic-pattern-apply`](../../skills/gzs-pythonic-pattern-apply/SKILL.md) | Pending | Review one authorized refactor with before/after behavior evidence, project-owned gates and preserved architecture boundaries. |
+| 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | Pending | Review concrete candidate evidence, project-version policy and read-only scope without requiring an external scanner or corpus. |
+| 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | Pending | Review one authorized refactor with before/after behavior evidence, project-owned gates and preserved architecture boundaries. |
 | 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | Pending stable-contract review | Qualify approval/content identity, editions, consumer authority and actual continuation independently of structural checks. |
 
 For each review, record:
