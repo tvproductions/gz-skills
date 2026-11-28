@@ -9,7 +9,7 @@ It introduces no issue graph or adopting-project lifecycle.
 
 Published [0.14.0](evidence/2026-11-21-0.14.0-release.md) at `0cbd2359c64b473d6c109e1296118f2475057fbc` → **0.15.0 minor**. The [approved design, section 6](superpowers/specs/2026-11-27-gzlite-rename-and-tool-split-design.md) and [six-task plan](superpowers/plans/2026-11-27-gz-skills-0.15.0.md) govern the incompatible catalog changes. The candidate retires the bundled Python tools, moves language guidance into references, replaces three public skill IDs and updates router, manifests, publisher gates and migration guidance. The [changelog](../CHANGELOG.md#unreleased) records individual version decisions. The OpenCode 2.x adapter and its native test stay in the repository.
 
-Local gates cover the 21 skill trees, retained adapter, catalog and version mirrors. Pending release gates include independent review, private project-scoped host discovery and fresh-session behavior, authorization for remote integration and publication, then exact-tag verification and marketplace pin advancement. Tier pin propagation, Go language references and stable catalog promotion are separate work.
+Local integration and independent review are complete through candidate commit `40eda86a7828d1c7ff657c18cf3e94bdc6f4949f`. The [handoff](handoffs/20261128T012600Z-gz-skills-0.15.0-plan-handoff.md#local-continuation-on-november-28) records the verification. Pending release gates include private project-scoped host discovery and fresh-session behavior, authorization for remote integration and publication, then exact-tag verification and marketplace pin advancement. Tier pin propagation, Go language references and stable catalog promotion are separate work.
 
 ## Completed 0.14.0 scope — instruction compression evidence
 
