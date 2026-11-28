@@ -55,12 +55,13 @@ Without the project's command, apply these rules directly to the settings file.
    exactly `{"schema_version": 1, "profile": null}`. If a file has appeared,
    stop and reread it. Preserve the file.
 4. After the user explicitly selects a mode, reread and validate the settings
-   immediately before changing only `profile`. Keep a matching selection
+   immediately before changing only `profile`. Compare with the last validated
+   state. If this workflow just created the pending file, use that file as the
+   baseline. Stop and report any unexpected change. Keep a matching selection
    as-is. Allow an explicit promotion from `"lite"` to `"heavy"`. Refuse
    reversal from `"heavy"` to `"lite"`. Use UTF-8 without a BOM and, where
-   supported, replace the file atomically from the same directory. If the
-   settings changed since inspection or a safe write is unavailable, stop
-   and report the block.
+   supported, replace the file atomically from the same directory. If a safe
+   write is unavailable, stop and report the block.
 
 ## First use and promotion
 
