@@ -1,12 +1,12 @@
 # Install gz-skills for OpenCode v2
 
-In the adopting project's `opencode.jsonc`, select the published v0.14.0 Git package by its immutable tag:
+In the adopting project's `opencode.jsonc`, select the published v0.15.0 Git package by its immutable tag:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "git+https://github.com/tvproductions/gz-skills.git#v0.14.0"
+    "git+https://github.com/tvproductions/gz-skills.git#v0.15.0"
   ]
 }
 ```

@@ -66,7 +66,7 @@ The preserved raw-name summary and user-owned candidate ledger are under
 [`docs/inventory/`](docs/inventory/), and the one-by-one review queue is
 [`docs/review/README.md`](docs/review/README.md).
 Release-facing changes are maintained in [`CHANGELOG.md`](CHANGELOG.md).
-The published bundle is [0.14.0](docs/evidence/2026-11-21-0.14.0-release.md). This checkout prepares 0.15.0. The skill list above describes the candidate. See [Unreleased](CHANGELOG.md#unreleased) for the migration and [release scope](docs/roadmap.md) for remaining gates.
+The current bundle is [gz-skills 0.15.0](docs/evidence/2026-11-28-0.15.0-release.md). The [changelog](CHANGELOG.md#0150---2026-11-28) records the retired tools and renamed skills.
 
 ## Release management
 
@@ -195,15 +195,15 @@ records only `schema_version` and `profile`.
 
 ## Install a released native plugin
 
-Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `57a7f191262926327ba9805296bee097e24ab596`. Both entries at that commit select the published tag `v0.14.0`, which resolves to plugin commit `0cbd2359c64b473d6c109e1296118f2475057fbc`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
+Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `9fcfa86bd465f99f390a81d756cd6c1c52bbc928`. Both entries at that commit select the published tag `v0.15.0`, which resolves to plugin commit `fa8bc11d05d57eb98484cbdae81033ea825db956`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
-- **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
+- **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. From the project root, refresh this configured marketplace with `codex plugin marketplace upgrade gz-skills --json`. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
 
   ```toml
   [marketplaces.gz-skills]
   source_type = "git"
   source = "https://github.com/tvproductions/gz-skills.git"
-  ref = "57a7f191262926327ba9805296bee097e24ab596"
+  ref = "9fcfa86bd465f99f390a81d756cd6c1c52bbc928"
 
   [plugins."gz-skills@gz-skills"]
   enabled = true

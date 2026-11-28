@@ -5,11 +5,11 @@ contracts and evidence remain in the linked records. The order below is the
 recommended next-work order, not approval to implement or publish a proposal.
 It introduces no issue graph or adopting-project lifecycle.
 
-## Pending 0.15.0 scope
+## Published 0.15.0 scope
 
-Published [0.14.0](evidence/2026-11-21-0.14.0-release.md) at `0cbd2359c64b473d6c109e1296118f2475057fbc` → **0.15.0 minor**. The [approved design, section 6](superpowers/specs/2026-11-27-gzlite-rename-and-tool-split-design.md) and [six-task plan](superpowers/plans/2026-11-27-gz-skills-0.15.0.md) govern the incompatible catalog changes. The candidate retires the bundled Python tools, moves language guidance into references, replaces three public skill IDs and updates router, manifests, publisher gates and migration guidance. The [changelog](../CHANGELOG.md#unreleased) records individual version decisions. The OpenCode 2.x adapter and its native test stay in the repository.
+Published [0.14.0](evidence/2026-11-21-0.14.0-release.md) at `0cbd2359c64b473d6c109e1296118f2475057fbc` → **0.15.0 minor**. The [approved design, section 6](superpowers/specs/2026-11-27-gzlite-rename-and-tool-split-design.md) and [six-task plan](superpowers/plans/2026-11-27-gz-skills-0.15.0.md) govern the incompatible catalog changes. The release retires the bundled Python tools, moves language guidance into references, replaces three public skill IDs and updates router, manifests, publisher gates and migration guidance. The [changelog](../CHANGELOG.md#0150---2026-11-28) records individual version decisions. The OpenCode 2.x adapter and its native test stay in the repository.
 
-Local integration and independent review are complete through candidate commit `40eda86a7828d1c7ff657c18cf3e94bdc6f4949f`. The [handoff](handoffs/20261128T012600Z-gz-skills-0.15.0-plan-handoff.md#local-continuation-on-november-28) records the verification. Pending release gates include private project-scoped host discovery and fresh-session behavior, authorization for remote integration and publication, then exact-tag verification and marketplace pin advancement. Tier pin propagation, Go language references and stable catalog promotion are separate work.
+Published 0.15.0 at `fa8bc11d05d57eb98484cbdae81033ea825db956`. The [release record](evidence/2026-11-28-0.15.0-release.md) records the exact-source checks, native tagged discovery and marketplace index. Tier pin propagation, Go language references and stable catalog promotion are separate work.
 
 ## Completed 0.14.0 scope — instruction compression evidence
 
@@ -35,7 +35,7 @@ policy check and the exact-tag acceptance evidence.
 
 ## Delivered releases
 
-The latest published and verified release, `v0.14.0`, adds behavioral checks
+Release `v0.14.0` added behavioral checks
 for instruction compression as recorded above. Release `v0.13.0` added the
 portable architectural-decision workflow and related router guidance. Its
 [release receipt](evidence/2026-11-15-0.13.0-release.md) records publication

@@ -44,7 +44,7 @@ authorize a backend migration or new consumer requirement by itself.
 
 ## November 28, 2026 publisher transition
 
-For 0.15.0 the shared policy source is [GZ Lite at the reviewed revision](https://github.com/tvproductions/gzlite/tree/16de1d10e7f6b39e5a6a54b6c6156b789a652a38). The published 0.14.0 tier baseline is [5cfbf95](https://github.com/tvproductions/gzlite/tree/5cfbf9552cb6b4d1e63b582b90b3d4a9d92342b0). Apply its version decision and verification policies to the [selected minor scope](roadmap.md#pending-0150-scope). The publisher removes its Python distribution and uses the released tier catalog checker. The earlier Python packaging decisions below describe the former publisher. Consumers and companion products retain their own runtime and release ownership.
+For 0.15.0 the shared policy source is [GZ Lite at the reviewed revision](https://github.com/tvproductions/gzlite/tree/16de1d10e7f6b39e5a6a54b6c6156b789a652a38). The published 0.14.0 tier baseline is [5cfbf95](https://github.com/tvproductions/gzlite/tree/5cfbf9552cb6b4d1e63b582b90b3d4a9d92342b0). Apply its version decision and verification policies to the [selected minor scope](roadmap.md#published-0150-scope). The publisher removes its Python distribution and uses the released tier catalog checker. The earlier Python packaging decisions below describe the former publisher. Consumers and companion products retain their own runtime and release ownership.
 
 ## Check in with the source
 
