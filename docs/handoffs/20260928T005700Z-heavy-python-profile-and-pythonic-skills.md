@@ -35,8 +35,8 @@ the selected heavy profile without duplicating project lifecycle state.
   point, and resource parity are proved. PyInstaller applies when shipping an
   executable. Cosmic Ray belongs to the development assortment, with selected
   mutation targets rather than a universal score.
-- The [Pythonic detection](../../skills/gzs-pythonic-pattern-detect/SKILL.md)
-  and [application](../../skills/gzs-pythonic-pattern-apply/SKILL.md) curations
+- The [Pythonic detection](https://github.com/tvproductions/gz-skills/blob/e722e808647481c4c9d2feab61f1843aa8e0b19a/skills/gzs-pythonic-pattern-detect/SKILL.md)
+  and [application](https://github.com/tvproductions/gz-skills/blob/e722e808647481c4c9d2feab61f1843aa8e0b19a/skills/gzs-pythonic-pattern-apply/SKILL.md) curations
   join the existing hexagonal audit. Detection is read-only; application
   handles one authorized refactor with unchanged before/after behavior
   evidence. gzkit's scanner, archive, chores, and receipts remain local.

@@ -201,3 +201,7 @@ already covered by an approved decision needs no new ADR. With Superpowers or an
 active project workflow, supply this discipline at its existing checkpoints;
 do not restart planning or create a second lifecycle. Completion requires actual
 approval/content evidence and implementation alignment, not a generated proposal.
+
+### Portability and idiomatic refactoring
+
+For portability work, select `gzs-cross-platform`. For a requested review of refactor candidates, select `gzs-idiomatic-pattern-detect`. Use `gzs-idiomatic-pattern-apply` once the project has selected and authorized a candidate. Each discipline consults the applicable language reference.

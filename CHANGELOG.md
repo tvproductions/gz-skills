@@ -6,6 +6,34 @@ fleet updates.
 
 ## Unreleased
 
+- Candidate **0.15.0** retires the publisher Python package, snapshot CLI,
+  bundled scripts and Python tests. Native Codex, Claude Code and OpenCode 2.x
+  plugins share the catalog. The publisher gate uses `gzlite catalog check`
+  and the retained adapter test.
+- Router 0.7.0 → 0.8.0 routes portability and idiomatic refactoring to their
+  new canonical IDs. Update saved invocations. Tier adopters preview
+  `gzlite freshen` or `gzlite migrate` against a published tier revision.
+  For project-owned vendoring, use `gzlite vendor` and
+  [reconcile renamed lock entries](docs/provenance.md) before applying updates.
+  Native subscribers update the project-scoped release selection after publication.
+
+- `gzs-project-setup` 0.5.0 replaces its bundled Python helper with the tier's
+  `project-settings` command and adds a manual fallback. Existing two-field
+  settings remain valid. Python setup guidance is now a separate reference,
+  and the profile wording identifies when Superpowers Backplane drives work.
+
+- Replace `gzs-cross-platform-python` with `gzs-cross-platform` 0.4.0.
+  Invoke the new name for portability work. The bundled audit script is
+  removed. Use the tier's `portability` command when available and follow the
+  shared checklist for manual review. Python-specific rules move to a reference.
+- Replace `gzs-pythonic-pattern-detect` and `gzs-pythonic-pattern-apply` with
+  `gzs-idiomatic-pattern-detect` and `gzs-idiomatic-pattern-apply`, both 0.3.0.
+  Update saved invocations to the new names. The shared workflows route
+  Python projects to language-specific references.
+- `gzs-update-dependencies` 0.5.1 moves Python runtime and profile guidance to
+  a separate reference. The completed-update and explicit review workflows
+  continue to follow the project's governing policy.
+
 ## 0.14.0 - 2026-11-21
 
 - Bundle 0.14.0 adds a behavioral check to `gzs-agent-context-diet` 0.2.0

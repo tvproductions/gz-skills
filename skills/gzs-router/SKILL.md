@@ -3,7 +3,7 @@ name: gzs-router
 description: Select and enter the appropriate workflow for an engineering task using standalone GovZero skills or complementary skills alongside installed Superpowers. Use when choosing how to start or continue work, explaining typical workflows, or diagnosing skill discovery. Execute an authorized task through its owner; recommendation-only questions remain read-only.
 compatibility: Works wherever the installed GovZero skills are discoverable by name.
 metadata:
-  govzero-version: "0.7.0"
+  govzero-version: "0.8.0"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -105,15 +105,15 @@ remain with their owning setup/project workflow and evidence.
 | Reduce persistent agent-instruction weight | `gzs-agent-context-diet` | Preserves binding rules while pruning or disclosing context. |
 | Surface, approve or review consequential architecture choices | `gzs-architectural-decisions` | Supports design, execution and review under consumer authority; owns no lifecycle or operation permission. |
 | Review a bounded implementation change | `gzs-change-review` | Reports prioritized, evidenced defects without implementing fixes or owning approval. |
-| Review Python for operating-system assumptions | `gzs-cross-platform-python` | Applies to Python portability, not general cross-platform product design. |
+| Review code for operating-system assumptions | `gzs-cross-platform` | Uses the shared portability checklist and applicable language reference. |
 | Assess dependency and supply-chain risk | `gzs-dependency-risk-audit` | Read-first portfolio evidence; does not update packages or own risk acceptance. |
 | Commit and publish a guarded save point | `gzs-git-sync` | Explicit-only; commits and pushes after repository gates pass. |
 | Analyze and improve hexagonal architecture boundaries | `gzs-hexagonal-architecture-audit` | Read-only design and implementation coaching; does not replace general plan, intent, or code review. |
 | Compare delivered behavior with its owning intent | `gzs-intent-audit` | Diagnoses and routes gaps; does not implement corrections unless separately requested. |
 | Check intent, scope, and plan alignment | `gzs-plan-audit` | Runs before implementation and audits existing artifacts. |
 | Initialize or promote a project's GovZero profile | `gzs-project-setup` | Creates minimal project settings after checking for gzkit; does not install other plugins. |
-| Review Python design-pattern refactor candidates | `gzs-pythonic-pattern-detect` | Read-only review of concrete code shapes; scanner hits are leads, not findings. |
-| Apply one Pythonic pattern refactor | `gzs-pythonic-pattern-apply` | Requires an authorized candidate and passing before/after behavior evidence. |
+| Review idiomatic refactor candidates | `gzs-idiomatic-pattern-detect` | Read-only review of concrete code shapes; scanner hits are leads, not findings. |
+| Apply one idiomatic refactor | `gzs-idiomatic-pattern-apply` | Requires an authorized candidate and passing before/after behavior evidence. |
 | Run the repository's complete verification | `gzs-quality-gate` | Uses project-owned commands and reports unavailable dimensions honestly. |
 | Recommend, prepare, or publish a release | `gzs-release` | Explicit-only; project policy determines versions and gates, and publication requires established authority. |
 | Audit or repair repository hygiene | `gzs-repository-hygiene` | Begins read-only; cleanup requires authorization from the request or project workflow. |
@@ -135,8 +135,8 @@ compositions when no active owner already supplies the same work:
 - Release: `gzs-release` through the requested advice, preparation or publication
   boundary. `gzs-git-sync` follows pending versions through that owning workflow
   only when publication authority is already established.
-- Refactoring: `gzs-pythonic-pattern-detect` for requested candidate review, then
-  `gzs-pythonic-pattern-apply` for an authorized candidate. Use
+- Refactoring: `gzs-idiomatic-pattern-detect` for requested candidate review, then
+  `gzs-idiomatic-pattern-apply` for an authorized candidate. Use
   `gzs-hexagonal-architecture-audit` for a distinct boundary question.
 - Explicit test-first change: `gzs-test-driven-change`, with an appropriate
   `gzs-change-review` when requested or project-required.

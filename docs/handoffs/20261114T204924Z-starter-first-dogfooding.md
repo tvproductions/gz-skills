@@ -170,8 +170,8 @@ Superpowers workflow before implementing an unapproved proposal.
 - Standalone skills remain a requirement. Their skill-local helpers travel with
   their directories. The installer CLI manages snapshots; skills do not acquire
   a shared CLI execution dependency. The current helper scripts are
-  [project settings](../../skills/gzs-project-setup/scripts/project_settings.py)
-  and [portability audit](../../skills/gzs-cross-platform-python/scripts/audit_portability.py);
+  [project settings](https://github.com/tvproductions/gz-skills/blob/a8f67160475a6995391d2244188d7c38eda65dfb/skills/gzs-project-setup/scripts/project_settings.py)
+  and [portability audit](https://github.com/tvproductions/gz-skills/blob/a8f67160475a6995391d2244188d7c38eda65dfb/skills/gzs-cross-platform-python/scripts/audit_portability.py);
   neither imports `gz_skills`.
 - The separate locked `dev/published/` uv project, project Codex pin/configuration
   and post-publication development-pin promotion are **agent proposals** in the

@@ -34,8 +34,8 @@ in this chat reached its separate agent.
   No Go core, service, module, or parallel implementation is intended. SP-BP's
   exact Python runtime and packaging policy remain its own design decision.
 - This repository's development interpreter is pinned to Python `3.13.15` in
-  [`.python-version`](../../.python-version). The pending Python package floor
-  is `>=3.13` in [`pyproject.toml`](../../pyproject.toml) and `uv.lock`.
+  [`.python-version`](https://github.com/tvproductions/gz-skills/blob/e722e808647481c4c9d2feab61f1843aa8e0b19a/.python-version). The pending Python package floor
+  is `>=3.13` in [`pyproject.toml`](https://github.com/tvproductions/gz-skills/blob/e722e808647481c4c9d2feab61f1843aa8e0b19a/pyproject.toml) and `uv.lock`.
   The standalone `gzs-project-setup` helper still supports Python 3.11 or newer;
   do not silently apply this repository's package floor to every adopting
   project or to SP-BP without its own decision.

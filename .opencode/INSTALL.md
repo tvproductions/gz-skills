@@ -1,10 +1,6 @@
 # Install gz-skills for OpenCode v2
 
-The OpenCode v2 adapter is included in the v0.10.0 bundle. Install the
-immutable Git tag in each adopting repository.
-
-In each adopting repository, add the package to that repository's
-`opencode.jsonc`:
+In the adopting project's `opencode.jsonc`, select the published v0.14.0 Git package by its immutable tag:
 
 ```jsonc
 {
@@ -23,6 +19,4 @@ OpenCode owns installation and updates for this project. Change the pinned
 tag in that repository when deliberately updating. Avoid installing a
 second vendored copy of the same skills in its discovery scope.
 
-The package entry point lives outside this publisher repository's local
-OpenCode plugin directory. The published v0.4.0 package uses the earlier
-OpenCode adapter and does not support v2.
+Start a fresh project session and inspect the installed package revision and native skill list. Confirm the router resolves from the selected package.

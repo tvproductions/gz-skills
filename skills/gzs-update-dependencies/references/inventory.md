@@ -6,10 +6,8 @@ already use.
 
 ## Project manifests and lockfiles
 
-- Python: `pyproject.toml`, `uv.lock`, requirements or constraints files, runtime
-  dependencies, optional features, every development/on-demand dependency group,
-  build backend pins, package sources, constraints/overrides, and tool configuration
-  with version floors. Preserve additions beyond an adopted baseline.
+- Inspect dependency manifests and locks for each ecosystem. For Python, use the
+  [Python dependency inventory](python.md#python-dependency-inventory).
 - JavaScript/TypeScript: `package.json`, npm/pnpm/yarn/bun lockfiles, package
   manager declarations, and workspace manifests.
 - Other ecosystems: Cargo, Go modules, .NET/NuGet, Ruby/Bundler, JVM build

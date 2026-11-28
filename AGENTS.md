@@ -53,14 +53,13 @@ GovZero skills.
   governing policy, including its adopted starter revision. Setup and dependency
   maintenance follow that authority; keep no competing runtime/tool/package
   baseline in portable skills. Missing or unavailable authority stays unresolved.
-  Do not impose this repository's own Python selection on unrelated consumers.
-- Preserve the implemented setup helper's narrow `schema_version` and `profile`
+- Preserve the project settings file's narrow `schema_version` and `profile`
   contract until a schema extension and migration are designed and tested.
 
 ## Template policy alignment
 
 - The maintainer's authoritative engineering and release policy source is
-  [GZ Starter](https://github.com/tvproductions/gz-starter).
+  [GZ Lite](https://github.com/tvproductions/gzlite).
   Follow this repository's binding in [docs/release-policy.md](docs/release-policy.md).
   Check the source before release preparation, at scoped policy/tooling maintenance,
   and when notified of relevant changes; record the reviewed revision, decisions,
@@ -84,8 +83,7 @@ GovZero skills.
   Keep headings and UI display names human-readable; prefer the established
   `GovZero ...` labels rather than exposing a raw identifier as display copy.
 - Keep each skill focused on one user goal.
-- Put branch-specific detail in `references/` and deterministic repeated logic in
-  `scripts/` only after real usage proves it useful.
+- Put branch-specific detail in `references/` and place deterministic operations in the owning tier package.
 - Store GovZero-specific string metadata under `metadata` keys prefixed with
   `govzero-`.
 - Use `agents/openai.yaml` only for OpenAI UI metadata or invocation policy; the
@@ -101,11 +99,11 @@ GovZero skills.
   change, and record the reason.
   Follow the release gates in `docs/packaging.md`. An unreleased version may be
   corrected; never decrement, change, or reuse a published version.
-- Keep the bundle version synchronized across `pyproject.toml`,
+- Keep the bundle version synchronized across
   `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, and `package.json`.
   During 0.x development, use minor for new or incompatible bundle capability
   and patch for compatible corrections. Promote the bundle to 1.0.0 only after
-  the catalog review. Thereafter use major for incompatible installer, lock, or
+  the catalog review. Thereafter use major for incompatible native distribution or
   bundle contracts; minor for compatible capability; and patch for fixes.
   Any changed released skill tree also advances the bundle version.
 - Version each skill independently with `metadata.govzero-version`. During 0.x
@@ -124,16 +122,10 @@ GovZero skills.
 - Record every user-visible bundle or skill change under `Unreleased` in
   `CHANGELOG.md`. At release, rename that section to the released bundle version
   and ISO date, then create a fresh `Unreleased` section.
-- Consumers install immutable snapshots and record the fields defined by
-  `schemas/skill-lock.schema.json`.
-- An updater may replace an installed skill only when its current hash still
-  matches the prior lock. Treat a mismatch as a local modification and stop for
-  reconciliation.
-- Issue the catalog as a managed plugin first. Codex, Claude Code, and OpenCode
-  are harness adapters over one tagged skill tree, not separate authored copies.
-  Support one additional contract: Python `uvx` snapshots when a repository must
-  vendor skills. Do not add other distribution channels or Node tooling to the
-  supported install and update contract; OpenCode owns its bundled runtime.
+- Publish the catalog through native plugins for Codex, Claude Code and OpenCode 2.x.
+  Use an immutable tag, retain project-scoped settings and verify the installed revision
+  and fresh-session skill discovery separately. Consumer-owned vendoring belongs to
+  the tier's vendor command. Preserve local edits during reviewed lock reconciliation.
 - Treat versions on `main` as candidates. A release requires the validated
   immutable tag and channel-specific publication and install evidence. Keep the
   Codex and Claude marketplace manifests separately pinned to the same
@@ -153,47 +145,22 @@ GovZero skills.
   registry publication remain separate. This standing authority is local to
   gz-skills and does not become a portable skill default.
 
-## Python tooling
+## Publisher tooling
 
-- Invoking `gzs-update-dependencies` requests completed maintenance, including
-  when the invocation is the entire message. Update the project-managed scope
-  to current stable versions and verify it; do not stop at a version table or
-  ask again to apply. Review only when the user explicitly requests a check,
-  assessment or no changes. Preserve runtime-family policy and separately
-  required approvals. This also overrides older installed skill fallbacks.
-- Apply the maintainer's strict Astral/uv alignment preference to this
-  repository: uv manages environments, dependencies and build execution;
-  `uv_build` is the preferred pure-Python backend; Ruff owns lint/format and ty
-  owns type checking. Retain a different backend only for a demonstrated need,
-  with evidence, maintainer approval, an owner and a dated revisit condition.
-  The uv_build packaging follows the acceptance criteria and evidence
-  linked in `docs/roadmap.md`; retain its canonical-resource packaging behavior.
-- This repository independently binds the maintainer's current Python policy:
-  ordinary projects use 3.14.x; X-Plane/XPPython3-bound projects use the supported
-  3.12.x host exception. gz-skills itself is ordinary Python: its declared family
-  is `>=3.14,<3.15`, with managed 3.14.10 recorded in `.python-version`.
-- Use minimum-only uv >=0.13.5 without an upper bound. Record the actual manager
-  and runtime; do not force supported callers to match a tested uv patch.
-- These are repository-development decisions under the starter source binding,
-  not formal template adoption or blanket constraints on skill consumers.
-- Use direct `git` and `gh` for routine repository/GitHub operations. Use
-  `uv run --locked python` for project scripts, tests and substantive processing.
-
-- Use `uv` exclusively to manage Python environments, dependencies, and builds.
-- Invoke all Python code through `uv`: use `uv run python` for scripts,
-  modules, tests, inline code, and standard-input programs. Do not invoke
-  `python`, `python3`, `py`, or a virtual-environment interpreter directly.
-- Use Ruff exclusively for Python linting and formatting, and ty for Python
-  type checking. Run them through `uv run` when project-managed or `uvx` when
-  using an isolated tool environment. Do not substitute other tools.
-- Use `uvx` for isolated Python command-line tools and `uv build` for packages;
-  do not use `pip`, `pipx`, or manual virtual-environment activation.
-- Keep these commands and policies local to this repository; portable skills
-  must continue to discover and respect each consuming project's tooling.
+Publish the canonical prose skills and their references. The OpenCode ESM entry
+point and adapter are the only shipped executable code. Keep the adapter test.
+Use direct Git and GitHub commands for authorized repository operations.
+The publisher gate uses GZ Lite for catalog checks and Node for its adapter test.
+The consuming project owns its runtime, dependencies, settings and tool policy.
+Direct invocation of `gzs-update-dependencies` requests completed maintenance.
+Review only for an explicit check, assessment or no-changes request. Preserve
+runtime-family policy and separate approvals, including when using older skill copies.
 
 ## Validation
 
-Before handoff:
+Before handoff, run `gzlite catalog check --root .` and expect `[]`. Run
+`node --test tests/opencode_adapter.test.mjs` and verify all adapter cases pass.
+Then complete the skill review.
 
 1. Validate every `skills/*/SKILL.md` against the Agent Skills specification.
 2. Confirm the frontmatter name matches its parent directory.

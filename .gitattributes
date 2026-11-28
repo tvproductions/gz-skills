@@ -5,10 +5,8 @@
 # checkout can commit CRLF blobs that every other platform then reads back
 # differently, and byte-exact comparisons start failing on one platform only.
 #
-# This is the git-layer half of the discipline. The runtime half ships with
-# the cross-platform skill: `skills/gzs-cross-platform-python/scripts/
-# audit_portability.py --check line-endings` fails closed on any committed
-# text surface still carrying CRLF, and on the absence of this directive.
+# The tier command gzlite portability --check line-endings checks committed
+# text and the repository normalization directive.
 * text=auto eol=lf
 
 # Binary files git must never line-ending-normalize. `text=auto` already
