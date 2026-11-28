@@ -195,7 +195,7 @@ records only `schema_version` and `profile`.
 
 ## Install a released native plugin
 
-Use the project's selected release and one discovery source per scope. The examples use the published v0.14.0. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
+Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `57a7f191262926327ba9805296bee097e24ab596`. Both entries at that commit select the published tag `v0.14.0`, which resolves to plugin commit `0cbd2359c64b473d6c109e1296118f2475057fbc`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
 - **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
 
@@ -203,18 +203,18 @@ Use the project's selected release and one discovery source per scope. The examp
   [marketplaces.gz-skills]
   source_type = "git"
   source = "https://github.com/tvproductions/gz-skills.git"
-  ref = "0cbd2359c64b473d6c109e1296118f2475057fbc"
+  ref = "57a7f191262926327ba9805296bee097e24ab596"
 
   [plugins."gz-skills@gz-skills"]
   enabled = true
   ```
 
-- **Claude Code.** From the adopting project, register a local checkout of the published tag with `claude plugin marketplace add <reviewed-checkout> --scope project`. Install with `claude plugin install gz-skills@gz-skills --scope project`. Inspect the project's marketplace and enabled-plugin entries and verify the installed revision.
+- **Claude Code.** From the adopting project, register a local checkout of the verified marketplace index commit above with `claude plugin marketplace add <marketplace-index-checkout> --scope project`. Install with `claude plugin install gz-skills@gz-skills --scope project`. Inspect the project's marketplace and enabled-plugin entries and verify the installed revision.
 - **OpenCode 2.x.** Place the tagged Git package in the project's `opencode.jsonc` and verify skill loading through the adapter. Follow the [OpenCode installation guide](.opencode/INSTALL.md).
 
 ## Vendor snapshots with GZ Lite
 
-Projects that own checked-in skill copies can use the separate GZ Lite 0.14.0 CLI. Choose a published gz-skills commit, use the project lock, and keep a single copy per discovery scope.
+Projects that own checked-in skill copies can use the separate GZ Lite 0.14.0 CLI. Use the plugin release commit as the vendor source revision, retain the project lock, and keep a single copy per discovery scope.
 
 ```text
 gzlite vendor install --project <project> --revision <gz-skills-commit> gzs-quality-gate
