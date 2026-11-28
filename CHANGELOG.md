@@ -6,6 +6,11 @@ fleet updates.
 
 ## Unreleased
 
+- `gzs-project-setup` 0.5.0 replaces its bundled Python helper with the tier's
+  `project-settings` command and adds a manual fallback. Existing two-field
+  settings remain valid. Python setup guidance is now a separate reference,
+  and the profile wording identifies when Superpowers Backplane drives work.
+
 ## 0.14.0 - 2026-11-21
 
 - Bundle 0.14.0 adds a behavioral check to `gzs-agent-context-diet` 0.2.0
