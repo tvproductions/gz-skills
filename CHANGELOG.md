@@ -11,6 +11,18 @@ fleet updates.
   settings remain valid. Python setup guidance is now a separate reference,
   and the profile wording identifies when Superpowers Backplane drives work.
 
+- Replace `gzs-cross-platform-python` with `gzs-cross-platform` 0.4.0.
+  Invoke the new name for portability work. The bundled audit script is
+  removed. Use the tier's `portability` command when available and follow the
+  shared checklist for manual review. Python-specific rules move to a reference.
+- Replace `gzs-pythonic-pattern-detect` and `gzs-pythonic-pattern-apply` with
+  `gzs-idiomatic-pattern-detect` and `gzs-idiomatic-pattern-apply`, both 0.3.0.
+  Update saved invocations to the new names. The shared workflows route
+  Python projects to language-specific references.
+- `gzs-update-dependencies` 0.5.1 moves Python runtime and profile guidance to
+  a separate reference. The completed-update and explicit review workflows
+  continue to follow the project's governing policy.
+
 ## 0.14.0 - 2026-11-21
 
 - Bundle 0.14.0 adds a behavioral check to `gzs-agent-context-diet` 0.2.0
