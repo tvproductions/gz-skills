@@ -42,20 +42,25 @@ block and stop that operation.
 
 Without the project's command, apply these rules directly to the settings file.
 
-1. If `.gzkit/` exists, stop and advise the user to use the gzkit workflow.
-   Leave the project untouched. Also stop if the settings directory or file
-   is a link, or if `.gz-skills` is occupied by a non-directory.
+1. If any entry named `.gzkit` exists, including a file or directory, stop
+   and advise the user to use the gzkit workflow. Leave the project untouched.
+   Also stop if the settings directory or file is a link, or if `.gz-skills`
+   is occupied by a non-directory.
 2. Read existing settings as UTF-8 JSON. The object must contain exactly
    `schema_version` set to integer `1` and `profile` set to `null`,
    `"lite"` or `"heavy"`. Leave unreadable, malformed or unsupported
    settings in place and report what needs reconciliation.
-3. For an authorized initialization with absent settings, create
-   `.gz-skills/settings.json` with exactly
-   `{"schema_version": 1, "profile": null}`. Preserve any existing file.
-4. After the user explicitly selects a mode, change only `profile` in the
-   initialized file. Keep a matching selection as-is. Allow an explicit
-   promotion from `"lite"` to `"heavy"`. Refuse reversal from `"heavy"`
-   to `"lite"`. Stop and reread if the file changes before you can save.
+3. For an authorized initialization with absent settings, exclusively create
+   `.gz-skills/settings.json` as UTF-8 without a byte order mark (BOM), with
+   exactly `{"schema_version": 1, "profile": null}`. If a file has appeared,
+   stop and reread it. Preserve the file.
+4. After the user explicitly selects a mode, reread and validate the settings
+   immediately before changing only `profile`. Keep a matching selection
+   as-is. Allow an explicit promotion from `"lite"` to `"heavy"`. Refuse
+   reversal from `"heavy"` to `"lite"`. Use UTF-8 without a BOM and, where
+   supported, replace the file atomically from the same directory. If the
+   settings changed since inspection or a safe write is unavailable, stop
+   and report the block.
 
 ## First use and promotion
 
