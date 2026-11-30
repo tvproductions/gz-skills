@@ -162,3 +162,120 @@ the earlier maintenance source; the extended catalog adds one reference.
 The [workflow case review](../review/adopter-workflows-2026-11-14.md) owns final
 extended-candidate scope and verification. Preserve this pass as dated evidence,
 not proof of the changed router's model behavior or final archive identities.
+
+## November 15, 2026 maintenance revalidation
+
+The maintainer directly invoked `gzs-update-dependencies` in update mode.
+Starting tree: clean `main` at `4a7abd79f483c6c9abfc8f9470694be847f1347d`.
+GitHub confirms published v0.12.0, neither draft nor prerelease, at release
+commit `a8f67160475a6995391d2244188d7c38eda65dfb`. All four bundle manifests
+and the runtime mirror remain 0.12.0; the skill trees match that release.
+There is no pending dependency requirement or defect requiring a new version.
+This pass refreshes resolution/environment and evidence, with documentation-only
+changes. No new bundle/skill target, commit, push or publication is selected.
+
+### Inventory and target decisions
+
+Official PyPI JSON metadata and Astral GitHub latest-release metadata were
+queried live on November 15. Every selected package release has non-yanked
+artifacts and declares support including Python 3.14. Astral release records
+are neither draft nor prerelease. There are no newer selected-tool families.
+
+| Surface | Current selection | Latest compatible / upstream | Decision |
+| --- | --- | --- | --- |
+| uv executable | 0.13.8; support >=0.13.5 | [0.13.8](https://github.com/astral-sh/uv/releases/tag/0.13.8) | Retain current resolver before lock refresh; no self-update needed. |
+| Build backend | uv_build >=0.13.8,<0.14 | [0.13.8](https://pypi.org/project/uv-build/0.13.8/) | Retain selected family and isolated build contract. |
+| Ruff, dev | ==0.17.5 | [0.17.5](https://github.com/astral-sh/ruff/releases/tag/0.17.5) | Retain current exact pin. |
+| ty, dev | ==0.0.104 | [0.0.104](https://github.com/astral-sh/ty/releases/tag/0.0.104) | Retain current release; upstream still labels ty beta, with no stable API guarantee. |
+| skills-ref, dev | ==0.1.1 | [0.1.1](https://pypi.org/project/skills-ref/0.1.1/) | Retain current exact pin. |
+| click, transitive dev | 8.5.1 | [8.5.1](https://pypi.org/project/click/8.5.1/) | Resolver retains latest. |
+| strictyaml, transitive dev | 1.7.3 | [1.7.3](https://pypi.org/project/strictyaml/1.7.3/) | Resolver retains latest. |
+| python-dateutil, transitive dev | 4.0.0 | [4.0.0](https://pypi.org/project/python-dateutil/4.0.0/) | Resolver retains latest; prior major-version compatibility evidence above remains applicable. |
+| tzdata, transitive dev | 2026.6 | [2026.6](https://pypi.org/project/tzdata/2026.6/) | Resolver retains latest. |
+| Python | Pin/environment 3.14.10; >=3.14,<3.15 | [3.14.10 / upstream 3.15.2](https://www.python.org/doc/versions/) | Retain latest approved-family patch; no family migration. |
+
+`uv python list 3.14 --only-downloads` agrees on managed CPython 3.14.10.
+Windows execution uses uv 0.13.8 and managed Python 3.14.10; the existing
+environment records creation by uv 0.13.7, distinct from the current resolver.
+No interpreter or source change creates a need for a Python modernization
+rewrite; new concurrency, annotation, compression or template-string APIs
+remain unnecessary for this maintenance-only scope.
+
+Runtime dependencies remain empty; `dev` is the only declared dependency group.
+The root JavaScript package has no dependencies or Node toolchain and exists
+only for the native OpenCode adapter. Tracked files contain no CI actions,
+container bases, hook configuration, submodules, vendored external binaries,
+adoption lock, project-scoped plugin installation lock or heavy settings.
+Both publisher marketplaces already pin released v0.12.0 and are retained.
+They are distribution metadata, not installed consumer dependencies.
+
+Unlike the preceding macOS pass, this Windows checkout contains ignored legacy
+`.opencode/package.json` and `package-lock.json` selecting
+`@opencode-ai/plugin` 1.18.21; its local `plugins/` directory is empty.
+These files are untracked, excluded from Python packaging and outside the
+supported dependency-free adapter/toolchain contract. Preserve them untouched;
+this pass does not claim that legacy local Node environment is current.
+Machine-global Git/gh, native agent applications and user plugin caches remain
+outside project-managed maintenance. No missing adopter tool is inferred from
+the absence of formal starter/heavy adoption.
+
+### Governing source review
+
+Reviewed canonical [GZ Starter](https://github.com/tvproductions/gz-starter)
+main `fab4dc26d54d4cda0ac39d92608729ba7c8de56d` against the previous release
+review at `1c633f869ad3757961a4f734b0203eb558aaf718`: `docs/versioning.md`,
+`docs/baseline-policy.md`, `docs/engineering/python.md`,
+`docs/engineering/astral-alignment.md`,
+`docs/engineering/verification-policy.md` and `CHANGELOG.md`.
+Latest published starter is v0.9.0; candidate 0.10.0 is unpublished.
+
+Retain this repository's independently bound 3.14 family, minimum-only uv,
+uv_build packaging and locked Ruff/ty selection. The latest source adds the
+canonical rename (already reflected here), a starter/adopter cognitive-engine
+delivery deferral and a nonbinding naming/layout proposal. None changes this
+maintenance's selected package/runtime requirements. Do not activate draft
+rules, adopt the starter, add a scorer or create a gzkit integration. Retain
+existing companion design/ADR and qualification gaps; scoped consistency does
+not certify whole-policy or native-host conformance. No new exception is taken.
+
+### Resolution and verification
+
+- `uv lock --upgrade` and `uv sync --locked` passed. Lock SHA-256 before and
+  after resolution is
+  `97f8616be0cfb32a98c6b80a166461ec7983181f833f89c54a55d3bf95be91e5`.
+  No manifest or generated lock edit is required.
+- `uv pip list --python .venv --outdated --format json` returned `[]`.
+- `uv audit --locked --output-format json` passed: seven packages audited,
+  zero known vulnerabilities and zero adverse statuses. Command and JSON-schema
+  experimental warnings remain visible; they are not suppressed.
+
+- A second `uv lock --upgrade` preserved the same SHA-256, and
+  `uv lock --check` passed. No unexplained resolution churn or stale group.
+- `uv run --locked python -m unittest discover -s tests -v` passed all 32 tests,
+  including native JavaScript adapter checks, relative links, version agreement,
+  name/directory matching, prompts and installer protections.
+- `uv run --locked ruff check .`, `uv run --locked ruff format --check .`
+  (84 files) and `uv run --locked ty check` all passed, using locked Ruff
+  0.17.5 and ty 0.0.104 on managed Python 3.14.10.
+- All twenty `uv run --locked agentskills validate <directory>` checks passed.
+  Reviewed unchanged activation descriptions for intended and excluded triggers;
+  explicit remote-operation boundaries and advice/action distinctions remain.
+- `uv build --no-sources` passed with isolated sdist-to-wheel construction.
+  Neither backend/runtime/dependency selections nor packaged skill/source inputs
+  changed, so no new reproducibility, installed-package or native-host acceptance
+  is asserted. Existing 0.12.0 package/channel receipts remain historical proof
+  for that release; no release-only tagging/channel-install gate applies here.
+- OSV batch queries for PyPI uv and uv-build 0.13.8 returned two empty results,
+  extending the seven-package development audit. These results describe known
+  advisories at the checked date, not a security guarantee.
+- Final source recheck still returned starter main
+  `fab4dc26d54d4cda0ac39d92608729ba7c8de56d`. Diff review confirms no manifest,
+  lock, runtime pin, native marketplace, implementation or skill-tree changes.
+
+Only this receipt, the source-review note in `docs/release-policy.md` and the
+Unreleased changelog entry change. Documentation closeout checks links/contracts
+and whitespace on the final text. The managed update pass is complete with no
+new package versions to apply; legacy ignored Node files and machine/user-native
+installations are explicitly outside its currentness claim. Existing ty beta
+status, uv audit experimental warnings and absent hosted quality CI remain
+visible limitations. No commit, release or consumer propagation was performed.

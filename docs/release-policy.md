@@ -75,6 +75,20 @@ notified of relevant starter changes:
 This is an on-demand responsibility, not an automatic schedule or an automatic
 update. Independent versions and release dates remain independent.
 
+### Historical dependency-maintenance revalidation — November 15, 2026
+
+The November 15 maintenance pass reviewed canonical GZ Starter main at
+`fab4dc26d54d4cda0ac39d92608729ba7c8de56d`, compared with the 0.12.0 release
+review's `1c633f869ad3757961a4f734b0203eb558aaf718`. Versioning, baseline,
+Python, Astral alignment, verification and changelog inputs retained this
+repository's runtime/tool selections and SemVer rules at that time. The
+canonical rename was already reflected here. At that checkpoint, Starter 0.10.0
+was unpublished. Its naming/layout proposal was nonbinding, and the cognitive
+qualification deferral remained a starter policy decision. The pass retained
+the library's existing tools, setup and consumer policy. See the
+[maintenance revalidation](evidence/2026-11-14-dependency-maintenance.md#november-15-2026-maintenance-revalidation)
+for decisions, exact scope and verification limits.
+
 ## Workflow boundary
 
 [Backplane owns lite/heavy definitions](https://github.com/tvproductions/superpowers-backplane/blob/main/docs/superpowers-backplane/modes.md),

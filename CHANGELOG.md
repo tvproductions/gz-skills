@@ -6,6 +6,12 @@ fleet updates.
 
 ## Unreleased
 
+- Revalidate dependency freshness on November 15: official sources still match
+  every managed pin and uv leaves the lock unchanged. Record current starter
+  policy applicability, environment/audit results and repository checks in the
+  [maintenance receipt](docs/evidence/2026-11-14-dependency-maintenance.md#november-15-2026-maintenance-revalidation).
+  Documentation only; no bundle or skill version change.
+
 ## 0.15.0 - 2026-11-28
 
 - Bundle **0.15.0** retires the publisher Python package, snapshot CLI,
