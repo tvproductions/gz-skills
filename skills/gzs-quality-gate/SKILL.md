@@ -3,7 +3,7 @@ name: gzs-quality-gate
 description: Run and evidence the repository's complete required quality gate for the current change. Use for pre-handoff, pre-merge, pre-release, or explicit full-verification requests; use the project's declared commands rather than assuming a language or toolchain.
 compatibility: Requires the target repository's documented verification tools.
 metadata:
-  govzero-version: "0.1.3"
+  govzero-version: "0.1.4"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -13,6 +13,9 @@ metadata:
 Prove the current tree satisfies the repository's own completion contract. The
 portable invariant is complete, observed verification; the project supplies the
 commands, thresholds, and required evidence.
+
+When an active project workflow owns the checkpoint, follow its verification
+and freshness policy. Return the evidence to that owner for its decision.
 
 ## Discovery and fallback
 
@@ -76,19 +79,24 @@ policy conflict and smallest required correction when authority is absent.
    repository's documented commands. Record each required dimension and its
    owning command, plus evidenced inapplicable dimensions, before running
    anything; completion means no required dimension is silently omitted.
-4. Run the gate without filters that mask its exit status. Capture the command,
-   exit code, relevant counts, warnings, and generated receipts or reports.
+4. Check existing evidence before running commands. Reuse it when project
+   policy permits, it covers the exact candidate and every applicable required
+   check, and its observed results and required artifacts meet the project
+   contract. Run the canonical gate or complete sequence when evidence is
+   absent, stale, incomplete, or records a failed required check, or when the
+   project or user requires a fresh run. Preserve command exit statuses and
+   capture the commands, exits, counts, warnings, and required reports.
 5. When the request includes fixing failures, diagnose and correct failures
    caused by the current work, then rerun from the first affected gate. Preserve
    unrelated user changes and do not weaken thresholds or suppress findings to
    manufacture a pass.
-6. Run the final canonical aggregate gate or, when none exists, the complete
-   verification sequence resolved during discovery on the unchanged candidate
-   tree. Completion requires every command's observed exit status to be
-   successful and every required artifact or report to exist. Justified
-   inapplicability must be explicit in the final result; never relabel an
-   observed failed aggregate as passed without correcting and rerunning it.
-   Missing required commands remain explicit gaps and prevent a full-pass claim.
+6. Confirm the evidence still covers the final candidate. One complete run
+   satisfies final verification when its evidence meets step 4, including
+   a complete run after an authorized correction. If the candidate has
+   changed since that run, execute the project-required final checks for
+   the resulting tree. Report each applicable result and each justified
+   inapplicability. An unresolved failure or unavailable required check
+   prevents a full pass.
 
 ## Evidence
 

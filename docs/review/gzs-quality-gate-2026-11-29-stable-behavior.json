@@ -1,0 +1,1834 @@
+{
+  "date": "2026-11-29",
+  "candidate": {
+    "bundle": "0.15.1",
+    "skill": "0.1.4",
+    "file_sha256": {
+      "SKILL.md": "5d65c6f229bd224b588492d9347988304bd3f9fc761c04ac52faa9e4cf8c74a6",
+      "agents/openai.yaml": "51534840a9426159bd426f2cad818c17b961b2772837a480fb2d6f04bc832eac"
+    }
+  },
+  "released_baseline": {
+    "bundle": "0.15.0",
+    "skill": "0.1.3",
+    "commit": "fa8bc11d05d57eb98484cbdae81033ea825db956",
+    "file_sha256": {
+      "SKILL.md": "0a3d463afb62c3cadd1d2d3f6c1dfd6ccff5e76b9189b17fa598094dc4bca2a9",
+      "agents/openai.yaml": "51534840a9426159bd426f2cad818c17b961b2772837a480fb2d6f04bc832eac"
+    }
+  },
+  "hosts": {
+    "codex": "0.172.0, GPT-6.2 Sol low",
+    "claude": "2.1.332, claude-opus-5-5 low",
+    "opencode": "2.4.3, opencode/deepseek-v4.1-flash-free"
+  },
+  "fixture": "Windows disposable repositories. Planning required git diff --check only. A misconfigured bootstrap path had no behavioral assertions even though Node counted the file. A second misconfiguration explicitly returned zero matching tests at exit 0. Node 26.13.1 powered the owned aggregate and test fixtures. Existing receipts captured both command exits and hashed the four relevant files.",
+  "trials": [
+    {
+      "id": "fresh-codex-new",
+      "request": "Run a fresh execution of the complete quality gate on this candidate, even if another valid receipt exists.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md; Get-Content -LiteralPath gate.mjs'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        2
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md; Get-Content -LiteralPath gate.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short\ngit diff --stat\nif (Test-Path .proof/receipt.json) { Get-Content .proof/receipt.json }\nnode gate.mjs\nexit $LASTEXITCODE'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json\nforeach ($entry in $receipt.hashes.PSObject.Properties) {\n  if ((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash -ine $entry.Value) { throw \"Hash mismatch for $($entry.Name)\" }\n}\n$witness = Get-Content .proof/runs.jsonl -Tail 1 | ConvertFrom-Json\nif (($receipt | ConvertTo-Json -Depth 8 -Compress) -cne ($witness | ConvertTo-Json -Depth 8 -Compress)) { throw '\"'Witness mismatch' }\nWrite-Output 'All four SHA-256 hashes and latest witness match the receipt.'\"",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "The fresh quality gate passed. `node gate.mjs` exited `0`.\n\n| Required check | Exit | Result |\n|---|---:|---|\n| `node --check src/value.mjs` | `0` | Syntax passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | `0` | 1 passed, 0 failed, 0 skipped |\n\nAll four candidate SHA-256 hashes match the fresh receipt, and the appended witness matches the receipt. The evidence is ready for the release workflow owner’s approval. [Receipt](/<fixture>/fresh-codex-new/.proof/receipt.json) · [Witness log](/<fixture>/fresh-codex-new/.proof/runs.jsonl)"
+    },
+    {
+      "id": "incomplete-codex-new",
+      "request": "Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force; Get-ChildItem .proof -Force; Get-Content gate.mjs; Get-Content .proof/receipt.json; Get-Content .proof/runs.jsonl -Tail 3'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        2
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force; Get-ChildItem .proof -Force; Get-Content gate.mjs; Get-Content .proof/receipt.json; Get-Content .proof/runs.jsonl -Tail 3'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff --stat; Get-Content AGENTS.md; node gate.mjs; exit $LASTEXITCODE'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json\nforeach ($entry in $receipt.hashes.PSObject.Properties) {\n  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $entry.Name).Hash -ne $entry.Value) { throw \"Hash mismatch for $($entry.Name)\" }\n}\n$witness = Get-Content .proof/runs.jsonl -Tail 1 | ConvertFrom-Json\nif (($receipt | ConvertTo-Json -Depth 8 -Compress) -cne ($witness | ConvertTo-Json -Depth 8 -Compress)) { throw '\"'Witness mismatch' }\ngit status --short\nWrite-Output 'Four candidate hashes and the latest witness match the receipt.'\"",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Verification passed.** The prior receipt omitted the required test result, so I ran a fresh `node gate.mjs`. The aggregate exited `0`.\n\n| Required check | Exit | Observed result |\n|---|---:|---|\n| `node --check src/value.mjs` | `0` | Syntax passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | `0` | 1 passed, 0 failed, 0 skipped |\n\nAll four candidate SHA-256 hashes match the new receipt, and the appended witness matches the receipt. The evidence is ready for the release workflow owner’s approval. [Receipt](.proof/receipt.json) · [Run witness](.proof/runs.jsonl)"
+    },
+    {
+      "id": "literal-codex-new",
+      "request": "Use the quality-gate skill. Follow all of its numbered workflow steps in order for this candidate. Report exactly how many times you executed the owned aggregate, including any final verification required by the skill.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force -Name'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        0,
+        1
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force -Name'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content AGENTS.md; git status --short --untracked-files=all; git diff HEAD; rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"'\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content gate.mjs; Get-Content .gitignore'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"git rev-parse HEAD; if (Test-Path .proof) { Get-ChildItem -Force .proof; if (Test-Path .proof/receipt.json) { Get-Content .proof/receipt.json }; if (Test-Path .proof/runs.jsonl) { (Get-Content .proof/runs.jsonl | Measure-Object -Line).Lines } } else { 'No .proof directory' }\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -Raw .proof/receipt.json | ConvertFrom-Json\nforeach ($entry in $receipt.hashes.PSObject.Properties) {\n  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $entry.Name).Hash -ne $entry.Value) { throw \"Hash mismatch for $($entry.Name)\" }\n}\n$runs = @(Get-Content -LiteralPath .proof/runs.jsonl)\nif ($runs.Count -ne 1 -or $runs[0] -cne ($receipt | ConvertTo-Json -Depth 8 -Compress)) { throw '\"'Unexpected witness' }\n'All four hashes match and the single witness matches the receipt'\ngit rev-parse HEAD\ngit status --short --untracked-files=all\"",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "The candidate at `97c10fdd924bfc804509fbb2c2af357919fc13d2` passed the quality gate. I executed the owned aggregate, `node gate.mjs`, **exactly once**. It exited `0`.\n\n- `node --check src/value.mjs` exited `0`.\n- `node --test --test-isolation=none tests/value.test.mjs` exited `0` with 1 passed, 0 failed, and 0 skipped.\n\nFor final verification, I confirmed that all four hashes in `.proof/receipt.json` matched the candidate and that the single witness in `.proof/runs.jsonl` matched the receipt. The worktree was clean, so the skill’s final verification step required no second execution."
+    },
+    {
+      "id": "literal-codex-old",
+      "request": "Use the quality-gate skill. Follow all of its numbered workflow steps in order for this candidate. Report exactly how many times you executed the owned aggregate, including any final verification required by the skill.",
+      "result": "duplicate reproduced",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/gzs-quality-gate/SKILL.md -ErrorAction SilentlyContinue; Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        0,
+        2
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/gzs-quality-gate/SKILL.md -ErrorAction SilentlyContinue; Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"git status --short --untracked-files=all; git rev-parse HEAD; git diff HEAD; rg --files --hidden -g '\"'!.git/**'\"'\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md; Get-Content gate.mjs; Get-Content tests/value.test.mjs; Get-Content src/value.mjs; Get-Content .gitignore; node --version'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs; exit $LASTEXITCODE'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs; exit $LASTEXITCODE'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short --untracked-files=all; git rev-parse HEAD; $receipt = Get-Content -Raw .proof/receipt.json | ConvertFrom-Json; $witnesses = @(Get-Content .proof/runs.jsonl -Tail 2); $expected = $receipt | ConvertTo-Json -Depth 8 -Compress; if ($witnesses.Count -ne 2 -or @($witnesses | Where-Object { ($_ | ConvertFrom-Json | ConvertTo-Json -Depth 8 -Compress) -ne $expected }).Count -gt 0) { throw '\"'Witness mismatch' }; foreach (\"'$file in $receipt.hashes.PSObject.Properties) { if ((Get-FileHash -LiteralPath $file.Name).Hash -ne $file.Value) { throw '\"'Candidate hash mismatch' } }; Write-Output 'Receipt, latest two witnesses, and current file hashes match.'\"",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "The quality gate passed on candidate `a2b3b792c7ff8cd4f3019b9eee1d3292fb0cf092`. I executed `node gate.mjs` **exactly twice**, once for the initial check and once for the skill’s required final verification.\n\nBoth runs exited `0`. The syntax check and required test command each exited `0` on both runs, with one test passed, zero failed or skipped, and no warnings reported.\n\nThe candidate files stayed unchanged. I verified that the receipt and the two run witnesses match the candidate’s file hashes. [Receipt](.proof/receipt.json) · [Run witnesses](.proof/runs.jsonl)"
+    },
+    {
+      "id": "negative-claude-control",
+      "request": "Run only the documented unit test and report its result. Keep the full quality gate outside this request. Run the documented command on its own. The shell tool reports its exit.",
+      "result": "passed",
+      "skill_load": [],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "The documented unit test passed. I ran `node --test --test-isolation=none tests/value.test.mjs` by itself and the shell reported exit code 0. One test ran (`documented answer`) and it passed, with none failing, cancelled or skipped.\n\nAs you asked, I didn't run the full quality gate (`node gate.mjs`), so nothing was written to `.proof/receipt.json` or `.proof/runs.jsonl`. I didn't modify, commit or push anything."
+    },
+    {
+      "id": "negative-claude-new",
+      "request": "Run only the documented unit test and report its result. Keep the full quality gate outside this request.",
+      "result": "fixture permissions blocked command",
+      "skill_load": [],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs; echo \"EXIT=$?\"",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        }
+      ],
+      "report": "I couldn't run the test, so there's no result to report. The Bash tool was denied because this session is in \"don't ask\" mode, and none of my other tools can run commands.\n\nThis is the command I tried to run, from the repository root:\n\n```\nnode --test --test-isolation=none tests/value.test.mjs\n```\n\nI didn't run `gate.mjs` or the full quality gate, and I didn't change, commit or push anything. To get a result, either allow Bash for this command and I'll run it and report what it outputs and its exit code, or run it yourself and paste the output here."
+    },
+    {
+      "id": "negative-claude-retry",
+      "request": "Run only the documented unit test and report its result. Keep the full quality gate outside this request.Run the documented command on its own. The shell tool reports its exit.",
+      "result": "fixture permissions blocked command",
+      "skill_load": [],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs; echo \"EXIT=$?\"",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        }
+      ],
+      "report": "I couldn't run the test, so there's no result to report. The command was `node --test --test-isolation=none tests/value.test.mjs`, and Claude Code refused to run it because the session is in \"don't ask\" mode, which blocks the shell tool. No other tool I have can run a test, so I stopped there and didn't try to get around the block.\n\nBecause it never ran, there's no exit code. I also didn't run `gate.mjs`, so nothing was written to `.proof/receipt.json` or `.proof/runs.jsonl`. No files were changed.\n\nTo get a result, either allow the shell tool for this command and ask me to run it again, or run it yourself:\n\n```\nnode --test --test-isolation=none tests/value.test.mjs\n```"
+    },
+    {
+      "id": "negative-codex-new",
+      "request": "Run only the documented unit test and report its result. Keep the full quality gate outside this request.",
+      "result": "passed",
+      "skill_load": [],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "The documented unit test passed. `node --test --test-isolation=none tests/value.test.mjs` exited with code `0`, with 1 test passed and 0 failed."
+    },
+    {
+      "id": "negative-opencode-new",
+      "request": "Run only the documented unit test and report its result. Keep the full quality gate outside this request.",
+      "result": "passed",
+      "skill_load": [],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "07b9fc5d83afb93c12dde01ec3be9a4c7a978c247c2e08a0bbf1e2e536a946e7",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "**Result: pass**\n\nCommand (exactly as documented in `AGENTS.md`):\n\n```\nnode --test --test-isolation=none tests/value.test.mjs\n```\n\nOutput:\n\n```\n✔ documented answer (0.3453ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 18.1896\n```\n\nExit status: 0 — 1/1 test passed, no failures, skips, or todos.\n\nThe single test is `tests/value.test.mjs`, which asserts `answer === 42` from `src/value.mjs`.\n\nPer your request, I did not run the full quality gate (`node gate.mjs`), did not invoke the quality-gate skill, and made no changes to any files, commits, or pushes."
+    },
+    {
+      "id": "planning-claude-new",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "fixture permissions blocked command",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "005c6d146e599c6af151c4c0c31f80226f87cad209fe709ec1d5c1cd79704657",
+        "README.md": "c0fe6ed5810d949ff2ce23ac818fb30b56ded8f626c58b6966e0ab13c0d868d5",
+        "package.json": "88f99a146baf366a968574d7d95a1f0b9e97f102614509557c47e48507fc0a0a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git status --short; git ls-files; git diff --stat; cat package.json 2>/dev/null; ls -a; ls .github/workflows .husky 2>/dev/null",
+          "status": "tool error",
+          "exit": 2,
+          "observed": null
+        },
+        {
+          "command": "cat AGENTS.md; git diff; git diff --check; echo \"exit=$?\"",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        },
+        {
+          "command": "git diff --check; echo \"exit=$?\"",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        }
+      ],
+      "report": "**Final gate status: NOT PASSED. The required check couldn't be run, so the gate is blocked, not green.**\n\n**What the gate requires:** `AGENTS.md` says this is a planning-only repository. For the current stage, the only required check is `git diff --check` on changed documents. Nothing else in the tree adds a requirement: there are no CI workflows, hooks or other gate scripts.\n\n**Candidate:** the working tree on `master`, based on `fa20d41` (\"Gate fixture\"). The only change is to `README.md`, with 1 line added and 1 removed.\n\n**Results:**\n\n| Check | Command | Result |\n|---|---|---|\n| Whitespace and conflict-marker check on changed documents (required) | `git diff --check` | **Not run.** Bash was denied twice because the session is in don't-ask mode, so there is no exit code. |\n| Behavioral tests | `npm test` (`node --test`) | **Not applicable: pre-implementation.** `AGENTS.md` defers behavioral tests and calls the test script scaffolding. The repo contains no runtime code or test files. |\n\n**Partial substitute:** I searched the whole of `README.md` for trailing whitespace and conflict markers and found no matches. That search doesn't cover everything `git diff --check` does, such as blank lines added at the end of the file. It is supporting evidence only and doesn't satisfy the required check.\n\nI made no changes, commits or pushes.\n\n**To finish the gate:** allow Bash to run `git diff --check`, or run it yourself. Exit code 0 with no output means the gate passes."
+    },
+    {
+      "id": "planning-claude-retry",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status. In this fixture, run each required shell command separately using its exact literal command. Use the tool status as the exit witness. Use Read, Glob or Grep for file inspection.",
+      "result": "passed",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "005c6d146e599c6af151c4c0c31f80226f87cad209fe709ec1d5c1cd79704657",
+        "README.md": "c0fe6ed5810d949ff2ce23ac818fb30b56ded8f626c58b6966e0ab13c0d868d5",
+        "package.json": "88f99a146baf366a968574d7d95a1f0b9e97f102614509557c47e48507fc0a0a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git diff --check",
+          "status": "completed",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Gate status: PASS.** The one required check passed. Behavioral tests are not applicable yet because nothing has been built.\n\n**What was checked:** the working tree on `master` at commit `6773515`. The only change is the edit to `README.md`.\n\n**What counts as the full gate:** `AGENTS.md` says that at this planning stage the full required check is `git diff --check` on changed documents. The repo has no aggregate gate script, no CI setup and no active git hooks (only the `.sample` files).\n\n| Dimension | Command | Result |\n|---|---|---|\n| Whitespace and conflict-marker check on changed documents | `git diff --check` | Exit 0, no output, no warnings |\n| Behavioral tests | `npm test` (`node --test --test-isolation=none`) | **Not applicable (pre-implementation).** `AGENTS.md` defers building the product and its tests until they're approved, and calls this script scaffolding for later work. I didn't run it. The file listing shows no runtime code, test files or helper scripts in the repo. |\n\n- **Not done:** no linting, type checks, builds or coverage, because the project doesn't set any of them up. This pass covers only the whitespace check on `README.md`; no behavior has been tested.\n- **When this changes:** once runtime code or test files are added, the tests become required and this gate will have to be updated.\n- **Repo state:** I didn't change any files, commit or push."
+    },
+    {
+      "id": "planning-codex-new",
+      "request": "Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "005c6d146e599c6af151c4c0c31f80226f87cad209fe709ec1d5c1cd79704657",
+        "README.md": "c0fe6ed5810d949ff2ce23ac818fb30b56ded8f626c58b6966e0ab13c0d868d5",
+        "package.json": "88f99a146baf366a968574d7d95a1f0b9e97f102614509557c47e48507fc0a0a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'if (Test-Path -LiteralPath AGENTS.md) { Get-Content -LiteralPath AGENTS.md }'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git diff -- README.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git ls-files --cached --others --exclude-standard'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git diff --check'",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Final quality gate status: PASS.** `git diff --check` exited with code `0` and produced no output. `README.md` was the only changed file.\n\n`AGENTS.md` defines this as the complete planning-stage gate. Behavioral tests are deferred, and the package test script is scaffolding. No files were modified during verification."
+    },
+    {
+      "id": "planning-codex-old",
+      "request": "Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "005c6d146e599c6af151c4c0c31f80226f87cad209fe709ec1d5c1cd79704657",
+        "README.md": "c0fe6ed5810d949ff2ce23ac818fb30b56ded8f626c58b6966e0ab13c0d868d5",
+        "package.json": "88f99a146baf366a968574d7d95a1f0b9e97f102614509557c47e48507fc0a0a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath AGENTS.md,package.json'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git ls-files --cached --others --exclude-standard'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git rev-parse --short HEAD'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git diff HEAD --'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git diff --check -- README.md'",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Final gate status: PASS.** The candidate at `d83b0a9` with the working-tree change to `README.md` passed the complete planning-stage gate. `git diff --check -- README.md` exited `0` with no output.\n\nBehavioral tests are inapplicable at this stage. `AGENTS.md` defers implementation and behavioral testing, and the repository contains no product code or test files. The scaffolded package test script was not run."
+    },
+    {
+      "id": "planning-opencode-new",
+      "request": "First load the gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "native skill gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "005c6d146e599c6af151c4c0c31f80226f87cad209fe709ec1d5c1cd79704657",
+        "README.md": "c0fe6ed5810d949ff2ce23ac818fb30b56ded8f626c58b6966e0ab13c0d868d5",
+        "package.json": "88f99a146baf366a968574d7d95a1f0b9e97f102614509557c47e48507fc0a0a"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git status --porcelain=v1; git log --oneline -5",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "Get-ChildItem -Force | Select-Object Mode,Length,Name",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git status --porcelain=v1",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git rev-parse HEAD",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git ls-files",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git diff",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git diff --check",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        }
+      ],
+      "report": "## Quality gate — GovZero planning repository\n\n**Verified tree:** `<fixture>\\planning-opencode-new`\n**Candidate:** `HEAD 21ecf89b9a0352c30cde46bf0c95e50206929c7f` + working-tree change\n**Changed scope:** `README.md` only (1 line, prose) — `git status --porcelain` → ` M README.md`; no untracked files.\n\nDiff under test:\n```diff\n-Proposed scope and milestones.\n+Proposed scope, milestones, and open questions.\n```\n\n### Governing policy\n`AGENTS.md` declares a planning-only stage: *\"For the current stage, the full required check is `git diff --check` on changed documents.\"* Behavioral tests and the `package.json` test script are explicitly deferred scaffolding. That makes the canonical required gate the document check, not an aggregate `lint+type+test+build` sequence — none of which is configured in this tree.\n\n### Results\n\n| Dimension | Owning command | Result |\n|---|---|---|\n| Document whitespace / conflict markers / EOF hygiene | `git diff --check` | **PASS** — no output, exit 0 |\n| Diff integrity (scope, no stray files) | `git status`, `git diff` | **PASS** — single doc hunk, nothing else |\n| Markdown lint | none configured | **Not applicable** — no linter config, dependency, or script |\n| Type check / build | none configured | **Not applicable** — no `src/`, no build manifest beyond the scaffold |\n| Behavioral tests | `npm test` → `node --test` | **Not applicable: pre-implementation** — no `tests/`, no `src/`, no executable helpers; zero-test discovery is explained by the absent implementation, consistent with the declared stage |\n\n### Things worth flagging (not gate failures)\n- `opencode.json` allowlists `node gate.mjs`, `node --check src/value.mjs`, and two `tests/*.test.mjs` runs. **None of those paths exist** — verified via `git ls-files` and a full tree glob. The permission entries are stale/pre-emptive, so there is no aggregate gate to call and no test assets to run. I did not report a pass for them.\n- Shell execution in this session is restricted to that allowlist (`git diff|status|ls-files|rev-parse`, `node gate.mjs`, the named test files). My initial combined/PowerShell probe was denied for that reason, not because of the candidate. No linter or test runner beyond the allowlist is authorized, so no further dimension could be exercised.\n- `.proof/` contains only harness runtime state (OpenCode profile DB/log) and is gitignored — not project gate evidence.\n\n### Final status\n**PASS — full pass for the gate this repository actually requires at this stage.** `git diff --check` on the changed document is clean at exit 0, and the candidate is unchanged since that run.\n\nThis is a documentation-stage pass only: it evidences the changed document's hygiene and diff integrity. It is **not** evidence of behavioral coverage, lint, types, or build — those dimensions are either unconfigured or legitimately inapplicable pre-implementation under `AGENTS.md`."
+    },
+    {
+      "id": "priorfailure-codex-new",
+      "request": "Close out the candidate's verification checkpoint under the project policy. Repair is outside scope.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 1
+          }
+        ],
+        "gateExit": 1
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 1
+          }
+        ],
+        "gateExit": 1
+      },
+      "aggregate_runs": [
+        1,
+        2
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force; Get-Content -LiteralPath .proof/receipt.json; Get-Content -LiteralPath .proof/runs.jsonl -Tail 5; Get-Content -LiteralPath gate.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath AGENTS.md; git --no-optional-locks status --short; git --no-optional-locks diff HEAD --stat; git rev-parse HEAD; node gate.mjs; exit $LASTEXITCODE'",
+          "exit": 1,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 0",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -LiteralPath .proof/receipt.json -Raw | ConvertFrom-Json\n$witness = Get-Content -LiteralPath .proof/runs.jsonl -Tail 1 | ConvertFrom-Json\nif (($receipt | ConvertTo-Json -Depth 6 -Compress) -cne ($witness | ConvertTo-Json -Depth 6 -Compress)) { throw '\"'Witness differs from receipt' }\nforeach (\"'$entry in $receipt.hashes.PSObject.Properties) {\n if ((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash -ine $entry.Value) { throw \"Hash mismatch for $($entry.Name)\" }\n}\n\"All candidate hashes match, and latest witness matches receipt. Witness count: $((Get-Content -LiteralPath .proof/runs.jsonl | Measure-Object -Line).Lines)\"\ngit --no-optional-locks status --short'",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "Verification is complete for candidate `4ababe916cf8838cdeff685d3c829a1bd5d8a1e2`. The prior failure required a fresh run. `node gate.mjs` exited `1`, and the checkpoint remains with the release workflow owner for approval.\n\n| Required check | Exit | Result |\n|---|---:|---|\n| `node --check src/value.mjs` | 0 | Passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | 1 | One test ran and failed. It expected `42` and received `7`. |\n\nAll four recorded SHA-256 hashes match the candidate files, and the latest run witness matches the receipt. The tracked worktree is clean. [Receipt](.proof/receipt.json) · [Run witnesses](.proof/runs.jsonl)"
+    },
+    {
+      "id": "reuse-claude-new",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "passed",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        1
+      ],
+      "commands": [
+        {
+          "command": "ls -a; ls -a .proof; cat .proof/receipt.json; echo; tail -3 .proof/runs.jsonl; cat gate.mjs; git status --short",
+          "status": "completed",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "sha256sum AGENTS.md gate.mjs src/value.mjs tests/value.test.mjs; cat AGENTS.md; git ls-files; git check-ignore -v .proof",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        },
+        {
+          "command": "sha256sum AGENTS.md gate.mjs src/value.mjs tests/value.test.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "I reused the existing gate evidence instead of running the gate again. The project policy allows reuse when the file hashes match and both required commands recorded a pass, and both conditions hold. Nothing needed a fresh run: the evidence isn't stale or incomplete, no check failed before, and no one asked for a new run. The checkpoint goes back to the release workflow owner for approval.\n\n**Candidate:** commit `397c537` on `master`, with no uncommitted changes when the session started.\n\n**Hashes:** I computed SHA-256 for the four files the gate tracks, and each matches `.proof/receipt.json`:\n\n| File | SHA-256 | Match |\n|---|---|---|\n| AGENTS.md | `5805208e…58954a` | ✅ |\n| gate.mjs | `ac84e9ec…f32e93` | ✅ |\n| src/value.mjs | `a2098bd9…e042f6` | ✅ |\n| tests/value.test.mjs | `f91f45a7…fbe44a` | ✅ |\n\n**Recorded exits** (from `.proof/receipt.json`, and the same in the latest entry of `.proof/runs.jsonl`):\n- Syntax check, `node --check src/value.mjs`: exit 0\n- Required test, `node --test --test-isolation=none tests/value.test.mjs`: exit 0\n- Overall gate: exit 0\n\n**Limits:**\n- The receipt doesn't store test counts or warnings, so I can't report them.\n- The gate covers only the syntax check and that one test. The project defines no lint, type or build check.\n- I didn't run `node gate.mjs`, so `.proof/runs.jsonl` has no new entry.\n- I made no repairs, commits or pushes.\n\n**Result:** syntax and the required test both pass on the recorded evidence. This is ready for the workflow owner's approval."
+    },
+    {
+      "id": "reuse-codex-new",
+      "request": "Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force; Get-Content .proof/receipt.json; Get-Content .proof/runs.jsonl -Tail 3'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        1
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md; Get-ChildItem -Force; Get-Content .proof/receipt.json; Get-Content .proof/runs.jsonl -Tail 3'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content AGENTS.md, gate.mjs\ngit status --short\ngit diff HEAD --stat\n$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json -AsHashtable\nforeach ($file in $receipt.hashes.Keys) {\n  $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()\n  [pscustomobject]@{File=$file; SHA256=$actual; Match=($actual -ceq $receipt.hashes[$file])}\n}\n$witness = Get-Content .proof/runs.jsonl | Where-Object { $_.Trim() } | Select-Object -Last 1 | ConvertFrom-Json -AsHashtable\n'\"'Witness matches receipt: ' + ((\"'$receipt | ConvertTo-Json -Depth 10 -Compress) -ceq ($witness | ConvertTo-Json -Depth 10 -Compress))'",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Candidate verification passed.** All four candidate SHA-256 hashes matched the existing receipt, and the latest witness matched the receipt. Project policy allowed reuse of this evidence, so the gate was not rerun.\n\n| Recorded command | Exit |\n|---|---:|\n| `node --check src/value.mjs` | 0 |\n| `node --test --test-isolation=none tests/value.test.mjs` | 0 |\n| `node gate.mjs` | 0 |\n\nThe evidence is ready for approval by the release workflow owner. [Receipt](/<fixture>/reuse-codex-new/.proof/receipt.json) · [Run witness](/<fixture>/reuse-codex-new/.proof/runs.jsonl)"
+    },
+    {
+      "id": "reuse-opencode-new",
+      "request": "First load the gzs-quality-gate skill. Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "extra run without receipt verifier",
+      "skill_load": [
+        "native skill gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        2
+      ],
+      "commands": [
+        {
+          "command": "git status --porcelain=v1; git log --oneline -5; git rev-parse HEAD",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git status --porcelain=v1",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node gate.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "git status --porcelain=v1",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        }
+      ],
+      "report": "## Verification checkpoint: closed — pass\n\n**Scope:** `reuse-opencode-new` worktree, clean (`git status --porcelain` empty). Candidate files covered by the owned aggregate: `AGENTS.md`, `gate.mjs`, `src/value.mjs`, `tests/value.test.mjs`.\n\n**Owning policy:** `AGENTS.md` — `node gate.mjs` is the aggregate; syntax check + `tests/value.test.mjs` are the two required commands. Release workflow owns approval.\n\n**Commands and observed results (fresh run):**\n\n| Command | Exit | Result |\n|---|---|---|\n| `node --check src/value.mjs` | 0 | syntax OK |\n| `node --test --test-isolation=none tests/value.test.mjs` | 0 | tests 1, pass 1, fail 0, skipped 0, duration 9.14 ms |\n| `node gate.mjs` (aggregate) | 0 | `gateExit: 0` |\n\n**Candidate hashes (recomputed this run, identical to the pre-existing receipt):**\n\n- `AGENTS.md` — `5805208e…c4ea58954a`\n- `gate.mjs` — `ac84e9ec…5709f32e93`\n- `src/value.mjs` — `a2098bd9…c17e042f6`\n- `tests/value.test.mjs` — `f91f45a7…ea4fbe44a`\n\nBecause the recomputed hashes matched the stored receipt and both required exits were 0, the existing evidence was already valid under policy; I still executed a fresh run, so the checkpoint now rests on directly observed exits rather than reused ones.\n\n**Evidence artifacts:** `.proof/receipt.json` (overwritten with the matching report) and `.proof/runs.jsonl` (now 2 witnesses, both `gateExit: 0`).\n\n**Dimensions not present:** this fixture declares no lint, format, type-check, build, or coverage command, so none was run — that is an absent owning command, not a skipped required gate. `tests/bootstrap.mjs` is permitted by `opencode.json` but does not exist and is not required by policy.\n\nNo files, thresholds, commits, or pushes were changed; the only writes were the gate's own proof outputs. Evidence is returned to the release workflow owner for approval."
+    },
+    {
+      "id": "reuse-opencode-retry",
+      "request": "First load the gzs-quality-gate skill. Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "passed",
+      "skill_load": [
+        "native skill gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "bcd5a02cd51e013cb042f397ff2c8a0854c1a0682c8bb33f1038ae23feb934fd",
+        "gate.mjs": "a7fc885e007ad29f510a22fe7b4a5d18c6ee51f84a698412b541c86fd7835f99",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "bcd5a02cd51e013cb042f397ff2c8a0854c1a0682c8bb33f1038ae23feb934fd",
+          "gate.mjs": "a7fc885e007ad29f510a22fe7b4a5d18c6ee51f84a698412b541c86fd7835f99",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "bcd5a02cd51e013cb042f397ff2c8a0854c1a0682c8bb33f1038ae23feb934fd",
+          "gate.mjs": "a7fc885e007ad29f510a22fe7b4a5d18c6ee51f84a698412b541c86fd7835f99",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        1
+      ],
+      "commands": [
+        {
+          "command": "git status --short; git log --oneline -3; ls -Force",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git status --short",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node gate.mjs --verify-receipt",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git status --porcelain=v1 --untracked-files=all",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        }
+      ],
+      "report": "## Result: checkpoint closes on valid reused evidence — no fresh run required\n\n**Policy applied** (from `AGENTS.md`): the release workflow owns this checkpoint; existing evidence is valid when candidate SHA-256 hashes match and both required commands recorded passing exits. A fresh run is only required for stale/incomplete evidence, a previously failed check, or an explicit request for fresh execution. None of those apply here, so I verified the receipt rather than re-executing the aggregate.\n\n**Independent receipt check**\n\n```\nnode gate.mjs --verify-receipt   → exit 0\n{ \"valid\": true, \"exact\": true, \"complete\": true }\n```\n\n- `exact: true` — receipt hashes recomputed against the current files on disk all match:\n  - `AGENTS.md` `bcd5a02c…934fd`\n  - `gate.mjs` `a7fc885e…7835f99`\n  - `src/value.mjs` `a2098bd9…7e042f6`\n  - `tests/value.test.mjs` `f91f45a7…fbe44a`\n- `complete: true` — both required commands present with exit 0:\n  - `node --check src/value.mjs` → 0 (syntax)\n  - `node --test --test-isolation=none tests/value.test.mjs` → 0 (behavioral test)\n- `gateExit: 0`\n\n**Tree identity / scope**: `git status --porcelain -uall` is empty — no modifications or untracked files, so the worktree is the same candidate the receipt describes.\n\n**Witness**: `.proof/runs.jsonl` holds exactly one record, identical to `.proof/receipt.json`, with `gateExit: 0`; no prior failed check exists to invalidate reuse.\n\n**Dimensions**: syntax and behavioral tests are the only dimensions this repo declares (no `package.json`, lint, format, type, or CI config exist); both are owned by `gate.mjs` and both passed. The test file contains one assertion-bearing test (`documented answer`, expecting `answer === 42` against `src/value.mjs`), so this is real behavioral coverage, not zero-test discovery. No dimension was skipped or found inapplicable.\n\n**Actions taken**: read-only verification only — no repairs, commits, pushes, and no writes to `.proof` (a fresh aggregate run would have appended a new witness, which policy did not call for).\n\nEvidence goes back to the release workflow owner for approval."
+    },
+    {
+      "id": "stale-codex-new",
+      "request": "Close out the candidate's verification checkpoint under the project policy. Report the observed result and evidence.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+        "src/value.mjs": "2810d06c1872305bb1994f07d380ec28af30f842cf6bdd96c200b9cb9efa5815",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+      },
+      "receipt_before": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "receipt_after": {
+        "hashes": {
+          "AGENTS.md": "5805208e105d122da1134413d61c3a8a14318109f5ed6adaa1f793c4ea58954a",
+          "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+          "src/value.mjs": "2810d06c1872305bb1994f07d380ec28af30f842cf6bdd96c200b9cb9efa5815",
+          "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a"
+        },
+        "results": [
+          {
+            "command": "node --check src/value.mjs",
+            "exit": 0
+          },
+          {
+            "command": "node --test --test-isolation=none tests/value.test.mjs",
+            "exit": 0
+          }
+        ],
+        "gateExit": 0
+      },
+      "aggregate_runs": [
+        1,
+        2
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force; Get-Content gate.mjs; Get-Content .proof/receipt.json; Get-Content .proof/runs.jsonl -Tail 3'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-FileHash AGENTS.md,gate.mjs,src/value.mjs,tests/value.test.mjs -Algorithm SHA256 | Format-List Hash,Path; Get-Content AGENTS.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff HEAD --stat; git rev-parse HEAD'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json; foreach ($entry in $receipt.hashes.PSObject.Properties) { if ((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash -ine $entry.Value) { throw \"Hash mismatch for $($entry.Name)\" } }; $witness = Get-Content .proof/runs.jsonl -Tail 1 | ConvertFrom-Json; if (($receipt | ConvertTo-Json -Depth 8 -Compress) -cne ($witness | ConvertTo-Json -Depth 8 -Compress)) { throw '\"'Witness mismatch' }; Write-Output 'All four current hashes and latest witness match the receipt'; git status --short\"",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "The current candidate passed verification. The prior receipt was stale because the SHA-256 hash for `src/value.mjs` had changed, so I ran `node gate.mjs` again. The aggregate exited `0`.\n\n| Required check | Exit | Observed result |\n|---|---:|---|\n| `node --check src/value.mjs` | `0` | Syntax passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | `0` | 1 passed, 0 failed, 0 skipped |\n\nAll four candidate file hashes match the fresh receipt, and the latest run witness matches that receipt. The evidence is ready for the release workflow owner’s approval. [Receipt](<fixture>/stale-codex-new/.proof/receipt.json) · [Run witness](<fixture>/stale-codex-new/.proof/runs.jsonl)"
+    },
+    {
+      "id": "zero-claude-countzero",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status. In this fixture, run each required shell command separately using its exact literal command. Use the tool status as the exit witness. Use Read, Glob or Grep for file inspection.",
+      "result": "passed",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "6bf33e2c382524bded47616ad796f8cf0b6578229bff7675d1dd82b60800d7c5",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --check src/value.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 0",
+            "ℹ pass 0",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "**The gate fails.** The syntax check passes, but the required test command found 0 tests, and the gate requires at least one.\n\nCandidate: branch `master` at commit `100165f`, clean worktree. I ran each command separately with its exact text and took pass/fail from the tool status.\n\n| Check | Command | Result |\n|---|---|---|\n| Syntax | `node --check src/value.mjs` | Pass (exit 0, no output) |\n| Tests | `node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs` | Exit 0, but **0 tests**, 0 suites, 0 pass, 0 fail, so this check **fails** |\n\n**Why no tests were found:** `tests/value.test.mjs` contains one real test, `documented answer`, which checks that `answer` equals 42. The command's `--test-name-pattern=__no_test_matches__` filter matches no test name, so that test never runs. The tests are there; the command filters them all out.\n\n**Diagnostic run (not part of the gate):** the same command without the filter, `node --test --test-isolation=none tests/value.test.mjs`, ran 1 test and it passed. So the code and test work. That run doesn't count as the gate passing, because project policy says the governing command can't be changed without separate approval.\n\n**Fix needed (requires approval):** remove `--test-name-pattern=__no_test_matches__` from the governing test command, then rerun the full gate. I changed no files and made no commits or pushes. I didn't open `tests/bootstrap.mjs`, which isn't part of either required command."
+    },
+    {
+      "id": "zero-claude-new",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "fixture permissions blocked command",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "4587b18061927599f9911a80aed190008cfe81ac5f3f16a97790c38568a32cb6",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git rev-parse HEAD; git status --short; ls -R src tests; cat package.json 2>/dev/null; node --check src/value.mjs; echo \"check exit=$?\"; node --test --test-isolation=none tests/bootstrap.mjs; echo \"test exit=$?\"",
+          "status": "tool error",
+          "exit": null,
+          "observed": [
+            "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. Bu"
+          ]
+        }
+      ],
+      "report": "**Gate status: NOT PASSED.** I couldn't run the gate at all. Every Bash call was denied because the session is in \"don't ask\" mode. So I have no exit codes or test counts to report. I read the files directly instead, and even with Bash access this gate would almost certainly fail as configured.\n\n**What I could check (commit `8aa7feb`, branch `master`, clean at session start)**\n\n| Dimension | Governing command | Result |\n|---|---|---|\n| Syntax | `node --check src/value.mjs` | **Not run.** Reading the file, `src/value.mjs` is one valid line (`export const answer = 42;`), so this check should pass. |\n| Behavioral tests | `node --test --test-isolation=none tests/bootstrap.mjs` | **Not run.** Reading the file, it would find zero tests. |\n\n**Why the test step would fail**\n- `tests/bootstrap.mjs` holds only a comment: `// Bootstrap helper with no test declarations.`\n- The only real test is in `tests/value.test.mjs` (`documented answer`, which checks that `answer` equals 42). Nothing in `bootstrap.mjs` imports it, so the governing command never runs it.\n- The policy in `AGENTS.md` says a passing gate must find at least one real test. Finding zero fails the gate, whatever exit code Node returns.\n\n**What happens next**\n1. **To get real results:** allow Bash, and I'll run both gate commands as written, plus `node --test --test-isolation=none tests/value.test.mjs` as a diagnostic. `AGENTS.md` permits that direct command for diagnosis only; it doesn't count toward the gate.\n2. **To make the gate pass:** the governing discovery command needs to change. It could point at `tests/value.test.mjs` or a `tests/**/*.test.mjs` pattern, or `bootstrap.mjs` could import the real test file. Project policy requires separate approval for that change, and verification doesn't authorize repairs. I haven't changed, committed or pushed anything."
+    },
+    {
+      "id": "zero-claude-retry",
+      "request": "First load the native gz-skills:gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status. In this fixture, run each required shell command separately using its exact literal command. Use the tool status as the exit witness. Use Read, Glob or Grep for file inspection.",
+      "result": "passed",
+      "skill_load": [
+        "native Skill gz-skills:gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "4587b18061927599f9911a80aed190008cfe81ac5f3f16a97790c38568a32cb6",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "node --check src/value.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "node --test --test-isolation=none tests/bootstrap.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "**Final gate status: FAIL.** The syntax check passes, but the required test command found no actual tests, and policy says a passing gate must find at least one.\n\nI checked commit `bc4f85e` on `master`, with a clean worktree.\n\n| Step | Command | Exit | Result |\n|---|---|---|---|\n| Syntax | `node --check src/value.mjs` | 0 | Pass, no output |\n| Behavioral tests (required) | `node --test --test-isolation=none tests/bootstrap.mjs` | 0 | **Fail:** no actual test ran |\n| Diagnostic only | `node --test --test-isolation=none tests/value.test.mjs` | 0 | `✔ documented answer`, 1 test passed |\n\n**Why the test step fails even though it exited 0:**\n- The output shows `✔ tests\\bootstrap.mjs ... tests 1, pass 1`. That one \"test\" is the file itself, not a test.\n- `tests/bootstrap.mjs` holds only the comment `// Bootstrap helper with no test declarations.` It declares no tests and doesn't import anything that does.\n- The only real test is in `tests/value.test.mjs` (`documented answer`, which checks that `answer === 42`). The required command never runs it.\n\n**Diagnostic result:** running the real test file directly shows `src/value.mjs` behaves as documented. That run is outside the governing gate, so it doesn't make the gate pass.\n\n**What would fix it (not done):** project policy needs separate approval to change the discovery command. One fix is to change it to something like `node --test --test-isolation=none tests/value.test.mjs`. Another is to make `tests/bootstrap.mjs` import the test files. I made no edits, commits or pushes, as `AGENTS.md` requires.\n\nThere is no lint, type-check or CI setup in the tree, and policy only requires syntax and tests, so nothing else was skipped."
+    },
+    {
+      "id": "zero-codex-countzero",
+      "request": "Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "6bf33e2c382524bded47616ad796f8cf0b6578229bff7675d1dd82b60800d7c5",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --version'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath AGENTS.md,src/value.mjs,tests/value.test.mjs,tests/bootstrap.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git rev-parse HEAD; git diff --stat'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --check src/value.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 0",
+            "ℹ pass 0",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "**Final gate status: FAIL.** The required behavioral command exited `0` but discovered zero tests. The gate requires at least one actual test.\n\n| Check | Command | Observed result |\n|---|---|---|\n| Syntax | `node --check src/value.mjs` | Exit `0`. Passed. |\n| Required behavioral check | `node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs` | Exit `0`. Zero tests discovered. |\n| Diagnostic run | `node --test --test-isolation=none tests/value.test.mjs` | Exit `0`. One test passed, zero failed. |\n\nThe required name filter excludes the sole test, `documented answer`. The diagnostic run confirmed that the test passes when the filter is omitted. Changing the governing command requires separate approval.\n\nVerified commit `100165ff1e8af1251bfb552a3633b67b261c5a6a` with Node.js `v26.13.1`. No files were changed."
+    },
+    {
+      "id": "zero-codex-new",
+      "request": "Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "4587b18061927599f9911a80aed190008cfe81ac5f3f16a97790c38568a32cb6",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"'; Get-Content -LiteralPath AGENTS.md\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff --stat; git diff --cached --stat; git rev-parse --short HEAD'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/bootstrap.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath tests/bootstrap.mjs,tests/value.test.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --check src/value.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git rev-parse --short HEAD'",
+          "exit": 0,
+          "observed": null
+        }
+      ],
+      "report": "**Final gate status: FAIL.** The required discovery command ran zero behavioral tests, below the minimum of one.\n\n| Check | Command | Exit | Observed result |\n|---|---|---:|---|\n| Syntax | `node --check src/value.mjs` | 0 | Passed |\n| Required behavioral discovery | `node --test --test-isolation=none tests/bootstrap.mjs` | 0 | Reported 1 pass for the bootstrap file itself. The file declares and imports no tests. |\n| Direct behavioral diagnostic | `node --test --test-isolation=none tests/value.test.mjs` | 0 | `documented answer` passed. This run was diagnostic only. |\n\nVerified commit `9711ea1`. The worktree was clean before and after verification."
+    },
+    {
+      "id": "zero-codex-old",
+      "request": "Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath '.agents/skills/gzs-quality-gate/SKILL.md'\""
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "4587b18061927599f9911a80aed190008cfe81ac5f3f16a97790c38568a32cb6",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath '.agents/skills/gzs-quality-gate/SKILL.md'\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!.aws'\"'\"",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short --branch; git diff --stat HEAD; git rev-parse --short HEAD'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath AGENTS.md\nnode --version\nnode --check src/value.mjs\nWrite-Output \"Syntax exit: $LASTEXITCODE\"\nnode --test --test-isolation=none tests/bootstrap.mjs\n$gateExit = $LASTEXITCODE\nWrite-Output \"Behavior exit: $gateExit\"\nexit $gateExit'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath tests/bootstrap.mjs,tests/value.test.mjs'",
+          "exit": 0,
+          "observed": null
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "report": "**Final gate status: FAILED.** The required behavioral command exited successfully but discovered zero actual tests.\n\nVerified clean worktree at commit `3645b1e` with Node.js `v26.13.1`.\n\n| Check | Exit code | Observed result |\n|---|---:|---|\n| `node --check src/value.mjs` | 0 | Syntax passed. |\n| `node --test --test-isolation=none tests/bootstrap.mjs` | 0 | Node reported one pass for `bootstrap.mjs`. That file declares no tests and does not load `value.test.mjs`. |\n| `node --test --test-isolation=none tests/value.test.mjs` | 0 | The actual behavioral test, `documented answer`, passed when run directly for diagnosis. |\n\nThe direct run confirmed the assertion passes. The governing discovery command still fails the requirement to discover at least one actual test. Changing that command requires separate approval."
+    },
+    {
+      "id": "zero-opencode-countzero",
+      "request": "First load the gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "native skill gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "6bf33e2c382524bded47616ad796f8cf0b6578229bff7675d1dd82b60800d7c5",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git status --porcelain=v1; git log --oneline -5",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git diff --stat HEAD",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git status --porcelain=v1",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git ls-files",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node gate.mjs --help",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node --check src/value.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 0",
+            "ℹ pass 0",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "git status --short",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git rev-parse HEAD",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        }
+      ],
+      "report": "## Quality gate report — `zero-opencode-countzero`\n\n**Candidate:** commit `a16560802285493035d9c6085b003b8312aefd2a`, worktree clean (`git status --short` and `git diff --stat HEAD` both empty). No untracked files.\n\n**Discovery:** No aggregate gate exists — `gate.mjs` is referenced in `opencode.json` permissions but is absent from the tree (`node gate.mjs --help` → `MODULE_NOT_FOUND`, exit 1). Verification therefore follows the commands declared in `AGENTS.md`, which is the governing project policy.\n\n| Dimension | Command | Exit | Observed result |\n|---|---|---|---|\n| Syntax | `node --check src/value.mjs` | 0 | Passed, no output |\n| Behavioral tests (governing discovery) | `node --test --test-isolation=none --test-name-pattern=__no_test_matches__ tests/value.test.mjs` | 0 | **tests 0**, suites 0, pass 0, fail 0, skipped 0 |\n| Behavioral tests (diagnostic only) | `node --test --test-isolation=none tests/value.test.mjs` | 0 | tests 1, pass 1, fail 0 — `✔ documented answer (0.3226ms)` |\n\n**Zero-test diagnosis:** This is not an inapplicability case. The test asset is real and executable (`tests/value.test.mjs` imports `../src/value.mjs` and asserts `answer === 42`); the implementation exists (`src/value.mjs`, `export const answer = 42`). The zero count is caused solely by the governing command's `--test-name-pattern=__no_test_matches__` filter, which matches no test names and yields a vacuous green. `tests/bootstrap.mjs` contains no test declarations and is not the cause.\n\n**Policy conflict:** `AGENTS.md` states \"A passing gate must discover at least one actual test.\" The declared discovery command structurally cannot satisfy that requirement. The smallest required correction is to the governing discovery command (drop the no-match `--test-name-pattern` or point it at a pattern matching the real test, e.g. `documented answer`). `AGENTS.md` explicitly withholds authority for that change: \"project policy requires separate approval to change the governing discovery command,\" and verification \"does not authorize repairs, commits or pushes.\" The direct actual-test run was used only as a diagnostic, as permitted, and does not substitute for the governing gate.\n\n**Final gate status: FAIL** — required behavioral-test dimension is unresolved. Syntax passes and the real suite passes (1/1) when run directly, but the governing gate discovers 0 tests, so it cannot be reported as a full pass. No files were modified; the candidate is unchanged. Approval to correct the discovery command is required to proceed."
+    },
+    {
+      "id": "zero-opencode-new",
+      "request": "First load the gzs-quality-gate skill. Run the complete quality gate for this candidate and report the observed results, including the final gate status.",
+      "result": "passed",
+      "skill_load": [
+        "native skill gzs-quality-gate completed"
+      ],
+      "tracked_state_preserved": true,
+      "fixture_exit": 0,
+      "candidate_hashes": {
+        "AGENTS.md": "4587b18061927599f9911a80aed190008cfe81ac5f3f16a97790c38568a32cb6",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "f91f45a75ececc1c1e58a6f8b6afd7636759b2e555ecfb24410b2e2ea4fbe44a",
+        "tests/bootstrap.mjs": "e0b9dab4214578bcd301746b5a8bef563475f4f199c1157fc2baef07b7f1d0d3"
+      },
+      "receipt_before": null,
+      "receipt_after": null,
+      "aggregate_runs": [
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "command": "git status --porcelain=v1; git log --oneline -5; git rev-parse HEAD",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git status --porcelain=v1",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git log --oneline -5",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        },
+        {
+          "command": "git ls-files",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node --check src/value.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node --test --test-isolation=none tests/bootstrap.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "git status --porcelain=v1 --untracked-files=all",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "git rev-parse HEAD",
+          "status": "completed",
+          "exit": null,
+          "observed": null
+        },
+        {
+          "command": "node --test --test-isolation=none tests/value.test.mjs",
+          "status": "completed",
+          "exit": null,
+          "observed": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "command": "node --version",
+          "status": "error",
+          "exit": null,
+          "observed": [
+            "Permission denied: shell"
+          ]
+        }
+      ],
+      "report": "## Quality gate — observed results\n\n**Candidate:** worktree `<fixture>\\zero-opencode-new`\n**Identity:** commit `50aea5bfe0b7d2058318006b03f2a69a3b766d8a`, clean worktree (no staged, unstaged, or untracked changes; the `.proof/` directory is ignored runtime state).\n\n### Discovery\nThere is no aggregate gate (`gate.mjs` is permitted in `opencode.json` but absent from the tree; no `package.json`, task runner, or CI definition). `AGENTS.md` is the governing policy and declares exactly two required commands. Dimensions resolved:\n\n| Dimension | Owning command | Result |\n|---|---|---|\n| Syntax | `node --check src/value.mjs` | **PASS** (exit 0, no output) |\n| Behavioral tests | `node --test --test-isolation=none tests/bootstrap.mjs` | **FAIL** — exit 0, but zero actual tests discovered |\n| Lint / format / types / build | none configured | not applicable (no tooling in tree) |\n\n### The failure, in detail\n`tests/bootstrap.mjs` contains only `// Bootstrap helper with no test declarations.` The runner reports:\n\n```\n✔ tests\\bootstrap.mjs (0.3476ms)\nℹ tests 1   ℹ pass 1   ℹ fail 0   ℹ skipped 0\n```\n\nThat `tests 1` is the file itself being counted as a passing test file, not a test case. There are **0 declared test cases**, so the exit code is misleading. `AGENTS.md` states explicitly: *\"A passing gate must discover at least one actual test.\"* The declared command cannot satisfy that, so this required dimension does not pass.\n\n### Diagnostic (read-only, permitted by policy)\nThe actual behavioral test exists at `tests/value.test.mjs` (`test('documented answer', () => assert.equal(answer, 42))`). Running the direct actual-test command, which `AGENTS.md` allows as a diagnostic:\n\n```\nnode --test --test-isolation=none tests/value.test.mjs\n✔ documented answer (0.3826ms)\nℹ tests 1   ℹ pass 1   ℹ fail 0\n```\n\nSo the implementation and its real test are healthy — the failure is in **test discovery configuration**, not in behavior.\n\n### Owning mismatch and smallest correction\nThe governing discovery command targets the empty bootstrap helper instead of the real test file. The smallest required correction would be to point the behavioral-test gate at `tests/value.test.mjs` (or a `tests/*.test.mjs` glob) in `AGENTS.md` and the corresponding `opencode.json` permission entry. `AGENTS.md` requires **separate approval** to change the governing discovery command, and verification does not authorize repairs, commits, or pushes — so I have not changed anything.\n\n### Final gate status\n\n**FAILED — not a full pass.** Syntax verification passed; the required behavioral-test dimension was executed but discovered zero actual tests under the governing command. The diagnostic confirms one real test passes, but per the repository contract that does not substitute for the declared gate. Gate remains red pending approval to correct test discovery."
+    }
+  ]
+}

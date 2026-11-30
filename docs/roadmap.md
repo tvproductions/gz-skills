@@ -5,6 +5,16 @@ contracts and evidence remain in the linked records. The order below is the
 recommended next-work order, not approval to implement or publish a proposal.
 It introduces no issue graph or adopting-project lifecycle.
 
+## Pending 0.15.1 scope
+
+Published `v0.15.0` at `fa8bc11d05d57eb98484cbdae81033ea825db956`
+→ pending **0.15.1 patch**. The selected scope is a compatible correction to
+`gzs-quality-gate` (**0.1.3 → 0.1.4**) for evidence reuse and final-run
+applicability. Acceptance uses the publisher checks and native trials for
+current, invalid and missing evidence, planning-only checks, zero-test
+discovery and the project's approval boundary. The candidate checks and
+individual stable review are complete. [Stable review](review/gzs-quality-gate-2026-11-29-stable.md)
+
 ## Published 0.15.0 scope
 
 Published [0.14.0](evidence/2026-11-21-0.14.0-release.md) at `0cbd2359c64b473d6c109e1296118f2475057fbc` → **0.15.0 minor**. The [approved design, section 6](superpowers/specs/2026-11-27-gzlite-rename-and-tool-split-design.md) and [six-task plan](superpowers/plans/2026-11-27-gz-skills-0.15.0.md) govern the incompatible catalog changes. The release retires the bundled Python tools, moves language guidance into references, replaces three public skill IDs and updates router, manifests, publisher gates and migration guidance. The [changelog](../CHANGELOG.md#0150---2026-11-28) records individual version decisions. The OpenCode 2.x adapter and its native test stay in the repository.
@@ -139,7 +149,7 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | One-by-one stable-contract reviews | In progress; gz-skills | Git sync has [stable-contract acceptance](review/gzs-git-sync-2026-10-25-acceptance.md). The [dependency-update initial review](review/gzs-update-dependencies-2026-11-08.md) is complete: keep corrected candidate 0.4.1, with the initial finding closed. Native baseline and execution evidence are next for stable acceptance. Quality gate is next without an initial review. Router invocation-guidance findings remain separate. Cover all twenty skills in the [review queue](review/README.md). |
+| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [Git sync baseline](review/gzs-git-sync-2026-10-25-acceptance.md), [dependency update 0.5.1](review/gzs-update-dependencies-2026-11-29-native.md), and [quality gate candidate 0.1.4](review/gzs-quality-gate-2026-11-29-stable.md) have stable-contract acceptance. Repository hygiene is next for an initial review. Router invocation-guidance findings remain open. The [review queue](review/README.md) covers all twenty-one skills. |
 | 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
 | 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
 | 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |

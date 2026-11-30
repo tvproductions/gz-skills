@@ -6,6 +6,15 @@ fleet updates.
 
 ## Unreleased
 
+## 0.15.1 - 2026-11-29
+
+- Bundle **0.15.1** updates `gzs-quality-gate` from 0.1.3 to 0.1.4. Reuse
+  complete evidence for the final candidate when project policy allows it, and
+  count a complete current run toward final verification. Run fresh checks
+  when evidence is absent, stale, incomplete, or unsuccessful, or when the
+  project or user requires execution. This compatible correction preserves
+  the project's checks, thresholds, and approval authority.
+
 - Revalidate dependency freshness on November 15: official sources still match
   every managed pin and uv leaves the lock unchanged. Record current starter
   policy applicability, environment/audit results and repository checks in the

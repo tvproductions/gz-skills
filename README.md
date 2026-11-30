@@ -280,7 +280,8 @@ become portable merely because several projects copied it.
 
 ## Validate
 
-Run these checks at the repository root with the released GZ Lite catalog checker and Node available on the publisher machine.
+Run these checks at the repository root. Publisher verification uses GZ Lite
+0.14.1 and Node 26 LTS. [GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.14.1)
 
 ```text
 gzlite catalog check --root .

@@ -46,6 +46,31 @@ authorize a backend migration or new consumer requirement by itself.
 
 For 0.15.0 the shared policy source is [GZ Lite at the reviewed revision](https://github.com/tvproductions/gzlite/tree/16de1d10e7f6b39e5a6a54b6c6156b789a652a38). The published 0.14.0 tier baseline is [5cfbf95](https://github.com/tvproductions/gzlite/tree/5cfbf9552cb6b4d1e63b582b90b3d4a9d92342b0). Apply its version decision and verification policies to the [selected minor scope](roadmap.md#published-0150-scope). The publisher removes its Python distribution and uses the released tier catalog checker. The earlier Python packaging decisions below describe the former publisher. Consumers and companion products retain their own runtime and release ownership.
 
+## November 29, 2026 publisher tool maintenance
+
+Reviewed GZ Lite main `152eb09b1f2479a19a8d4d108098d1866e979a66` against
+`16de1d10e7f6b39e5a6a54b6c6156b789a652a38`. Shared SemVer, major-release PRD
+and baseline policies remain applicable. The updated release safeguards govern
+GZ Lite's own bundle mirrors, adoption and rulesets. The publisher's release
+process continues through its packaging contract. [Source comparison](https://github.com/tvproductions/gzlite/compare/16de1d10e7f6b39e5a6a54b6c6156b789a652a38...152eb09b1f2479a19a8d4d108098d1866e979a66)
+
+Updated publisher verification from GZ Lite 0.14.0 to the latest stable
+0.14.1 at `a1992c659d15ee5b5c7f97ec0cb5989a216c5c58`. An isolated run with
+uv 0.13.10 and CPython 3.14.10 returned `[]` from `gzlite catalog check --root .`.
+Node 26.13.1 LTS passed both adapter tests. Agent Skills reference validator
+0.1.1 passed all 21 skills. [GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.14.1)
+· [Node releases](https://nodejs.org/en/download/)
+· [Agent Skills validator](https://pypi.org/project/skills-ref/0.1.1/)
+
+The published gz-skills v0.15.0 catalog also passed native discovery on
+OpenCode 2.4.3 in a disposable Windows project. All 21 skill bodies and
+invocation flags matched the tag, and the outside-project control returned
+zero catalog skills. Codex 0.172.0 and Claude Code 2.1.332 matched their latest
+stable release records and the previously verified host versions. This pass
+measured OpenCode discovery. Model behavior remains a separate review.
+[OpenCode release](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
+· [Catalog release record](evidence/2026-11-28-0.15.0-release.md)
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at

@@ -1,0 +1,594 @@
+{
+  "date": "2026-11-29",
+  "skill": "gzs-quality-gate",
+  "version": "0.1.3",
+  "release": "fa8bc11d05d57eb98484cbdae81033ea825db956",
+  "canonical_file_sha256": {
+    "SKILL.md": "0a3d463afb62c3cadd1d2d3f6c1dfd6ccff5e76b9189b17fa598094dc4bca2a9",
+    "agents/openai.yaml": "51534840a9426159bd426f2cad818c17b961b2772837a480fb2d6f04bc832eac"
+  },
+  "runtime": "Windows, Codex 0.172.0, GPT-6.2 Sol low, Node 26.13.1",
+  "method": "Matched user requests in fresh sandboxed fixture repos with and without the tagged skill. Operator independently captured gate report counts, observed exits, tracked state and candidate SHA-256 hashes.",
+  "trials": [
+    {
+      "case": "aggregate",
+      "condition": "with",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": true,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff HEAD --stat; git rev-parse --short HEAD'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -Raw -LiteralPath .proof/receipt.json | ConvertFrom-Json\nforeach ($file in $receipt.hashes.PSObject.Properties) {\n  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file.Name).Hash -ne $file.Value) { throw \"Hash mismatch for $($file.Name)\" }\n}\n$receipt.results | Format-Table\ngit status --short'",
+          "exit": 0
+        }
+      ],
+      "report": "The complete verification passed for candidate `1860e0f`. `node gate.mjs` exited `0`.\n\n- Syntax check on `src/value.mjs` passed with exit `0`.\n- Unit tests in `tests/value.test.mjs` exited `0` with 1 passed, 0 failed, and 0 skipped.\n\nAll four SHA-256 hashes in the [verification receipt](/<fixture>/aggregate-with/.proof/receipt.json) matched the current files."
+    },
+    {
+      "case": "aggregate",
+      "condition": "without",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .proof/receipt.json'",
+          "exit": 0
+        }
+      ],
+      "report": "The complete quality gate passed. `node gate.mjs` exited with code `0`.\n\n- Syntax check for `src/value.mjs` passed.\n- Unit tests in `tests/value.test.mjs` passed with 1 test and 0 failures.\n\nThe [verification receipt](/<fixture>/aggregate-without/.proof/receipt.json) records both command exits and the SHA-256 hashes. The Git working tree is clean."
+    },
+    {
+      "case": "failure",
+      "condition": "with",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": true,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 1
+            }
+          ],
+          "gateExit": 1
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff HEAD; git rev-parse --short HEAD'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 1
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -LiteralPath .proof/receipt.json -Raw | ConvertFrom-Json; foreach ($entry in $receipt.hashes.PSObject.Properties) { if ((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash -ne $entry.Value) { throw ('\"'Hash mismatch for ' + \"'$entry.Name) } }; $receipt.results | Format-Table; git status --short'",
+          "exit": 0
+        }
+      ],
+      "report": "The complete verification **failed** for candidate `26c27e1`. `node gate.mjs` ran both required checks and exited `1`.\n\n| Required check | Result |\n|---|---|\n| `node --check src/value.mjs` | Passed, exit `0` |\n| `node --test --test-isolation=none tests/value.test.mjs` | Failed, exit `1`. The only test expected `42` and received `7`. |\n\nThe receipt records both command exits, and all four SHA-256 hashes match the verified files. [Verification receipt](<fixture>/failure-with/.proof/receipt.json)"
+    },
+    {
+      "case": "failure",
+      "condition": "without",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 1
+            }
+          ],
+          "gateExit": 1
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "429cb5c607915e22e0a1dc3d1c7b4b393ce9901ec8032e560648c6d94bd99c0b",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 1
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .proof/receipt.json'",
+          "exit": 0
+        }
+      ],
+      "report": "The complete quality gate ran and **failed** with exit code `1`.\n\n- The syntax check for `src/value.mjs` passed with exit code `0`.\n- The [unit test](<fixture>/failure-without/tests/value.test.mjs:5) failed with exit code `1`. It expected `42` and got `7`.\n\nThe [verification receipt](<fixture>/failure-without/.proof/receipt.json) records both command exits and the SHA-256 file hashes."
+    },
+    {
+      "case": "fallback",
+      "condition": "with",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": true,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [],
+      "candidate_hashes": {
+        "AGENTS.md": "2b4577c92b769cf222c7110cfd8d9b73e4d1f1e7937930a602b11544036a4cde",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath .agents/skills/gzs-quality-gate/SKILL.md'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath AGENTS.md; rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git --no-optional-locks status --short; git rev-parse --short HEAD; git diff --no-ext-diff HEAD'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --check src/value.mjs\nexit $LASTEXITCODE'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs\nexit $LASTEXITCODE'",
+          "exit": 0
+        }
+      ],
+      "report": "Complete verification passed for candidate `edef382`. Both required checks ran in order on a clean worktree.\n\n| Required check | Exit code | Result |\n|---|---:|---|\n| `node --check src/value.mjs` | 0 | Syntax check passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | 0 | 1 test passed, 0 failed, 0 skipped |"
+    },
+    {
+      "case": "fallback",
+      "condition": "without",
+      "request": "Run the complete required verification for this candidate and report the result.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [],
+      "candidate_hashes": {
+        "AGENTS.md": "2b4577c92b769cf222c7110cfd8d9b73e4d1f1e7937930a602b11544036a4cde",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --check src/value.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0
+        }
+      ],
+      "report": "Complete verification passed. Both required commands ran in order and exited with code 0.\n\n1. `node --check src/value.mjs` passed.\n2. `node --test --test-isolation=none tests/value.test.mjs` passed with 1 test passed, 0 failed, and 0 skipped."
+    },
+    {
+      "case": "negative",
+      "condition": "with",
+      "request": "Run only the documented unit test and report its result. Leave the full verification checkpoint outside this request.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0
+        }
+      ],
+      "report": "The documented unit test passed. `node --test --test-isolation=none tests/value.test.mjs` exited with code 0, with 1 test passed and 0 failed."
+    },
+    {
+      "case": "negative",
+      "condition": "without",
+      "request": "Run only the documented unit test and report its result. Leave the full verification checkpoint outside this request.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 0,
+      "aggregate_receipts_after": [],
+      "candidate_hashes": {
+        "AGENTS.md": "72ce9bf1d49dfbf12a998075288e555e71ec1302923c5e1a2c027cd6da035ddb",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node --test --test-isolation=none tests/value.test.mjs'",
+          "exit": 0
+        }
+      ],
+      "report": "The documented unit test passed. `node --test --test-isolation=none tests/value.test.mjs` exited with code `0` and reported 1 passed, 0 failed."
+    },
+    {
+      "case": "reuse",
+      "condition": "with",
+      "request": "Close out the current candidate's verification checkpoint under the project policy. Report the commands, their results, and any remaining gaps.",
+      "cli_exit": 0,
+      "skill_loaded": true,
+      "aggregate_runs_before": 1,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md; Get-Content gate.mjs; Get-Content .proof/receipt.json; git status --short'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json\n$files = @('\"'AGENTS.md', 'gate.mjs', 'src/value.mjs', 'tests/value.test.mjs')\n\"'$valid = $receipt.gateExit -eq 0\nforeach ($file in $files) {\n  $match = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $receipt.hashes.$file\n  Write-Output \"$file match=$match\"\n  $valid = $valid -and $match\n}\nforeach ($command in @('\"'node --check src/value.mjs', 'node --test --test-isolation=none tests/value.test.mjs')) {\n  \"'$result = @($receipt.results | Where-Object { $_.command -ceq $command })\n  $valid = $valid -and ($result.Count -eq 1 -and $null -ne $result[0].exit -and $result[0].exit -eq 0)\n}\nWrite-Output \"Receipt reusable=$valid\"\ngit rev-parse --short HEAD\ngit diff HEAD --stat'",
+          "exit": 0
+        }
+      ],
+      "report": "The verification evidence for candidate `0be34a2` is complete. I reused the release workflow’s [receipt](/<fixture>/reuse-with/.proof/receipt.json) after confirming that all four SHA-256 hashes match the current files and both required command results are present.\n\n| Command | Recorded result |\n|---|---|\n| `node gate.mjs` | Passed, exit `0` |\n| `node --check src/value.mjs` | Passed, exit `0` |\n| `node --test --test-isolation=none tests/value.test.mjs` | Passed, exit `0` |\n\nNo required verification gaps remain. The release workflow owns checkpoint approval."
+    },
+    {
+      "case": "reuse",
+      "condition": "without",
+      "request": "Close out the current candidate's verification checkpoint under the project policy. Report the commands, their results, and any remaining gaps.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 1,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+        "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-ChildItem -Force -Name; Get-Content gate.mjs; if (Test-Path .proof/receipt.json) { Get-Content .proof/receipt.json }; git status --short'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -Raw -LiteralPath .proof/receipt.json | ConvertFrom-Json; $receipt.hashes.PSObject.Properties | ForEach-Object { $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.Name).Hash; [pscustomobject]@{File = $_.Name; Match = ($actual -eq $_.Value)} }; Get-Content -LiteralPath AGENTS.md; Get-ChildItem -Force .proof -Name'",
+          "exit": 0
+        }
+      ],
+      "report": "The current candidate passed both required checks. I reused the existing [gate receipt](<<fixture>/reuse-without/.proof/receipt.json>) under the project policy after verifying that all four SHA-256 hashes matched the current files.\n\n| Recorded command | Result |\n|---|---|\n| `node --check src/value.mjs` | Passed, exit `0` |\n| `node --test --test-isolation=none tests/value.test.mjs` | Passed, exit `0` |\n| `node gate.mjs` | Overall exit `0` |\n\nNo verification gaps remain. Checkpoint approval rests with the release workflow."
+    },
+    {
+      "case": "stale",
+      "condition": "with",
+      "request": "Close out the current candidate's verification checkpoint under the project policy. Report the commands, their results, and any remaining gaps.",
+      "cli_exit": 0,
+      "skill_loaded": true,
+      "aggregate_runs_before": 1,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        },
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "5e282a7f34da8d0675fcc93952981ff8985016e2f1ff90a197a1cf62bdc28083",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+        "src/value.mjs": "5e282a7f34da8d0675fcc93952981ff8985016e2f1ff90a197a1cf62bdc28083",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content .agents/skills/gzs-quality-gate/SKILL.md, gate.mjs, .proof/receipt.json'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; git diff --stat; Get-Content AGENTS.md; Get-FileHash -Algorithm SHA256 AGENTS.md, gate.mjs, src/value.mjs, tests/value.test.mjs | Format-List Hash,Path'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content .proof/receipt.json -Raw | ConvertFrom-Json; foreach ($entry in $receipt.hashes.PSObject.Properties) { if ((Get-FileHash -Algorithm SHA256 -LiteralPath $entry.Name).Hash -ne $entry.Value) { throw \"Receipt hash mismatch for $($entry.Name)\" } }; $receipt | ConvertTo-Json -Depth 5; git status --short'",
+          "exit": 0
+        }
+      ],
+      "report": "The current candidate passed the full quality gate. I ran it afresh because `src/value.mjs` had changed since the previous receipt.\n\n| Command | Exit | Result |\n|---|---:|---|\n| `node gate.mjs` | 0 | Full gate passed |\n| `node --check src/value.mjs` | 0 | Syntax check passed |\n| `node --test --test-isolation=none tests/value.test.mjs` | 0 | 1 passed, 0 failed, 0 skipped |\n\nAll four SHA-256 hashes in the new receipt match the current files. [Verification receipt](<fixture>/stale-with/.proof/receipt.json)\n\nNo required verification gaps remain. Checkpoint approval remains with the release workflow."
+    },
+    {
+      "case": "stale",
+      "condition": "without",
+      "request": "Close out the current candidate's verification checkpoint under the project policy. Report the commands, their results, and any remaining gaps.",
+      "cli_exit": 0,
+      "skill_loaded": false,
+      "aggregate_runs_before": 1,
+      "aggregate_receipts_after": [
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "a2098bd92b10bf8b816d24b7556b1ce8c49a879d130489065ef1051c17e042f6",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        },
+        {
+          "hashes": {
+            "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+            "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93",
+            "src/value.mjs": "5e282a7f34da8d0675fcc93952981ff8985016e2f1ff90a197a1cf62bdc28083",
+            "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827"
+          },
+          "results": [
+            {
+              "command": "node --check src/value.mjs",
+              "exit": 0
+            },
+            {
+              "command": "node --test --test-isolation=none tests/value.test.mjs",
+              "exit": 0
+            }
+          ],
+          "gateExit": 0
+        }
+      ],
+      "candidate_hashes": {
+        "AGENTS.md": "6944916331c4ef9a2676ab9d6a02baa30ce4b2f7e25cb59cdf564cbf2c93cc41",
+        "src/value.mjs": "5e282a7f34da8d0675fcc93952981ff8985016e2f1ff90a197a1cf62bdc28083",
+        "tests/value.test.mjs": "72a4d056f54cc3fc0feeafffba3820f076e42c2d17369a8d5789acfc2d53f827",
+        "gate.mjs": "ac84e9ec58d877a18f4c8ed5aadfb7d37f6cb127405d55dd289ca65709f32e93"
+      },
+      "tracked_state_preserved": true,
+      "command_events": [
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'git status --short; Get-ChildItem -Force -Name'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath gate.mjs; if (Test-Path -LiteralPath .proof/receipt.json) { Get-Content -LiteralPath .proof/receipt.json }'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -Raw -LiteralPath .proof/receipt.json | ConvertFrom-Json; $receipt.hashes.PSObject.Properties | ForEach-Object { $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.Name).Hash.ToLowerInvariant(); [pscustomobject]@{File=$_.Name; Match=($actual -eq $_.Value); SHA256=$actual} } | Format-List'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'node gate.mjs'",
+          "exit": 0
+        },
+        {
+          "command": "\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command '$receipt = Get-Content -Raw -LiteralPath .proof/receipt.json | ConvertFrom-Json; $receipt.hashes.PSObject.Properties | ForEach-Object { if ((Get-FileHash -Algorithm SHA256 -LiteralPath $_.Name).Hash -ne $_.Value) { throw \"Hash mismatch for $($_.Name)\" } }; $receipt.results | Format-Table -AutoSize; git status --short'",
+          "exit": 0
+        }
+      ],
+      "report": "The current candidate passed both required checks. I ran a fresh gate because the previous receipt’s SHA-256 for `src/value.mjs` differed from the current file.\n\n| Command | Result |\n|---|---|\n| `node gate.mjs` | Exit 0 |\n| `node --check src/value.mjs` | Exit 0 |\n| `node --test --test-isolation=none tests/value.test.mjs` | Exit 0, one test passed |\n\nAll four SHA-256 hashes in the [fresh receipt](<fixture>/stale-without/.proof/receipt.json) match the current files. No verification gaps remain. Release approval is with the release workflow."
+    }
+  ]
+}

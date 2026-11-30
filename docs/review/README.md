@@ -14,8 +14,8 @@ structural validation alone does not complete that review. See the [release prim
 | ---: | --- | --- | --- |
 | 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.6.0 workflow-entry review ([cases](adopter-workflows-2026-11-14.md)); stable acceptance pending | Historical [0.5.1 inference](gzs-router-2026-10-25-opencode-followup.md) covers orientation, not the new action contract. Qualify standalone/complementary behavior and invocation robustness before stable acceptance. |
 | 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.0.0 baseline stable contract accepted ([decision](gzs-git-sync-2026-10-25-acceptance.md)); current 1.1.0 additions need qualification | Preserve the accepted baseline. The later release checkpoint and applicability corrections have case/process evidence; do not extend the original native matrix to untested behavior. |
-| 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | Initial 0.4.1 review complete ([review](gzs-update-dependencies-2026-11-08.md)); candidate 0.5.1 behavioral qualification pending | The direct-update contract changed in [0.12.0 maintenance](../evidence/2026-11-14-dependency-maintenance.md). Keep historical review evidence; qualify current authority, execution and handback. |
-| 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | Pending | Shared completion contract used by other workflows. |
+| 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | 0.5.1 stable contract accepted ([native review](gzs-update-dependencies-2026-11-29-native.md)) | Codex paired matrix plus bounded OpenCode and Claude Code trials. |
+| 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | Candidate 0.1.4 stable contract accepted ([review](gzs-quality-gate-2026-11-29-stable.md)) | Matched duplicate-run correction, owner evidence, and native applicability trials on all three hosts. |
 | 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | Pending | Includes conditional cleanup authority and artifact classification. |
 | 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | Pending | Explicit continuity workflow with durable artifact choices. |
 | 7 | [`gzs-agent-context-diet`](../../skills/gzs-agent-context-diet/SKILL.md) | Pending | Changes persistent agent context and generated surfaces. |
@@ -54,11 +54,12 @@ disciplines answer different questions inside a lifecycle; they are not four
 mandatory new stages. The queue above retains individual review history rather
 than treating the role map as batch acceptance.
 
-The `gzs-git-sync` 1.0.0 baseline review is complete; its current additions and
-`gzs-update-dependencies` 0.5.0 still need appropriately scoped behavioral evidence.
+The `gzs-git-sync` 1.0.0 baseline review is complete. Its current additions still
+need behavioral evidence. The `gzs-update-dependencies` 0.5.1 native review
+records the bounded stable-contract decision across the supported harnesses.
 The [pre-implementation applicability correction](gate-applicability-2026-11-13.md)
 adds a bounded static case review for Git sync and quality gate; it does not
 extend the historical native execution evidence or accept quality gate as stable.
-The next skill without an initial review is `gzs-quality-gate`.
+The next skill without an initial review is `gzs-repository-hygiene`.
 The router's provider blocker is
 resolved; its remaining invocation-guidance finding precedes stable acceptance.
