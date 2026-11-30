@@ -21,7 +21,7 @@ trees. 0.1.4 restores the existing project-owned completion contract and
 qualifies as a compatible patch. The invocation description and default
 prompt keep the established full-verification scope. The outcome is an
 individual contract decision. A future 1.0.0 promotion follows the major
-release process. [Pending scope](../roadmap.md#pending-0151-scope) · [Packaging policy](../packaging.md)
+release process. [Release scope](../roadmap.md#published-0151-scope) · [Packaging policy](../packaging.md)
 
 ## Observed behavior
 
