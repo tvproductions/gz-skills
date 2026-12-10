@@ -1,19 +1,20 @@
 # Install gz-skills for OpenCode v2
 
-In the adopting project's `opencode.jsonc`, select the published v0.15.1 Git package by its immutable tag.
+In the adopting project's `opencode.jsonc`, select the published v0.16.0 Git package by its immutable tag.
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "git+https://github.com/tvproductions/gz-skills.git#v0.15.1"
+    "git+https://github.com/tvproductions/gz-skills.git#v0.16.0"
   ]
 }
 ```
 
 OpenCode loads the package's adapter and registers the canonical `skills/`
-tree. Invoke `gzs-router` to choose a workflow. `gzs-git-sync` and
-`gzs-release` and `gzs-session-handoff` require explicit selection.
+tree. Invoke `gzs-router` to choose a workflow. For session continuity, the
+router handles the `handoff` and `resume` prompts. It selects the explicit-only
+`gzs-session-handoff` and `gzs-git-sync` skills as applicable.
 
 OpenCode owns installation and updates for this project. Change the pinned
 tag in that repository when deliberately updating. Avoid installing a
