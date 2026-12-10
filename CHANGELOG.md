@@ -6,6 +6,18 @@ fleet updates.
 
 ## Unreleased
 
+## 0.16.0 - 2026-12-10
+
+- Bundle **0.16.0** adds `handoff` and `resume` for adopting projects over
+  [v0.15.1](https://github.com/tvproductions/gz-skills/releases/tag/v0.15.1).
+  `gzs-session-handoff` 0.2.1 → 0.3.0 makes a new handoff request include Git
+  sync by default. Use `handoff only` for the previous local-save behavior.
+  `gzs-router` 0.8.0 → 0.9.0 routes both prompts from the installed bundle.
+  `resume` finds the latest applicable handoff on the current branch.
+  Git sync checks the full outgoing commit range and keeps the handoff local
+  if an unrelated commit blocks the push. Projects retain their own handoff,
+  Git sync and publication rules.
+
 ## 0.15.1 - 2026-11-29
 
 - Bundle **0.15.1** updates `gzs-quality-gate` from 0.1.3 to 0.1.4. Reuse

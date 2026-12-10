@@ -1,9 +1,9 @@
 ---
 name: gzs-router
-description: Select and enter the appropriate workflow for an engineering task using standalone GovZero skills or complementary skills alongside installed Superpowers. Use when choosing how to start or continue work, explaining typical workflows, or diagnosing skill discovery. Execute an authorized task through its owner; recommendation-only questions remain read-only.
+description: Use for the handoff and resume prompts, for choosing or continuing an engineering workflow with standalone GovZero skills or alongside Superpowers, or for explaining workflow selection and skill discovery.
 compatibility: Works wherever the installed GovZero skills are discoverable by name.
 metadata:
-  govzero-version: "0.8.0"
+  govzero-version: "0.9.0"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -19,6 +19,22 @@ Use the [adopter workflow guide](references/workflows.md) when establishing a
 workflow, explaining what happens next, or deciding how gz-skills complements
 installed Superpowers. It covers typical requests, ownership, handoffs and done
 conditions. Read only the relevant recipe after selecting the installation case.
+
+## Handoff and resume
+
+Route `handoff` or `handoff + git sync` to create a fresh handoff and continue
+directly to Git sync. Honor `handoff only` or another explicit no-sync
+instruction. Route `resume` or `resume <path>` to handoff selection and
+continuation in the current session. These prompts require no project-specific
+aliases.
+
+Use the project's active handoff owner or load `gzs-session-handoff` from the
+installed bundle. If the owner has already verified the sync, use its result.
+Otherwise follow `gzs-session-handoff`'s sync procedure after the save when the
+request and project rules authorize it. If the host omits explicit-only skills
+from its automatic list, use native loading by name or read their `SKILL.md`
+files alongside this router. A prompt asking how these commands work calls for
+an explanation.
 
 ## Establish ownership
 

@@ -129,15 +129,18 @@ verified result; report partial publication precisely. A version recommendation
 or prepare-only request ends at that expressly narrower boundary. A development
 branch's completion alone does not establish release approval.
 
-### “Hand this off” or “Resume this work”
+### Handoff and resume
 
-Use the active owner's handoff mechanism; use `gzs-session-handoff` when no
-project owner supplies one. Preserve the original outcome, existing authority,
-decisions, current source/worktree, evidence, blockers and next concrete action.
-Create or update the existing durable artifact for a handoff request. For a
-resume request, reconcile the recorded state with the actual project and
-continue the authorized work. The handoff records authority; it grants none
-for unrelated changes. Avoid a second competing handoff or backlog.
+Use the active owner's handoff mechanism or `gzs-session-handoff` if the
+project has no handoff owner. `handoff` saves a fresh handoff and automatically
+runs Git sync under project policy. `handoff + git sync` does the same.
+Use `handoff only` for a local save. Preserve the original objective, decisions,
+evidence, blockers and next action.
+
+Open a new session in the repository and type `resume`. The handoff workflow
+finds the latest applicable handoff, checks it against the current checkout and
+continues the authorized work. Use `resume <path>` to choose a handoff. The
+project's existing rules govern handoff selection, sync and release authority.
 
 ## Decision points and recovery
 

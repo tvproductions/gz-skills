@@ -30,6 +30,14 @@ use `gzs-router` for your task through its native skill picker/loading mechanism
 Installing a plugin alone does not prove session-start activation. The guide
 also supplies an optional entry rule for the adopter's own project instructions.
 
+Starting with 0.16.0, the bundle provides `handoff` and `resume` for adopting repositories.
+Type `handoff` to write a fresh handoff and sync it with Git automatically.
+`handoff + git sync` does the same. Use `handoff only` to save it locally.
+Start a new session in the repository and type `resume` to pick up from the
+latest handoff for your branch. Use `resume <path>` to choose a different
+handoff. The project's handoff and Git rules still apply.
+[Handoff and resume workflow](skills/gzs-router/references/workflows.md#handoff-and-resume)
+
 ## Skill catalog
 
 The catalog contains twenty-one workflows distilled primarily from `gzkit`, with

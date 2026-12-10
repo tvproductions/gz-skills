@@ -156,6 +156,12 @@ Direct invocation of `gzs-update-dependencies` requests completed maintenance.
 Review only for an explicit check, assessment or no-changes request. Preserve
 runtime-family policy and separate approvals, including when using older skill copies.
 
+## Session continuity
+
+Use the [catalog's handoff and resume workflow](skills/gzs-router/SKILL.md#handoff-and-resume).
+Store this repository's handoffs in `docs/handoffs/`. Apply the standing release
+policy above when Git sync covers unpublished version changes.
+
 ## Validation
 
 Before handoff, run `gzlite catalog check --root .` and expect `[]`. Run
