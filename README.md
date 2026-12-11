@@ -294,7 +294,9 @@ become portable merely because several projects copied it.
 ## Validate
 
 Run these checks at the repository root. Publisher verification uses GZ Lite
-0.14.1 and Node 26 LTS. [GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.14.1)
+0.20.2 and Node 26 LTS, verified with Node 26.15.0.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.20.2) ·
+[Node release](https://nodejs.org/en/blog/release/v26.15.0)
 
 ```text
 gzlite catalog check --root .

@@ -71,6 +71,40 @@ measured OpenCode discovery. Model behavior remains a separate review.
 [OpenCode release](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
 · [Catalog release record](evidence/2026-11-28-0.15.0-release.md)
 
+## December 11, 2026 publisher tool maintenance
+
+Reviewed GZ Lite main at `21e53c0feab723caa53491aae08c79a5e6ff9064`
+against the 0.16.0 review at `36ceb3a1cc9ced1c162025417a82b54491b28d88`.
+`AGENTS.md`, `CHANGELOG.md`, `docs/versioning.md`, `docs/baseline-policy.md`,
+and `docs/engineering/` are identical at the two revisions. The shared SemVer
+and new-PRD rules still apply. GZ Lite owns its adopter runtime, lockfiles,
+and CI recipes. This repository uses its released catalog checker and follows
+its own packaging sequence. The review required no policy exception.
+[Source comparison](https://github.com/tvproductions/gzlite/compare/36ceb3a1cc9ced1c162025417a82b54491b28d88...21e53c0feab723caa53491aae08c79a5e6ff9064)
+
+Advanced the publisher checker from GZ Lite 0.14.1 to the published 0.20.2
+at `fe9e8a409f03a69888bf6b6be0532d461d0a0d90`. Installed it from that commit
+with uv 0.13.14 on managed CPython 3.14.11 using the release's pinned Astral
+download metadata. The catalog check returned `[]`. Node 26.15.0, the current
+security release in the selected Node 26 LTS family, passed both adapter tests
+on macOS ARM64. Agent Skills validator 0.1.1 remains current and passed all
+21 skills. Skill names, picker prompts, and relative file links also passed.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.20.2)
+· [uv release](https://github.com/astral-sh/uv/releases/tag/0.13.14)
+· [Python release](https://www.python.org/downloads/release/python-31411/)
+· [Node release](https://nodejs.org/en/blog/release/v26.15.0)
+· [Agent Skills validator](https://pypi.org/project/skills-ref/0.1.1/)
+
+In a disposable project, `gzlite vendor install` and `gzlite vendor status`
+verified that all 21 vendored skills were current and that all 30 supporting
+files matched gz-skills v0.16.0. The isolated Python environment passed
+`uv pip check`. A disposable lock recheck passed, and `uv audit` found no known
+vulnerabilities or adverse project statuses in the seven registry packages
+used for verification and build. GZ Lite's Git source and Node's runtime were
+checked separately against their release records. The repository has no
+package dependencies or lockfiles to refresh. This maintenance updates
+publisher verification guidance and requires no bundle or skill version bump.
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at
