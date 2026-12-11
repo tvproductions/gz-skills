@@ -16,7 +16,7 @@ structural validation alone does not complete that review. See the [release prim
 | 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.0.0 baseline stable contract accepted ([decision](gzs-git-sync-2026-10-25-acceptance.md)); current 1.1.0 additions need qualification | Preserve the accepted baseline. The later release checkpoint and applicability corrections have case/process evidence; do not extend the original native matrix to untested behavior. |
 | 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | 0.5.1 stable contract accepted ([native review](gzs-update-dependencies-2026-11-29-native.md)) | Codex paired matrix plus bounded OpenCode and Claude Code trials. |
 | 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | 0.1.4 stable contract accepted ([review](gzs-quality-gate-2026-11-29-stable.md)) | Shipped in v0.15.1 after the matched duplicate-run, owner-evidence, and native applicability trials. |
-| 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | Pending | Includes conditional cleanup authority and artifact classification. |
+| 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-repository-hygiene-2026-12-11.md)); stable acceptance pending | Includes conditional cleanup authority and artifact classification. Fixture scenarios separated the read-only audit from the authorized repair; native trials remain for stable review. |
 | 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | Pending | Explicit continuity workflow with durable artifact choices. |
 | 7 | [`gzs-agent-context-diet`](../../skills/gzs-agent-context-diet/SKILL.md) | Pending | Changes persistent agent context and generated surfaces. |
 | 8 | [`gzs-plan-audit`](../../skills/gzs-plan-audit/SKILL.md) | Pending | Defines pre-implementation alignment evidence. |
@@ -60,6 +60,6 @@ records the bounded stable-contract decision across the supported harnesses.
 The [pre-implementation applicability correction](gate-applicability-2026-11-13.md)
 adds a bounded static case review for Git sync and quality gate; it does not
 extend the historical native execution evidence or accept quality gate as stable.
-The next skill without an initial review is `gzs-repository-hygiene`.
+The next skill without an initial review is `gzs-session-handoff`.
 The router's provider blocker is
 resolved; its remaining invocation-guidance finding precedes stable acceptance.
