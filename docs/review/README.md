@@ -12,27 +12,27 @@ structural validation alone does not complete that review. See the [release prim
 
 | Order | Skill | Review status | Why this position |
 | ---: | --- | --- | --- |
-| 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.6.0 workflow-entry review ([cases](adopter-workflows-2026-11-14.md)); stable acceptance pending | Historical [0.5.1 inference](gzs-router-2026-10-25-opencode-followup.md) covers orientation, not the new action contract. Qualify standalone/complementary behavior and invocation robustness before stable acceptance. |
+| 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.9.0 stable follow-up ([review](gzs-router-2026-12-11-stable-followup.md)); stable acceptance pending | Fresh Codex trials cover action, advice, and owner continuity. An expired OpenCode Go key blocked the fresh comparison for the [OpenCode syntax finding](gzs-router-2026-10-25-opencode-followup.md#remaining-invocation-guidance-finding). |
 | 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.0.0 baseline stable contract accepted ([decision](gzs-git-sync-2026-10-25-acceptance.md)); current 1.1.0 additions need qualification | Preserve the accepted baseline. The later release checkpoint and applicability corrections have case/process evidence; do not extend the original native matrix to untested behavior. |
 | 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | 0.5.1 stable contract accepted ([native review](gzs-update-dependencies-2026-11-29-native.md)) | Codex paired matrix plus bounded OpenCode and Claude Code trials. |
 | 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | 0.1.4 stable contract accepted ([review](gzs-quality-gate-2026-11-29-stable.md)) | Shipped in v0.15.1 after the matched duplicate-run, owner-evidence, and native applicability trials. |
 | 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-repository-hygiene-2026-12-11.md)); stable acceptance pending | Includes conditional cleanup authority and artifact classification. Fixture scenarios separated the read-only audit from the authorized repair; native trials remain for stable review. |
-| 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | Pending | Explicit continuity workflow with durable artifact choices. |
-| 7 | [`gzs-agent-context-diet`](../../skills/gzs-agent-context-diet/SKILL.md) | Pending | Changes persistent agent context and generated surfaces. |
-| 8 | [`gzs-plan-audit`](../../skills/gzs-plan-audit/SKILL.md) | Pending | Defines pre-implementation alignment evidence. |
-| 9 | [`gzs-intent-audit`](../../skills/gzs-intent-audit/SKILL.md) | Pending | Defines post-delivery fulfillment evidence. |
-| 10 | [`gzs-tech-debt-review`](../../skills/gzs-tech-debt-review/SKILL.md) | Pending | Must distinguish evidenced risk from preference. |
-| 11 | [`gzs-cross-platform`](../../skills/gzs-cross-platform/SKILL.md) | Pending | Review shared portability checks and language-specific evidence. |
-| 12 | [`gzs-root-cause-debugging`](../../skills/gzs-root-cause-debugging/SKILL.md) | Pending | First horizontal primitive explicitly composed beneath project-owned workflows. |
-| 13 | [`gzs-hexagonal-architecture-audit`](../../skills/gzs-hexagonal-architecture-audit/SKILL.md) | Pending | Read-only architecture analysis must remain helpful, language-aware, and distinct from plan and intent audits. |
-| 14 | [`gzs-change-review`](../../skills/gzs-change-review/SKILL.md) | Pending | Must prioritize concrete defects without duplicating intent audit, debt review, or project-owned approval. |
-| 15 | [`gzs-dependency-risk-audit`](../../skills/gzs-dependency-risk-audit/SKILL.md) | Pending | Current external evidence, private-package handling, and ecosystem differences need realistic review. |
-| 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | Pending | Explicit activation must preserve a meaningful red while adapting to difficult behavioral seams. |
+| 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-session-handoff-2026-12-11.md)); stable acceptance pending | Covers local checkpoints, verified resume, and the outgoing sync boundary. Response-only fallback and checkpoint activation remain for stable review. |
+| 7 | [`gzs-agent-context-diet`](../../skills/gzs-agent-context-diet/SKILL.md) | 0.2.0 initial contract review complete ([review](gzs-agent-context-diet-2026-12-11.md)); stable acceptance pending | Matched fixture traces cover policy retention, mirror ownership, and evidence gaps. Native behavioral trials remain. |
+| 8 | [`gzs-plan-audit`](../../skills/gzs-plan-audit/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-plan-audit-2026-12-11.md)); stable acceptance pending | Fixture covers scope gaps, forbidden edits, and verification. Owner precedence and receipt reuse remain for stable review. |
+| 9 | [`gzs-intent-audit`](../../skills/gzs-intent-audit/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-intent-audit-2026-12-11.md)); stable acceptance pending | CLI fixture covers fulfillment, corrections, enhancements, and unavailable evidence. Governing-edition resolution and owner integration remain for stable review. |
+| 10 | [`gzs-tech-debt-review`](../../skills/gzs-tech-debt-review/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-tech-debt-review-2026-12-11.md)); stable acceptance pending | Fixture distinguishes generated output, recurring maintenance cost, and missing probe input. Probe safety and evidence retention remain for stable review. |
+| 11 | [`gzs-cross-platform`](../../skills/gzs-cross-platform/SKILL.md) | 0.4.0 initial contract review complete ([review](gzs-cross-platform-2026-12-11.md)); stable acceptance pending | Python and Go fixtures cover process, path, and byte evidence on macOS. Review-only authority and tier checker applicability remain for stable review. |
+| 12 | [`gzs-root-cause-debugging`](../../skills/gzs-root-cause-debugging/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-root-cause-debugging-2026-12-11.md)); stable acceptance pending | Fixture covers causal isolation and assertion-level regression. Bounded fallback and owner-controlled repair remain for stable review. |
+| 13 | [`gzs-hexagonal-architecture-audit`](../../skills/gzs-hexagonal-architecture-audit/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-hexagonal-architecture-audit-2026-12-11.md)); stable acceptance pending | Fixture distinguishes provider coupling from strict receipt semantics. Semantic fallback and posture evidence remain for stable review. |
+| 14 | [`gzs-change-review`](../../skills/gzs-change-review/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-change-review-2026-12-11.md)); stable acceptance pending | Fixture covers base selection and a caller-visible regression missed by a focused test. Direct-diff fallback and probe effects remain for stable review. |
+| 15 | [`gzs-dependency-risk-audit`](../../skills/gzs-dependency-risk-audit/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-dependency-risk-audit-2026-12-11.md)); stable acceptance pending | Synthetic fixture covers advisory status, deployment paths, and private query filtering. Live-tool privacy and graph limits remain for stable review. |
+| 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-test-driven-change-2026-12-11.md)); stable acceptance pending | Fixture distinguishes setup failure from behavior red and confirms green and refactor. No-runner fallback and native activation remain for stable review. |
 | 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | Pending stable-contract review | Version recommendations, publication authority and partial-release recovery require behavioral evidence. |
-| 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | Pending | Review first-use selection, preservation of settings, gzkit exclusion, promotion boundaries and honest heavy-readiness claims. |
-| 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | Pending | Review concrete candidate evidence, project-version policy and read-only scope without requiring an external scanner or corpus. |
-| 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | Pending | Review one authorized refactor with before/after behavior evidence, project-owned gates and preserved architecture boundaries. |
-| 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | Pending stable-contract review | Qualify approval/content identity, editions, consumer authority and actual continuation independently of structural checks. |
+| 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | 0.5.0 initial contract review complete ([review](gzs-project-setup-2026-12-11.md)); stable acceptance pending | GZ Lite 0.20.2 ignored a dangling `.gzkit` symlink. Native first-use and readiness remain unverified. |
+| 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-idiomatic-pattern-detect-2026-12-11.md)); stable acceptance pending | Fixture covers candidate, retain, defer, and supported-runtime limits. Native selection and candidate transfer remain for stable review. |
+| 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-idiomatic-pattern-apply-2026-12-11.md)); stable acceptance pending | Unchanged witness distinguishes behavior-preserving simplification from a nominal match. Missing baseline and recovery remain for stable review. |
+| 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | 0.1.0 implementation reviewed ([independent review](architectural-decisions-2026-11-15-final.md)); stable-contract review pending | Qualify approval/content identity, editions, consumer authority and actual continuation independently of structural checks. |
 
 For each review, record:
 
@@ -60,6 +60,10 @@ records the bounded stable-contract decision across the supported harnesses.
 The [pre-implementation applicability correction](gate-applicability-2026-11-13.md)
 adds a bounded static case review for Git sync and quality gate; it does not
 extend the historical native execution evidence or accept quality gate as stable.
-The next skill without an initial review is `gzs-session-handoff`.
-The router's provider blocker is
-resolved; its remaining invocation-guidance finding precedes stable acceptance.
+The initial review pass is complete. The
+[release primitive](gzs-release-2026-10-11.md) and
+[architectural decisions](architectural-decisions-2026-11-15-final.md)
+have prior reviews. Their stable-contract reviews remain pending.
+The router's [0.9.0 stable follow-up](gzs-router-2026-12-11-stable-followup.md)
+records fresh Codex evidence and the expired OpenCode Go key blocking
+the new invocation comparison.
