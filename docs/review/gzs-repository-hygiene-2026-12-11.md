@@ -1,5 +1,8 @@
 # Repository hygiene initial contract review
 
+Follow-up: the [0.1.2 stable review](gzs-repository-hygiene-2026-12-13-stable.md)
+resolved both findings and recorded native qualification.
+
 December 11, 2026. **Keep `gzs-repository-hygiene` 0.1.1.** The initial
 review is complete. The skill separates a read-only audit from an authorized
 repair, and its floor establishes drift without project tooling. Stable-contract

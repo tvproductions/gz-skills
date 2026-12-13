@@ -12,11 +12,11 @@ structural validation alone does not complete that review. See the [release prim
 
 | Order | Skill | Review status | Why this position |
 | ---: | --- | --- | --- |
-| 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.9.0 stable follow-up ([review](gzs-router-2026-12-11-stable-followup.md)); stable acceptance pending | Fresh Codex trials cover action, advice, and owner continuity. An expired OpenCode Go key blocked the fresh comparison for the [OpenCode syntax finding](gzs-router-2026-10-25-opencode-followup.md#remaining-invocation-guidance-finding). |
-| 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.0.0 baseline stable contract accepted ([decision](gzs-git-sync-2026-10-25-acceptance.md)); current 1.1.0 additions need qualification | Preserve the accepted baseline. The later release checkpoint and applicability corrections have case/process evidence; do not extend the original native matrix to untested behavior. |
+| 1 | [`gzs-router`](../../skills/gzs-router/SKILL.md) | 0.9.0 stable contract accepted ([review](gzs-router-2026-12-11-stable-followup.md)) | Codex trials cover action, advice, and owner continuity. The paired OpenCode trials closed the invocation-guidance finding. |
+| 2 | [`gzs-git-sync`](../../skills/gzs-git-sync/SKILL.md) | 1.1.0 stable contract accepted ([qualification](gzs-git-sync-2026-12-13-qualification.md)) | Codex trials qualified release follow-through and stage-aware verification. The [accepted 1.0.0 baseline](gzs-git-sync-2026-10-25-acceptance.md) supplies the earlier cross-harness evidence. |
 | 3 | [`gzs-update-dependencies`](../../skills/gzs-update-dependencies/SKILL.md) | 0.5.1 stable contract accepted ([native review](gzs-update-dependencies-2026-11-29-native.md)) | Codex paired matrix plus bounded OpenCode and Claude Code trials. |
 | 4 | [`gzs-quality-gate`](../../skills/gzs-quality-gate/SKILL.md) | 0.1.4 stable contract accepted ([review](gzs-quality-gate-2026-11-29-stable.md)) | Shipped in v0.15.1 after the matched duplicate-run, owner-evidence, and native applicability trials. |
-| 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-repository-hygiene-2026-12-11.md)); stable acceptance pending | Includes conditional cleanup authority and artifact classification. Fixture scenarios separated the read-only audit from the authorized repair; native trials remain for stable review. |
+| 5 | [`gzs-repository-hygiene`](../../skills/gzs-repository-hygiene/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-repository-hygiene-2026-12-13-stable.md)) | Codex, Claude Code, and OpenCode verified the read-only maintenance audit, scoped repair, and undeclared-gate fallback. |
 | 6 | [`gzs-session-handoff`](../../skills/gzs-session-handoff/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-session-handoff-2026-12-11.md)); stable acceptance pending | Covers local checkpoints, verified resume, and the outgoing sync boundary. Response-only fallback and checkpoint activation remain for stable review. |
 | 7 | [`gzs-agent-context-diet`](../../skills/gzs-agent-context-diet/SKILL.md) | 0.2.0 initial contract review complete ([review](gzs-agent-context-diet-2026-12-11.md)); stable acceptance pending | Matched fixture traces cover policy retention, mirror ownership, and evidence gaps. Native behavioral trials remain. |
 | 8 | [`gzs-plan-audit`](../../skills/gzs-plan-audit/SKILL.md) | 0.1.1 initial contract review complete ([review](gzs-plan-audit-2026-12-11.md)); stable acceptance pending | Fixture covers scope gaps, forbidden edits, and verification. Owner precedence and receipt reuse remain for stable review. |
@@ -54,8 +54,8 @@ disciplines answer different questions inside a lifecycle; they are not four
 mandatory new stages. The queue above retains individual review history rather
 than treating the role map as batch acceptance.
 
-The `gzs-git-sync` 1.0.0 baseline review is complete. Its current additions still
-need behavioral evidence. The `gzs-update-dependencies` 0.5.1 native review
+The `gzs-git-sync` 1.1.0 [qualification](gzs-git-sync-2026-12-13-qualification.md)
+extends the accepted 1.0.0 contract. The `gzs-update-dependencies` 0.5.1 native review
 records the bounded stable-contract decision across the supported harnesses.
 The [pre-implementation applicability correction](gate-applicability-2026-11-13.md)
 adds a bounded static case review for Git sync and quality gate; it does not
@@ -65,5 +65,5 @@ The initial review pass is complete. The
 [architectural decisions](architectural-decisions-2026-11-15-final.md)
 have prior reviews. Their stable-contract reviews remain pending.
 The router's [0.9.0 stable follow-up](gzs-router-2026-12-11-stable-followup.md)
-records fresh Codex evidence and the expired OpenCode Go key blocking
-the new invocation comparison.
+records Codex and OpenCode evidence. The next open qualification is
+`gzs-session-handoff` 0.3.0.

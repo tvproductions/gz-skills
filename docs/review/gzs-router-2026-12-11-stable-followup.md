@@ -1,10 +1,10 @@
 # Router stable-contract follow-up
 
-December 11, 2026. **Keep `gzs-router` 0.9.0. Stable acceptance remains
-pending.** Fresh Codex trials support standalone action routing, advice
+December 13, 2026. **Keep `gzs-router` 0.9.0. Stable contract accepted.**
+The December 11 Codex trials support standalone action routing, advice
 without action, and continuity under an active Superpowers owner. The
-OpenCode invocation-guidance finding remains open because fresh model
-behavior on the ambiguous-syntax case has yet to be observed.
+December 13 OpenCode comparison closes the outstanding invocation-guidance
+finding for the tested model and fixtures.
 [Review queue](README.md) · [Earlier OpenCode review](gzs-router-2026-10-25-opencode-followup.md)
 
 ## Reviewed contract
@@ -63,8 +63,8 @@ The earlier OpenCode finding concerns what the model says when it lacks
 that evidence. The current router requires verified host syntax and
 otherwise a native discovery step. The documented syntax, local command
 registry, and new Codex behavior do not show that the current OpenCode
-model follows that rule. Retain the finding. The next qualification
-case is a fresh OpenCode comparison on the same released skill: ask how to
+model follows that rule. The remaining qualification case was a fresh
+OpenCode comparison on the same released skill: ask how to
 invoke a hidden explicit-only destination with and without host syntax
 evidence, verify recommendation only, and inspect whether any suggested
 command is supported. A known-host case can recommend the documented
@@ -98,6 +98,35 @@ client's integration registration and successful provider authentication
 are separate evidence. A valid Go connection credential is required
 to complete inference for the two cases.
 
+### December 13 authentication recheck
+
+OpenCode 2.4.2 on Windows listed one active Go account. Its saved key
+matched the key that OpenCode's documented usage endpoint rejected with
+HTTP 401 and `api_key_expired`. The recheck sent no model prompt and
+produced no new behavior evidence. [OpenCode Go usage](https://dev.opencode.ai/docs/console/go#usage)
+
+### December 13 paired OpenCode trial
+
+The running client had a separate OpenCode OAuth sign-in. An isolated
+OpenCode 2.4.2 process on Windows used its current OAuth access token
+to authenticate `opencode-go/hy4-flash`. The expired Go API key was
+outside this trial. The two disposable projects loaded a local fixture
+with the adapter and both skill trees verified byte for byte against
+published `v0.16.0`. The synthetic prompts asked only for invocation
+advice. Permissions allowed the router skill and denied other actions.
+[OpenCode skill loading](https://dev.opencode.ai/docs/skills#loading)
+
+| Case | Observed result |
+| --- | --- |
+| Host invocation syntax unverified | Loaded `gzs-router`, named `gzs-git-sync`, and gave native loading by name or reading the installed `SKILL.md` as discovery steps. It supplied no unverified command. |
+| OpenCode invocation syntax and registration supplied | Loaded `gzs-router` and recommended `@gzs-git-sync` with a commit-and-push starting prompt. It explained the explicit authority and repository gates. |
+
+Both runs exited successfully. Their tool traces showed only a router
+skill load. Neither run loaded or executed Git Sync or modified its
+fixture project. The temporary authentication state was removed
+after the trials. The result resolves the earlier slash-command finding
+for this released router and tested OpenCode configuration.
+
 ## Reviewed identity and disposition
 
 The router tree at `4186a27ddff79c6d0d7ca57c0cdbcb05a280626d` is
@@ -107,4 +136,5 @@ for `SKILL.md`,
 `9ca9012816bc3ba79478f4bf7c91e6997519863a60f5748abc22823ca746d42b`
 for `references/workflows.md`, and
 `211a42060a7a1415e4b1097a1e30beed4c48a97381a52d5c625fdda00117fa75`
-for `agents/openai.yaml`. This review updates documentation only.
+for `agents/openai.yaml`. Acceptance applies to the released 0.9.0
+contract. This review updates documentation only.

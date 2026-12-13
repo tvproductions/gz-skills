@@ -1,9 +1,9 @@
 ---
 name: gzs-repository-hygiene
-description: Audit and, when requested, repair repository hygiene across workspace state, generated artifacts, packaging boundaries, lockfiles, caches, and control-surface drift. Use for maintenance, cleanup, tidy, repository-health, or generated-artifact verification requests; use project-owned hygiene commands when present.
+description: Audit and, when authorized, repair repository hygiene across workspace state, generated artifacts, packaging boundaries, lockfiles, caches, and control-surface drift. Use for maintenance, cleanup, tidy, repository-health, or generated-artifact verification requests. Begin with a read-only audit for general maintenance.
 compatibility: Requires Git and any hygiene or build tools declared by the target repository.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -49,13 +49,15 @@ untracked path as safe to delete on its evidence alone.
 4. Run read-only checks first. Classify each finding as drift, expected generated
    state, intentional local state, or unknown. Never equate “untracked” with
    “safe to delete.”
-5. Apply repairs only when the user requested cleanup or the repository's
-   documented hygiene workflow makes that mutation part of the requested task.
-   Prefer regeneration and recoverable moves. Preserve user-authored work.
+5. Treat a general maintenance request as a read-only audit. Apply only repairs
+   covered by an explicit cleanup request or by the project's documented
+   hygiene workflow for the requested task. Prefer regeneration and recoverable
+   moves. Preserve user-authored work.
 6. Inspect actual built or packaged artifacts when the change can affect them;
    source-tree inspection alone does not prove the delivery boundary.
-7. Rerun the complete hygiene check and the repository quality gate on the
-   unchanged final tree.
+7. After repair, rerun the complete hygiene check and any declared repository
+   quality gate on the final tree. If the repository declares no quality gate,
+   report it as undeclared and use the hygiene recheck as verification.
 
 ## Evidence
 

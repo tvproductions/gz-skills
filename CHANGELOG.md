@@ -6,6 +6,13 @@ fleet updates.
 
 ## Unreleased
 
+## 0.16.1 - 2026-12-13
+
+- Bundle **0.16.1** updates `gzs-repository-hygiene` from 0.1.1 to
+  0.1.2. A general maintenance request starts with a read-only audit.
+  After authorized repair, rerun hygiene checks and any declared quality gate.
+  Report an undeclared quality gate when hygiene is the only available check.
+
 ## 0.16.0 - 2026-12-10
 
 - Bundle **0.16.0** adds `handoff` and `resume` for adopting projects over
