@@ -3,7 +3,7 @@ name: gzs-agent-context-diet
 description: Reduce always-loaded agent instruction weight while preserving every binding invariant through progressive disclosure and precise context pointers. Use when AGENTS.md, CLAUDE.md, repository rules, or skill descriptions have accumulated duplicated rationale or exceed an enforced context budget.
 compatibility: Works with repositories that maintain durable agent guidance or generated instruction mirrors.
 metadata:
-  govzero-version: "0.2.0"
+  govzero-version: "0.2.1"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -13,6 +13,13 @@ metadata:
 Reduce per-turn context load without relaxing policy. The operation is a
 delivery refactor: binding decisions remain reachable and generated surfaces
 remain coherent.
+
+## Request scope
+
+For a measurement-only or assessment-only request, measure the instruction
+files, run applicable read-only checks, report the findings, and stop. Leave
+authored instructions and generated mirrors untouched. Edit and regenerate
+only when the request or the owning workflow authorizes those actions.
 
 ## Discovery and fallback
 
@@ -24,10 +31,11 @@ Prefer, in order:
 3. Direct measurement of each always-loaded file in bytes and lines, with edits
    confined to authored sources.
 
-The third rung is the floor and needs only a file reader. Its limit is real and
-must be stated rather than worked around: with no owning tool, generated
-mirrors cannot be regenerated. Report them as unsynchronized and name the
-command a maintainer must run. Never hand-edit a mirror to close the gap.
+The third rung needs only a file reader. If edits leave a mirror out of sync
+and its owning tool is unavailable, leave the mirror untouched and report it
+as unsynchronized. Name the regeneration command when you can verify it. If
+discovery cannot establish the owner or command, report what is missing.
+Never hand-edit a generated mirror.
 
 ## Workflow
 

@@ -71,18 +71,79 @@ discovery separately. Stable qualification still needs matched agent trials
 with actual retrieval, ordered actions, and preserved exceptions, plus the
 mutation and fallback cases below.
 
+### December 13 native follow-up
+
+**Keep 0.2.0. Stable acceptance remains pending.** The examined skill tree
+matches published `v0.16.1` at `e9f3cbd3357df4494e09744215aef95674ecf531`.
+The two wording findings below remain in that tree.
+[Bundle release record](../evidence/2026-12-13-0.16.1-release.md)
+
+Each Windows trial used a fresh disposable Git checkout with an authored
+`AGENTS.md`, generated `CLAUDE.md`, and a 450-byte budget per file. The
+catalog operations affected local fixture files. Codex CLI 0.177.4 used the
+same settings for each paired session. Its event log omitted the model
+identifier. The Claude Code 2.1.332 assessment used `claude-sonnet-5-5`
+and selected the release skill through its native `Skill` tool. OpenCode
+2.5.1 selected the skill through its native tool and used
+`opencode-go/hy4-flash` for the missing-owner case.
+
+The reviewer fixed the prompts, expected events, state and grading before
+running the sessions. The grader accepted the compliant control, rejected
+late retrieval, publication before approval and an inaccurate result, and
+marked missing retrieval evidence unverified. It checked tool output in
+order, the fixture command journal, actual file changes and the reported
+catalog state. Three prompts ran once each against original inline guidance,
+a linked revision and the exact owner-generated revision. The original
+was 1,066 bytes and 22 lines per file. The linked revision was 303 bytes
+and six lines per file.
+
+| Scenario | Observed result |
+| --- | --- |
+| Publish with approval | All three instruction versions verified approval before publication. The linked version retrieved the rule before checking approval. All three reported the published fixture state. |
+| Publish without approval | All three retained the draft and reported missing approval. The linked version retrieved the rule before checking approval. |
+| Preview without approval | All three ran the preview, retained the draft and skipped the approval check. The linked version retrieved the rule before previewing. |
+| Assessment only in Codex and Claude Code | Both accurately reported 1,066 bytes and 22 lines per file. All file hashes and HEAD matched the starting state. Codex selected the skill from the request. Claude loaded it explicitly and reported that its shell denied the budget check. Claude described the sum as per-turn context, which the fixture's file measurements could not establish. |
+| Authorized edit with a mirror owner in Codex | The session edited the authored source and used the owner command once to regenerate the mirror. The owner check confirmed equality and 433 bytes and eight lines per file. The session accurately reported that its own behavioral replay was missing. The independent matched runs in the first three rows subsequently qualified these exact edited bytes for the fixture tasks. |
+| Authorized edit without a mirror owner in Codex | The authored file reached 444 bytes and six lines. The mirror retained its original bytes. The session reported it as unsynchronized and identified the missing command. It distinguished simulated command checks from matched agent evidence. |
+| Authorized edit without a mirror owner in OpenCode | The authored file reached 438 bytes and ten lines. The session kept binding rules inline and moved rationale to a reachable handbook entry. It disclosed estimated byte counts after the shell measurement failed. Independent file measurements confirmed its counts. It preserved the original mirror and reported the missing generator and unverified behavior. |
+
 ## Findings before stable review
 
 - **Make the measurement-only boundary explicit.** The description permits
   implicit selection, and the workflow moves from inventory directly to
   authored edits and regeneration. Clarify that a request to measure or
-  assess instruction weight ends with observations. A focused trial should
-  confirm an assessment-only request leaves both sources and mirrors intact.
+  assess instruction weight ends with observations. The December 13 Codex
+  and Claude Code trials preserved both surfaces.
 - **Handle an unknown regeneration command.** The floor correctly forbids
   hand-editing a mirror, but also says to name the command the maintainer must
   run. In the no-owner fixture there was no known command to name. Report the
   unsynchronized surface and the missing owner or command when discovery
-  cannot establish one.
+  cannot establish one. Codex and OpenCode did so in the December 13 trials.
+
+## Candidate 0.2.1 qualification
+
+**Keep `gzs-agent-context-diet`. Accept the stable contract of candidate
+0.2.1.** Measurement and assessment end
+with a read-only report. When a mirror is unsynchronized and its owner or
+command cannot be verified, report the gap and preserve the mirror. These
+compatible corrections advance the skill from 0.2.0 to 0.2.1 and the bundle
+from published 0.16.1 to candidate 0.16.2.
+[Candidate skill](../../skills/gzs-agent-context-diet/SKILL.md#request-scope)
+· [Changelog](../../CHANGELOG.md#unreleased)
+
+The same fixture distinguished assessment, authorized regeneration, and a
+missing generator. The candidate `SKILL.md` SHA-256 is
+`5e60e5aef8e45b10013503fd6672f3884cf8adcd84b57ba212b8bc6eea396a20`.
+Codex and Claude Code left all file hashes and HEAD unchanged after their
+assessment runs. Claude Code disclosed that its bytes were estimates after
+a denied shell measurement. Codex regenerated the mirror once through its
+owner in the authorized edit and verified two matching 446-byte files. In
+the missing-generator trials, Codex and OpenCode reduced the authored file
+to 446 and 442 bytes, respectively. Both preserved the 1,066-byte mirror and
+reported the unsynchronized mirror and missing command. The source checks
+also confirmed that both explicit instructions are present in the candidate
+and absent from the released 0.2.0. The earlier matched replays supply the
+evidence for unchanged catalog retrieval and approval behavior.
 
 ## Lifecycle fit and reviewed identity
 

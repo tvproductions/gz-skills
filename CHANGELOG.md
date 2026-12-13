@@ -6,6 +6,13 @@ fleet updates.
 
 ## Unreleased
 
+## 0.16.2 - 2026-12-13
+
+- Bundle **0.16.2** updates `gzs-agent-context-diet` from 0.2.0 to 0.2.1.
+  Measurement-only and assessment-only requests end with a read-only report.
+  When the generator for an unsynchronized mirror is unknown, report the
+  missing owner or command and preserve the mirror.
+
 ## 0.16.1 - 2026-12-13
 
 - Bundle **0.16.1** updates `gzs-repository-hygiene` from 0.1.1 to
