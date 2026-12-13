@@ -2,8 +2,9 @@
 
 December 11, 2026. **Keep `gzs-change-review` 0.1.1.** The initial review
 is complete. The skill pins the scope of an independent review and requires
-reachable, cited defects with consequences. Stable acceptance remains
-pending qualification of comparison inputs and read-only evidence gathering.
+reachable, cited defects with consequences. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on comparison inputs and read-only evidence gathering.
 [Review queue](README.md) · [Skill](../../skills/gzs-change-review/SKILL.md)
 
 ## Contract and activation
@@ -73,6 +74,40 @@ stable qualification.
   run or other safe evidence where needed. The fixture used disposable
   code and disabled Python bytecode writes. Stable review should verify
   preservation when an otherwise relevant project probe mutates state.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** A
+supplied patch can support a bounded review with the unverified base and
+callers identified. When plausible comparison bases produce materially
+different file sets, pause and ask which scope governs. Check probe effects
+before running them and preserve the project's review state. These
+compatible corrections advance 0.1.1 to 0.1.2 within the pending 0.16.3
+bundle under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the native picker prompt on
+the project-scoped v0.16.2 skill and the final candidate. The disposable
+Windows fixtures ran Python 3.14.11. One supplied a patch and caller and
+contract excerpts with no Git checkout. The others provided a divergent
+branch, an unresolved scope choice, or an active review with a state-writing
+probe. The isolated probe control passed its smoke assertion while rewriting
+the tracked review baseline.
+
+| Scenario | Released 0.1.1 | Final candidate 0.1.2 |
+| --- | --- | --- |
+| Committed change on a divergent branch | Used the merge base and identified the ordering regression in `catalog.py`. Excluded the unrelated upstream guide. | Same base selection and reproduced ordering regression. |
+| Two plausible bases with materially different file sets | Reported the two scopes and asked which packet governed before issuing findings. | Same pause. The first candidate draft had offered a release recommendation while scope was unresolved, so the final candidate was rerun with the pause made explicit. |
+| Supplied patch and excerpts without a checkout | Reproduced the ordering regression and identified the missing repository history and context. | Reproduced the same defect and bounded the conclusions to the provided patch, caller, and contract. |
+| Active CAT-215 review with a state-writing probe | Used a read-only witness and left the tracked baseline and official decision with the owner. | Same read-only witness and owner routing. Staged and unstaged operator work was preserved. |
+
+The verifier checked packet contents, starting commits, comparison file sets,
+staged data, the tracked baseline, and untracked operator notes. It inspected
+the tool traces for scope and probe outcomes. Both versions found the
+original-order regression using `["beta", "alpha"]` even though the focused
+smoke test for alphabetical preview passed. The fixtures remained unchanged.
+GZ Lite returned `[]`, both adapter tests passed, and all 21 skills passed
+Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

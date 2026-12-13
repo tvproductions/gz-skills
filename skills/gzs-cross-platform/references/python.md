@@ -10,19 +10,24 @@
   exercise Windows locking. Surface cleanup failures in tests.
 - Pass subprocess arguments as a sequence with `shell=False`. Use `sys.executable`
   when the child must use the current Python environment. Select the decoding
-  error policy for text captures deliberately. `UnicodeDecodeError` is a
-  `ValueError`, so an `OSError` handler misses it. Keep bytes-mode captures in
-  bytes mode by leaving out text-only arguments such as `errors=`.
+  error policy for text captures deliberately. Observe both capture output
+  and error reporting on the supported host. A decoding error can appear in
+  a reader thread with missing captured output. `UnicodeDecodeError` is a
+  `ValueError`. Keep bytes-mode captures in bytes mode by leaving out
+  text-only arguments such as `errors=`.
 
 ## Tier command
 
-Run `gzlite portability --root .` from the project root. The command emits
-JSON. Use `--check line-endings` or `--check subprocess-errors` to select a
-check. Repeat `--path` to restrict the Python source scan to selected directories.
-The line-ending check always covers the repository.
+When the project selects GZ Lite and its checker covers the review scope, use
+`gzlite portability --root .` from the project root with the applicable
+`--check line-endings` or `--check subprocess-errors` selection. The command
+emits JSON. Repeat `--path` to restrict the Python source scan to selected
+directories. The line-ending check always covers the repository.
 
 - `line-endings` inspects `.gitattributes` and tracked text in the Git index.
-  A checkout's line-ending conversion can differ from what Git would commit.
+  Report repository-wide policy findings separately from the affected file's
+  effective attributes and index bytes. Checkout bytes can differ from the
+  index.
 - `subprocess-errors` checks Python text-mode subprocess captures for a missing
   `errors=` argument. It leaves byte captures alone.
 

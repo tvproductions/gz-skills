@@ -3,16 +3,20 @@ name: gzs-tech-debt-review
 description: Survey scoped technical debt using the repository's existing analyzers and render a prioritized, evidence-grounded report without implementing fixes. Use for technical-debt reviews of changed files, a component, a work item, or the whole repository.
 compatibility: Uses whichever static analysis, test, documentation, dependency, and repository tools the target project already declares.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
 
 # GovZero Technical-Debt Review
 
-Survey debt; do not patch it. Wield existing project probes, preserve their raw
-evidence, and recommend a concrete fix shape and route for every retained
-finding.
+Survey debt, preserve the evidence, and recommend a concrete fix and route for
+each retained finding. Keep repairs with the maintenance owner.
+
+When an active maintenance workflow owns the review, follow its scope, probe,
+and evidence rules. Reuse current evidence when the owner permits it and it
+covers the requested files and category. Return distinct findings and coverage
+gaps to that owner.
 
 ## Discovery and fallback
 
@@ -23,10 +27,8 @@ Prefer, in order:
 3. Direct reading of the resolved file set, plus repository history for churn
    and staleness signals.
 
-The third rung is the floor and needs only the source and its history. It
-yields fewer categories, so name the ones it cannot reach instead of dropping
-them silently. A selected category with no available probe is itself a finding,
-not an omission.
+The third rung needs only the source and its history. Report the categories
+that direct inspection cannot cover.
 
 ## Workflow
 
@@ -38,12 +40,17 @@ not an omission.
    documentation drift, stale TODOs, packaging boundaries, portability, or
    generated-surface coherence. Prefer repository wrappers over rebuilding
    their command sequences.
-3. Run every selected probe and retain its command, exit status, and raw output
-   location. A missing or broken probe is itself a finding; never silently drop
-   a category after selecting it.
+3. Before running a probe, verify its effects and supported scope from the
+   project's instructions or the probe itself. Choose an authorized, bounded
+   check mode or direct inspection when the default can write files or scan
+   beyond the request. Record each selected outcome, including the command,
+   exit status, and raw output location, or why the probe could not run
+   within scope.
 4. Convert probe hits into findings with class, severity, location, verbatim
    evidence, recommended fix shape, and route. Remove verified false positives
-   with a recorded reason.
+   with a recorded reason. Report unavailable coverage separately. Count probe
+   failure as debt only when evidence establishes its policy impact or
+   maintenance consequence.
 5. Grade severity by blast radius and reversibility, not by estimated diff size:
 
    - Critical: violates a published contract, security boundary, or release gate.
@@ -59,6 +66,9 @@ not an omission.
 
 ## Evidence
 
-Report the scope, probes and failures, severity counts, highest-risk findings,
-report path when written, and recommended routes. The review is incomplete when
-a selected probe has no recorded outcome.
+Report the scope, probe outcomes, coverage gaps, severity counts, highest-risk
+findings, report path when written, and recommended routes. For a durable report,
+link to retrievable raw evidence in an authorized location. When raw output
+cannot be retained, include the material excerpts in the report and state
+what raw evidence remains accessible. For a response-only review, include
+the material evidence and probe outcomes in the response.

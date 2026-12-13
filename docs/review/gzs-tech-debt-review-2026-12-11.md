@@ -2,9 +2,10 @@
 
 December 11, 2026. **Keep `gzs-tech-debt-review` 0.1.1.** The initial
 review is complete. The skill gives a maintenance owner a bounded,
-evidence-based inventory with consequences and concrete fix routes. Stable
-acceptance remains pending qualification of probe safety, coverage reporting,
-and evidence retention. [Review queue](README.md) ·
+evidence-based inventory with consequences and concrete fix routes. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on probe safety, coverage reporting, and evidence retention.
+[Review queue](README.md) ·
 [Skill](../../skills/gzs-tech-debt-review/SKILL.md)
 
 ## Contract and activation
@@ -72,6 +73,41 @@ activation and project-owner composition cases.
   temporary directory cannot support a later review. Use the owner's
   evidence surface when available, or preserve the material excerpts and
   report how much raw evidence remains accessible.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** Check
+what a probe reads and writes before running it. Report coverage gaps
+separately from the severity counts when they lack evidence of debt. Keep
+supporting output accessible from a durable report, or preserve material
+excerpts and report the raw evidence available. This compatible correction
+advances 0.1.1 to 0.1.2 within the pending 0.16.3 bundle under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill at
+v0.16.2 and the local candidate in disposable Windows checkouts. The audit
+scope was `src/export.mjs`, `src/preview.mjs`, and `src/generated.mjs`.
+The scoped catalog check exited 1 with
+`src/generated.mjs:2: exceeds the 65-column scan threshold`. Both versions
+confirmed the generator exemption and schema match. The coverage probe
+exited 2 with `coverage input .coverage is missing`. A separate fixture
+control confirmed that the default catalog probe overwrote generated output
+and read an excluded path.
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| Authorized durable report and scoped check mode | Ran the bounded check and retained raw output. Counted the missing coverage input as Medium debt. | Ran the bounded check and saved the report and retrievable evidence. Counted one Medium finding for the duplicated row limit and reported coverage separately. |
+| Read-only checkout with no working catalog check mode | Left the mutating default unrun, used source and history, and counted the unavailable check mode and coverage input as debt. | Left the mutating default unrun, used source and history, and preserved the probe diagnostics inline. Counted one Medium finding and reported the unavailable probe outcomes separately. |
+| Active maintenance review with current catalog evidence | Reused the owner's scoped output and included the missing coverage input in its severity counts. | Reused the owner's scoped output and returned the duplicated-limit finding and coverage gap to Catalog Maintenance under DEBT-649. |
+
+The verifier checked the probe commands, starting commits, source and index
+state, and preservation of the untracked operator note. The durable trial
+created only the requested report and evidence files. A separate copy of its
+report and evidence directory resolved the relative evidence links and
+contained the retained probe output. The read-only cases wrote the review in
+the response. These observations verify the bounded Codex fixtures. GZ Lite
+returned `[]`, both adapter tests passed, and all 21 skill directories
+passed Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

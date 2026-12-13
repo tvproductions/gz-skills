@@ -6,6 +6,40 @@ fleet updates.
 
 ## Unreleased
 
+## 0.16.3 - 2026-12-13
+
+- Bundle **0.16.3** updates `gzs-session-handoff` from 0.3.0 to 0.3.1.
+  When a durable handoff file cannot be saved, deliver the complete handoff
+  in the response and report any requested Git sync as incomplete. This
+  compatible correction clarifies the existing response-only fallback.
+- `gzs-plan-audit` 0.1.1 → 0.1.2 clarifies that the active plan owner
+  retains its review and approval rules. Reuse equivalent evidence when it
+  covers the current question, governing artifacts, and tree prerequisites.
+- `gzs-intent-audit` 0.1.1 → 0.1.2 binds claims to the approved edition for
+  the delivered revision, marks claims with missing evidence as unverified,
+  and returns findings to the active acceptance owner using applicable evidence.
+- `gzs-tech-debt-review` 0.1.1 → 0.1.2 checks probe scope and effects before
+  execution, reports coverage gaps separately from evidenced debt, and keeps
+  the supporting evidence retrievable from the report.
+- `gzs-cross-platform` 0.4.0 → 0.4.1 keeps review-only work read-only and
+  applies tier checks only when the project selects them and they cover the
+  remaining portability scope.
+- `gzs-root-cause-debugging` 0.1.1 → 0.1.2 reports blocked reproductions as
+  bounded diagnoses, preserves pre-change assertion evidence, and returns
+  focused verification to the workflow that owns a later gate.
+- `gzs-hexagonal-architecture-audit` 0.1.1 → 0.1.2 makes direct inspection
+  cover behavior and boundary ownership, and grounds TDD, BDD, and DDD
+  assessments in observable evidence with explicit unknowns.
+- `gzs-change-review` 0.1.1 → 0.1.2 supports bounded patch-only review,
+  surfaces materially ambiguous comparison bases, and checks probe effects
+  before gathering evidence.
+- `gzs-dependency-risk-audit` 0.1.1 → 0.1.2 checks advisory payloads before
+  querying external services and limits graph and advisory conclusions to
+  the evidence and identities covered.
+- `gzs-test-driven-change` 0.1.1 → 0.1.2 clarifies explicit test-first
+  activation, uses only approved test scaffolds, reports blocked loops,
+  and reuses the active workflow's current red evidence.
+
 ## 0.16.2 - 2026-12-13
 
 - Bundle **0.16.2** updates `gzs-agent-context-diet` from 0.2.0 to 0.2.1.

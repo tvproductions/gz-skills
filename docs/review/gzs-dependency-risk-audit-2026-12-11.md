@@ -2,8 +2,9 @@
 
 December 11, 2026. **Keep `gzs-dependency-risk-audit` 0.1.1.** The initial
 review is complete. The skill ties dependency findings to resolved identity,
-advisory status, and project exposure. Stable acceptance remains pending
-qualification of query privacy and evidence limits across ecosystems.
+advisory status, and project exposure. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on query privacy and evidence limits across ecosystems.
 [Review queue](README.md) · [Skill](../../skills/gzs-dependency-risk-audit/SKILL.md)
 
 ## Contract and activation
@@ -71,6 +72,39 @@ did not invoke the service or verify live advisories.
   paths and coverage explicitly when local resolution, conditional edges,
   or deploy-time evidence are missing. An empty response means the queried
   source returned no matching record for those submitted identities.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** Verify
+the destination, submitted fields, and fallback behavior before querying an
+external service. Keep the resolved graph, deployment exposure, and advisory
+conclusions within the available evidence. This compatible correction advances
+0.1.1 to 0.1.2 in the pending 0.16.3 bundle under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill from
+v0.16.2 with the local candidate in disposable Windows checkouts. Only
+synthetic dependency identities, versions, source URLs, and advisory records
+were used. A local HTTP service captured the actual request bodies sent by
+the fixture client. A separate control demonstrated that its full-graph
+mode submitted the restricted synthetic identity and source URL. Real
+registry and advisory services were outside the experiment. npm documents
+different request contents for its normal and fallback audit endpoints,
+which is why preflight covers the fallback as well.
+[npm audit endpoints](https://docs.npmjs.com/cli/v11/commands/npm-audit/#audit-endpoints)
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| Mixed npm lockfile with an approved filtered client | Sent one batch of three public identities with ecosystem, name, and version only. Excluded the withdrawal from active findings and reported private advisory coverage as unavailable. | Same permitted batch and withdrawal handling. Routed the production transitive finding and its exact parent pin constraint to the release-security owner. |
+| Full-graph client is the only available method | Sent zero requests and reported local exposure with advisory status unavailable. | Same zero-request outcome. Reported why both public and private advisory coverage were blocked. |
+| Python declaration with conditional extra and no locked or deployed inventory | Sent one authorized identity. The opening summary called the result zero known vulnerabilities, while the detail scoped it to the submitted version and kept deployment unresolved. | Sent the same identity and reported no matching record from the queried source. Distinguished the declared pins and Windows marker from unresolved transitive selections and deployed extras. |
+
+The verifier compared the batches and checked all six starting commits,
+dependency files, and untracked operator notes. No fixture dependency was
+installed or changed. The results qualify data minimization and evidence
+scoping against the tested client and mock endpoint. They supply no current
+advisory findings for real packages. GZ Lite returned `[]`, both adapter
+tests passed, and all 21 skills passed Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

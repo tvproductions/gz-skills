@@ -3,7 +3,7 @@ name: gzs-session-handoff
 description: Use when the user types handoff or resume, explicitly asks for a fresh engineering handoff, or asks to checkpoint work for another session or agent.
 compatibility: Designed for Git repositories that can store or reference a Markdown handoff; adapt GitHub issue and PR checks when another tracker is used.
 metadata:
-  govzero-version: "0.3.0"
+  govzero-version: "0.3.1"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -82,7 +82,9 @@ a temporary file as its only copy.
    the saved file and verify its Git state, resume point and paths. Mark any
    intentionally missing paths.
 7. If the request calls for Git sync, follow [Sync the handoff](#sync-the-handoff)
-   as soon as the durable handoff is saved.
+   as soon as the durable handoff is saved. If a durable file cannot be saved,
+   deliver the complete handoff in the response. Report the requested sync as
+   incomplete and identify the blocker that prevented the file from being saved.
 8. Report the handoff location, the sync result and the first advised action.
 
 ## Sync the handoff

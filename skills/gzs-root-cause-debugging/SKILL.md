@@ -3,7 +3,7 @@ name: gzs-root-cause-debugging
 description: Diagnose technical failures through reproducible evidence and falsifiable hypotheses. Use when diagnosing or fixing a bug, failing test, regression, intermittent failure, or unexplained performance problem whose cause is not yet demonstrated; yield to any active project-owned incident, execution, or governance workflow.
 compatibility: Works where a failure can be observed directly or through safe diagnostic instrumentation.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -35,12 +35,12 @@ Prefer, in order:
 1. An active project-owned incident or execution workflow, whose stages and
    gates stay in control.
 2. The narrowest existing test or repository probe that exhibits the failure.
-3. A minimal reproduction written for the occasion and run directly with the
-   language's own interpreter or runtime.
+3. A disposable reproduction run with the language's own interpreter or
+   runtime when the necessary inputs and safe, authorized access are available.
 
-The third rung is the floor and cannot be taken away: a reproduction you wrote
-needs no project surface. Prefer the higher rungs anyway, because an existing
-test names the seam the project already considers meaningful.
+When a reproduction is blocked, report which runtime, input, or boundary is
+missing and what can still be established. Return a bounded diagnosis with
+the smallest next probe or prerequisite that could resolve the uncertainty.
 
 ## Workflow
 
@@ -63,14 +63,17 @@ test names the seam the project already considers meaningful.
    hypotheses fail, revisit the reproduction, assumptions, and system boundary.
    Surface the remaining uncertainty or missing access rather than escalating to
    speculative changes.
-6. **Fix only when authorized.** If no existing test demonstrates the defect,
-   add the smallest regression test and observe an assertion-level failure for
-   the expected reason. Apply the narrowest change that corrects the causal
-   failure class; avoid unrelated cleanup.
-7. **Verify the result.** Re-run the original reproduction, the focused
-   regression coverage, and then the repository's required quality gate. When
-   another active workflow owns verification, return the evidence to that
-   workflow instead of declaring its lifecycle complete.
+6. **Fix only when authorized.** Preserve a pre-change assertion failure that
+   demonstrates the defect for the expected reason. Reuse an existing regression
+   test and any applicable result the owner accepts. If existing tests cannot
+   demonstrate the defect, add the smallest regression witness and observe its
+   assertion fail before changing production behavior. Apply the narrowest
+   change that corrects the causal failure.
+7. **Verify the repair.** Re-run the original reproduction and focused
+   regression coverage after the change. Run the required quality gate at the
+   point specified by the project's verification policy. When an active
+   workflow owns a later gate or acceptance step, return the focused evidence
+   to that owner and record the remaining verification.
 
 ## When the cause cannot be proven
 

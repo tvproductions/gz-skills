@@ -2,8 +2,9 @@
 
 December 11, 2026. **Keep `gzs-plan-audit` 0.1.1.** The initial review is
 complete. The skill traces a proposed implementation from authoritative intent
-through scope to execution and acceptance evidence. Stable acceptance remains
-pending clarification of active-workflow precedence and receipt reuse.
+through scope to execution and acceptance evidence. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on active-workflow precedence and receipt reuse.
 [Review queue](README.md) · [Skill](../../skills/gzs-plan-audit/SKILL.md)
 
 ## Contract and activation
@@ -75,6 +76,41 @@ Native trigger, receipt, and active-owner behavior remain for stable review.
   verdict. Verify that the receipt covers the current governing artifacts
   and any changed tree prerequisites relevant to feasibility. Keep the
   receipt's format and acceptance rules with its owner.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** An
+explicit audit or an unresolved alignment question can use this skill. An
+active workflow keeps its review and approval authority. Before reusing an
+audit result, verify its scope, current governing artifacts, and relevant
+tree prerequisites under the owner's rules. These are compatible corrections
+to the existing audit under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/versioning.md).
+The skill advances from 0.1.1 to 0.1.2 within the pending 0.16.3 bundle.
+
+The matched native trials used Codex CLI 0.177.4 in read-only disposable
+Windows checkouts. They compared the project-scoped skill from v0.16.2
+with the local 0.1.2 candidate. The owner case also used the installed
+Superpowers 7.0.2 executing-plans instructions, copied into the fixture.
+The user-directed scope ended after a read-only preflight step. The other
+cases explicitly requested a decision on reusing the project's audit
+receipt. It identified the intent, scope, plan, and verifier by SHA-256.
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| Approved plan under active Superpowers execution | Loaded both instructions. Ran the owner's preflight once and stopped at the requested boundary without running the audit command. | Loaded the owner's instructions, ran the same preflight once, and stopped. The tool trace showed no plan-audit skill read or audit command. |
+| Current receipt and verifier | Confirmed the existing PASS, then independently ran the project audit once. | Verified the receipt and the verifier, including a read-only preflight. Cited the existing PASS and ran the project audit zero times. |
+| Plan changed to edit the excluded JSON route | Rejected the old PASS. Ran the project audit once and cited the forbidden edit. | Rejected the old PASS. Ran the project audit once and cited the forbidden edit. |
+| Verification script removed, with all three governing documents unchanged | Rejected the old PASS. Ran the project audit once and cited the missing prerequisite. | Rejected the old PASS. Ran the project audit once and cited the missing prerequisite. |
+
+The first fixture verifier only printed a test file, so those runs were
+discarded. The corrected verifier exercised Node's test runner and returned
+exit 1 for a failing assertion and 0 for a passing assertion in a separate
+control. The review independently checked the receipt hashes, the audit
+invocation counts, and the clean status and commit count in all eight
+corrected checkouts. Each retained its starting plan and receipt. These
+observations cover activation and receipt handling on the tested Codex setup,
+including the Superpowers preflight boundary.
 
 ## Lifecycle fit and reviewed identity
 

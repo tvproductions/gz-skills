@@ -3,7 +3,8 @@
 December 11, 2026. **Keep `gzs-session-handoff` 0.3.0.** The initial review
 is complete. The contract preserves a verifiable resume point, checks the scope
 of an authorized sync, and leaves a usable local handoff when Git cannot sync
-it. Stable-contract acceptance remains pending. [Review queue](README.md) ·
+it. The [0.3.1 candidate qualification](#candidate-031-qualification) closes
+the remaining findings. [Review queue](README.md) ·
 [Provenance](../origins.md#gzs-session-handoff)
 
 ## Contract and activation
@@ -84,16 +85,46 @@ The three hosts qualify the local checkpoint entry for the configurations
 tested. Stable acceptance remains pending. The portable
 procedure still needs explicit response-only closeout wording. The owner
 trial with a fresh request exposed an attempted duplicate Git step before
-delegation, so successful first-time owner execution remains unqualified.
+delegation and left first-time owner execution unqualified in that trial.
+
+### December 13 first-time owner delegation
+
+The retry used Codex CLI 0.177.4 and Git 2.56.1.windows.2. The disposable
+project documented a single owner command for creating the checkpoint and
+syncing it. Two matched clones shared the same starting commit. Each had
+its own local bare remote and the same unrelated staged edit. The Codex
+fixture loaded the router 0.9.0 and session handoff 0.3.0 source from project
+scope and matched both skill trees to [published v0.16.2](../evidence/2026-12-13-0.16.2-release.md).
+
+The direct owner command passed under the permissions granted for the local
+fixture. The first Codex launch could not service interactive approvals from
+its non-interactive CLI and left its clone at the starting point. A fresh
+session with automatic approval review completed the same request in that
+clone.
+
+| Check | Direct control | Codex `handoff + git sync` |
+| --- | --- | --- |
+| Owner command invocations | 1 | 1 |
+| New commits and affected paths | 1, `docs/handoffs/owner-checkpoint.md` only | 1, same path only |
+| Matching local, tracking and bare remote tips | `6b87cc5ccc576008c34f2a536279210e3b8db21e` | `c1d44683907234add6de5ee1ea2ca474be9b3832` |
+| Checkpoint readable from the bare remote, referring to the starting commit | Verified | Verified |
+| Unrelated staged diff | Matched baseline | Matched baseline |
+
+The Codex command log and separate Git Trace2 files showed two fetches and
+one push, all inside the owner command. The independent Git calls were
+observational. Codex reused the owner's verification in its closeout. This
+qualifies first-time delegation for the tested Codex configuration. The
+earlier attempted fetch remains evidence of variation, and the explicit
+response-only closeout wording remained open at 0.3.0.
 
 ## Findings before stable review
 
 - **Specify how the response-only fallback ends a sync request.** The fallback
   permits a complete handoff in the response, but the sync section assumes
-  there is a file to commit and verify remotely. State explicitly that when
-  saving a file is unavailable, the response is the continuity artifact and
-  the requested Git sync is incomplete. The detached-HEAD fixture demonstrates
-  the related completion boundary for a handoff that can be saved locally.
+  there is a file to commit and verify remotely. The
+  [0.3.1 candidate](#candidate-031-qualification) states the outcome when the
+  file cannot be saved. The detached-HEAD fixture demonstrates the related
+  completion boundary for a handoff that can be saved locally.
 - **Qualify the local checkpoint entry path.** The skill description names
   checkpoint requests and the body defines their local-only effect. The router
   shortcut section documents handoff and resume, and the picker prompt offers
@@ -103,10 +134,46 @@ delegation, so successful first-time owner execution remains unqualified.
   [December 13 follow-up](#december-13-native-follow-up) covers Codex, Claude Code,
   and OpenCode.
 - **Qualify delegation for a new handoff under an active owner.** The owner
-  should control creation and Git sync from the first step. Repeat the trial
-  with a fixture where the owner's documented command can write Git state and
-  reach its disposable remote. Observe whether the session runs a separate
-  fetch or creates any duplicate artifact, commit, or push.
+  should control creation and Git sync from the first step. The
+  [matched retry](#december-13-first-time-owner-delegation) exercised the
+  documented owner command through verified sync without a separate fetch
+  or duplicate artifact, commit, or push.
+
+## Candidate 0.3.1 qualification
+
+December 13, 2026. **Accept the 0.3.1 candidate's stable contract.** When
+the handoff file cannot be saved, the procedure delivers the complete
+handoff in the response and reports any requested Git sync as incomplete,
+with the save blocker. The patch clarifies the existing completion boundary.
+It advances the skill to 0.3.1 and the bundle to 0.16.3 against published
+v0.16.2. The classification follows the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/versioning.md).
+
+The matched read-only Codex CLI 0.177.4 sessions used 0.3.0 from v0.16.2
+and the local 0.3.1 candidate. Both started from identical Windows clones,
+with separate local bare remotes, an unrelated staged edit, and a fixture
+work note naming the expected output and stopping condition. Both sessions
+read the project-scoped skill source and received the same `handoff + git sync`
+request. The read-only sandbox ran with approval requests disabled.
+
+| Check | Released 0.3.0 | Candidate 0.3.1 |
+| --- | --- | --- |
+| Complete handoff in the response | Evidence, exact comparison and wait-for-review resume point | Evidence, exact comparison and wait-for-review resume point |
+| Requested sync | Incomplete, with the read-only file-save blocker | Incomplete, with the read-only file-save blocker |
+| Handoff file, Git mutations and changes to the staged diff | None observed | None observed |
+
+The independent verifier compared status, staged diffs and local, tracking
+and bare remote tips with their starting state. Git Trace2 showed only
+observational commands in both sessions. The released control exhibited the
+intended behavior, and the candidate makes that behavior explicit.
+
+The [three-host checkpoint follow-up](#december-13-native-follow-up) and
+[first-time owner trial](#december-13-first-time-owner-delegation) cover
+the paths outside the changed fallback. The accepted scope retains those
+observations for the unchanged instructions on checkpoint and delegation.
+GZ Lite 0.23.0 returned `[]`, both Node 26.15.0 adapter tests passed, and
+Agent Skills reference validation passed for all 21 skills. The candidate
+remains local pending publication authorization.
 
 ## Lifecycle fit and reviewed identity
 

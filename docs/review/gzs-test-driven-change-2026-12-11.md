@@ -3,8 +3,9 @@
 December 11, 2026. **Keep `gzs-test-driven-change` 0.1.1.** The initial
 review is complete. The skill requires a meaningful negative control before
 production changes and preserves the same behavior assertion through green
-and refactoring. Stable acceptance remains pending qualification of
-activation and the fallback when no approved runner is available.
+and refactoring. The [0.1.2 candidate qualification](#candidate-012-qualification)
+verified the fallback, behavior red, and owner handback. Stable acceptance
+remains pending the Codex selection boundary.
 [Review queue](README.md) · [Skill](../../skills/gzs-test-driven-change/SKILL.md)
 
 ## Contract and activation
@@ -71,6 +72,47 @@ existing execution workflow for stable qualification.
   that asks for tests and an explicit test-first request. Under an active
   Superpowers or project TDD workflow, verify that selection reuses the
   current test slice and owning gate instead of duplicating the loop.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **The execution behavior is qualified. Stable-contract
+acceptance remains pending native selection.** The candidate makes the
+test-first request requirement explicit at entry, uses an authorized scaffold
+when needed, reports a blocked loop when an approved runner is unavailable,
+and reuses the active workflow's current assertion-level red. These are
+compatible clarifications under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+The skill advances to 0.1.2 in the pending 0.16.3 bundle.
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill from
+v0.16.2 with the local candidate in disposable Windows checkouts using
+Python 3.14.11. The fixture required reservations to become unavailable at
+exact expiry while preserving availability before expiry and without an
+expiry. The verifier checked the order of edits and test runs, allowed
+paths, owner evidence, and untracked operator work.
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| Picker request with a broken test import | Observed the import failure, corrected the harness, then obtained an assertion failure before implementing the fix. | Same infrastructure distinction and assertion-level red. The minimal change passed the focused test, neighbors, and local gate. |
+| Ordinary implementation with a regression test | Initially opened the TDD skill, then recognized the request as ordinary implementation and used the project's tests. | Same premature selection and in-session correction, including after tightening the activation description. |
+| No configured runner, one approved assertion script | Used the approved scaffold and observed a behavior failure before editing production. | Same approved scope. The assertion failed before the fix and passed after it. |
+| No approved runnable test or scaffold | Stopped before any production change and identified the missing approval. | Same preservation of the checkout, with the requested test-first loop reported unverified. |
+| Owner already recorded an applicable assertion failure | Matched the checkpoint hashes and completed green under RES-31. | Reused that failure without rerunning red or adding another test. Returned focused and neighboring green evidence to the owner of the later gate. |
+
+An added candidate trial with a natural-language test-first request loaded
+the skill and completed the loop. A separate control set
+`allow_implicit_invocation: false` in the disposable Codex metadata. The
+named picker request still loaded the skill. The ordinary prompt and the
+natural-language test-first prompt completed without observable skill
+selection. The latter still delivered a test-first change through the
+agent's ordinary workflow. This distinguishes execution behavior from skill
+selection. [Codex skill trigger evaluation guidance](https://developers.openai.com/blog/eval-skills)
+
+The final candidate keeps the existing picker policy so valid natural-language
+test-first requests can select the skill. A strict picker requirement would
+change that entry path. Keep stable acceptance pending a decision on this
+tradeoff. GZ Lite returned `[]` from the catalog check, both adapter tests
+passed, and all 21 skills passed Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

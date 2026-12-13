@@ -1,9 +1,9 @@
 ---
 name: gzs-test-driven-change
-description: Implement one authorized behavior change through a tight red-green-refactor loop with an assertion-level failing test as the negative control. Use when the user explicitly requests test-driven development, test-first work, or red-green-refactor; do not activate merely because an ordinary implementation should include tests.
+description: Use only for a user request that explicitly calls for test-first development, TDD, or red-green-refactor. Verify one assertion-level red before the smallest authorized behavior change, then verify green and any refactor.
 compatibility: Requires an executable behavioral surface or a repository-approved way to create the smallest runnable test scaffold.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -15,6 +15,8 @@ The failing test is a negative control that proves the test can detect the
 missing behavior; the loop is not a ceremony for maximizing test count.
 
 ## Precedence and fit
+
+Confirm the request calls for the test-first sequence before starting the loop.
 
 1. Read repository instructions, the authorized behavior, current worktree,
    and any active project-owned execution workflow. Stay within its allowed
@@ -39,23 +41,27 @@ Prefer, in order:
 3. The runner the project configures, discovered from its manifest or task
    definition, invoked on the single test being driven.
 
-The third rung is the floor. Discover the runner rather than assuming one, and
-follow the surrounding tests' style: the loop depends on running one test
-quickly, not on any particular framework.
+When no runner is configured, use the smallest runnable scaffold authorized by
+the project. Confirm it can execute the behavior assertion before changing
+production code. If no approved runner or scaffold can execute the test,
+report the missing prerequisite and that the behavior is unverified through
+the requested test-first loop. Pause production edits that depend on its red.
 
 ## Red-green-refactor loop
 
-1. **Red:** Write one focused test whose name and assertion express the missing
-   behavior from an independent source of truth such as the request,
-   specification, known-good example, or reproduced defect. Exercise real code;
-   mock only nondeterministic or external boundaries that the repository
-   already treats as replaceable seams.
-2. Run the narrowest owning test command. A valid red is an assertion-level
-   failure for the expected missing behavior. Import, collection, fixture,
-   syntax, environment, or unrelated failures are test-infrastructure problems;
-   correct them and rerun before changing production behavior. If the test
-   passes immediately, determine whether the behavior already exists or the
-   test is insensitive.
+1. **Red:** If the active workflow already accepts a current assertion failure
+   for the same behavior, code, test, and environment, reuse that witness and
+   continue at its next step. Otherwise, write one focused test whose name
+   and assertion express the missing behavior from the request, specification,
+   known-good example, or reproduced defect. Exercise real code and mock only
+   nondeterministic or external boundaries the repository treats as
+   replaceable seams.
+2. To obtain a new red, run the narrowest owning test command. A valid red is
+   an assertion-level failure for the expected missing behavior. Import,
+   collection, fixture, syntax, environment, or unrelated failures are
+   test-infrastructure problems. Correct them and rerun before changing
+   production behavior. If the test passes immediately, determine whether
+   the behavior already exists or the test is insensitive.
 3. **Green:** Implement only enough production behavior to satisfy the failing
    example. Do not anticipate later cases, add speculative options, weaken the
    assertion, or rewrite unrelated code.

@@ -170,17 +170,21 @@ survey. Hexagonal architecture remains the target.
 
 Assess all three disciplines for every Applicable population:
 
-- **TDD:** recommend test-first correction, characterization before brownfield
-  refactoring, core and port behavior tests, adapter contract tests, and
-  dependency-direction regression evidence where proportionate.
-- **BDD:** express important use cases and boundary behavior as observable or
-  executable acceptance examples. Gherkin is optional as a description
-  language; require neither it nor a runner.
-- **DDD:** strengthen domain language, policy ownership, bounded contexts, and
-  anti-corruption seams in proportion to domain complexity.
+- **TDD:** use applicable test-first history or a recorded failing-to-passing
+  sequence to assess development order. Existing tests can demonstrate
+  characterization or regression coverage. When ordering evidence is
+  unavailable, report it as unknown. Recommend a focused failing witness
+  before a boundary correction where it adds value.
+- **BDD:** look for concrete acceptance examples of use cases, boundary
+  behavior, and failure semantics. Cite the examples and what they exercise.
+  Use Gherkin as an optional way to express examples.
+- **DDD:** cite evidence of domain language, invariant ownership, context
+  boundaries, and translation. Recommend changes in proportion to the
+  observed domain complexity and coupling.
 
-Missing or weak use belongs in the improvement path. Classify it as a Violation
-only when the absence directly permits coupling or leaves a promised boundary
+Scope posture claims to the evidence for the audited population. Report
+unknown practice separately from a demonstrated gap. Classify a gap as a
+Violation only when it directly permits coupling or leaves a promised boundary
 unenforced. Discover local testing conventions. Never recommend pytest or any
 other testing library or runner.
 

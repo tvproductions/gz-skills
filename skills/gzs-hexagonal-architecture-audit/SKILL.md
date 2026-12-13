@@ -3,7 +3,7 @@ name: gzs-hexagonal-architecture-audit
 description: Analyze greenfield designs and brownfield implementations against right-sized hexagonal architecture, then coach boundary-preserving design or refactoring. Use for explicit hexagonal or ports-and-adapters audits, architecture work involving dependency direction or cross-project interoperability, or projects that declare these guardrails; do not use for ordinary code review, generic SOLID questions, or structurally simple projects.
 compatibility: Inspectable code or design documentation in any language/ecosystem.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -37,11 +37,13 @@ Prefer, in order:
 1. An active project-owned design or architecture workflow, which receives the
    findings and owns every correction.
 2. Dependency or import analyzers the repository already configures.
-3. The import statements and module boundaries read directly from source.
+3. Direct inspection of available designs, source, configuration, contracts,
+   and tests, with safe read-only behavior probes where available.
 
-The third rung is the floor and is sufficient for the core question, because
-dependency direction is visible in the imports themselves. An analyzer reports
-it faster; it does not report anything the source does not already say.
+Trace imports together with calls, construction, effects, and the data
+crossing each boundary. When the available evidence cannot resolve a decisive
+dependency or responsibility, report that criterion as Unassessable and name
+the missing evidence.
 
 ## Population and mode
 
@@ -131,11 +133,12 @@ for every horizon:
 - **Target state:** describe the right-sized architecture the population should
   grow toward.
 
-Assess TDD, BDD, and DDD for every Applicable population. Missing or weak use of
-any discipline always receives a proportionate recommendation, but becomes a
-Violation only when it directly permits coupling or leaves a promised boundary
-unenforced. Suggest Gherkin only when useful as a behavior-description language;
-never require it or a particular runner.
+Assess observable TDD, BDD, and DDD posture for every Applicable population
+using the [coaching criteria](references/audit-criteria.md#tdd-bdd-and-ddd-coaching).
+State what the evidence supports and identify unavailable practice history.
+Tie recommendations to a concrete boundary need. Classify a practice gap as a
+Violation only when evidence shows it directly permits coupling or leaves a
+promised boundary unenforced.
 
 ## Output
 
@@ -149,8 +152,8 @@ Report:
 - strict-contract assessments and consequence-based severity where relevant;
 - sound existing boundaries and useful improvement horizons;
 - explicit TDD, BDD, and DDD posture assessments for each Applicable
-  population, with proportionate recommendations wherever a discipline is
-  absent or materially weak;
+  population, with cited observations, unknowns, and proportionate
+  recommendations for evidenced gaps;
 - for every Violation, a stable finding identifier, audit mode, failure class,
   file-and-line evidence, observed dependency direction, impact,
   consequence-based severity, proposed target boundary, correction guidance,

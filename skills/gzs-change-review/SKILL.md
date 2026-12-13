@@ -3,7 +3,7 @@ name: gzs-change-review
 description: Review a bounded implementation change for defects, regressions, unsafe assumptions, and maintainability risks, then report prioritized evidence-backed findings. Use for code review, diff review, pre-merge review, or independent assessment of a completed change; not for running only automated checks, auditing broad technical debt, or implementing fixes.
 compatibility: Requires a readable change set and enough repository context to trace its affected behavior.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -20,9 +20,11 @@ the review into an approval ceremony, style rewrite, or implementation pass.
    workflow first. Supply the review discipline below without replacing its
    reviewer roles, independence rules, gates, receipts, or verdicts.
 2. Resolve the comparison base and exact changed-file set from the request,
-   pull-request metadata, upstream branch, or merge base. State the chosen base
-   and include relevant uncommitted changes when they are part of the requested
-   review. Stop if different reasonable bases would materially change the scope.
+   pull-request metadata, upstream branch, or merge base when available. State
+   the verified base and include uncommitted changes when they are in scope.
+   If plausible bases produce materially different scopes, pause the review.
+   Report the verified scope differences and ask which comparison governs
+   before issuing scoped findings or a recommendation on the change.
 3. Locate the change's stated intent when available, but keep this review
    defect-focused. Use `gzs-intent-audit` instead when the primary question is
    whether delivered behavior completely fulfills an authoritative plan or
@@ -38,24 +40,28 @@ Prefer, in order:
    verdicts stay in control.
 2. Repository review tooling or pull-request metadata that resolves the
    comparison base.
-3. The diff against the resolved base, read directly from version control.
+3. The diff and available context read directly from version control or from a
+   supplied patch and excerpts.
 
-The third rung is the floor and is always available: the diff is the review's
-actual subject, and every other rung only organizes how it is read. This skill
-therefore needs no project surface to function, only a base it can name.
+A supplied patch supports findings within its visible scope. Identify any base,
+callers, contracts, or other context you could not verify, and limit conclusions
+to reachable effects supported by the available evidence.
 
 ## Review workflow
 
-1. Read the complete diff, then inspect changed code in context: immediate
-   callers and consumers, relevant public contracts, nearby tests, error paths,
-   persistence boundaries, and a working analogue where one exists.
+1. Read the complete available diff, then inspect changed code in context:
+   immediate callers and consumers, relevant public contracts, nearby tests,
+   error paths, persistence boundaries, and a working analogue where one exists.
 2. Trace affected behavior through inputs, state transitions, outputs, and
    failure handling. Check correctness, edge cases, compatibility, security and
    trust boundaries, concurrency, resource ownership, observability, and
    maintainability in proportion to the change's actual risk.
-3. Use focused tests, analyzers, or history as evidence when they can confirm or
-   refute a suspected defect. Do not duplicate the repository's complete
-   quality gate merely to make the review look comprehensive.
+3. Use focused tests, analyzers, or history when they can confirm or refute a
+   suspected defect. Verify probe effects and scope before execution. When a
+   probe can write persistent files or affect workflow state, use applicable
+   existing evidence, a read-only check, or a separately authorized isolated
+   run. Record any resulting verification limits and leave the complete
+   quality gate with its owner.
 4. Retain a finding only when it has a reachable scenario, violated invariant,
    failing check, or precise code path. Cite the narrowest useful file and line,
    explain the consequence, and give a fix direction without writing the patch.

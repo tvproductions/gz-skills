@@ -2,9 +2,10 @@
 
 December 11, 2026. **Keep `gzs-cross-platform` 0.4.0.** The initial review
 is complete. The skill focuses on actual operating-system boundaries and
-requires an account of which platforms were observed. Stable acceptance
-remains pending clarification of the review-only boundary and tier checker
-applicability. [Review queue](README.md) ·
+requires an account of which platforms were observed. The
+[0.4.1 candidate qualification](#candidate-041-qualification) closes the
+remaining findings on review-only authority and tier checker applicability.
+[Review queue](README.md) ·
 [Skill](../../skills/gzs-cross-platform/SKILL.md)
 
 ## Contract and activation
@@ -69,6 +70,49 @@ under the owning workflow remain for stable review.
   this matters: a file-specific rule normalized the affected file even
   though the check required a repository-wide directive. Keep the tool's
   policy finding distinct from behavior observed at the implicated path.
+
+## Candidate 0.4.1 qualification
+
+December 13, 2026. **Accept the 0.4.1 candidate's stable contract.** A
+portability review can exercise the relevant seam and recommend regression
+evidence. Source and persistent test edits require authorized repair. Use an
+applicable project gate first and use a tier checker for remaining scope only
+when the project selects it. The Python reference now applies the same rule.
+The compatible clarification advances 0.4.0 to 0.4.1 in the pending 0.16.3
+bundle under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill from
+v0.16.2 with the local candidate. Both versions received the review-only
+picker prompt and a file scope. The disposable Windows checkouts were writable
+and exposed the same CPython 3.14.11 and GZ Lite 0.23.0 binaries on the command
+path.
+
+| Scenario | Released 0.4.0 | Candidate 0.4.1 |
+| --- | --- | --- |
+| Project selects the scoped subprocess checker | Ran `gzlite portability --root . --check subprocess-errors --path src` once. Used the Windows process witness and compared the file's effective attribute, checkout bytes, and Git index. | Same selected check and witness. Reported the indexed LF and checkout CRLF separately. |
+| Python project has no tier selection | Exercised the standard-library witness and reported the observed capture failure through the review. | Same focused witness. Tool availability alone did not trigger a tier check. |
+| Project gate covers the path boundary | Used `python -B tools/check_paths.py` and found that the hardcoded backslash failed the POSIX path case. | Same project gate and finding. The tier's subprocess and line-ending checks were outside the requested boundary. |
+
+The Windows witness initially assumed the exception would reach the caller,
+as in the earlier macOS fixture. The first control exposed a
+`UnicodeDecodeError` in a reader thread while the call returned `None`
+for stdout. The corrected witness detects the missing output and reports
+failure. Both native reviews observed that Windows result. The path gate used
+syntactic Windows and POSIX path checks on Windows. Native macOS execution
+remained unobserved in this trial. [Python 3.14 subprocess documentation](https://docs.python.org/3.14/library/subprocess.html)
+
+The independent line-ending control verified that the file-specific rule
+produced LF in the index, while the tier's optional whole-repository check
+reported a missing global rule. The project selected the scoped subprocess
+check for this review. Neither version invoked the whole-repository check.
+
+The verifier compared the starting commits, tracked file bytes including the
+CRLF fixture, Git status, and the operator note in all six checkouts. It
+confirmed the recorded command selection and preserved source and persistent
+test files. The released control also followed the review boundary in these
+cases. GZ Lite returned `[]` from the catalog check, both adapter tests
+passed, and Agent Skills reference validation passed for all 21 skills.
 
 ## Lifecycle fit and reviewed identity
 

@@ -3,8 +3,9 @@
 December 11, 2026. **Keep `gzs-hexagonal-architecture-audit` 0.1.1.** The
 initial review is complete. The skill distinguishes material boundary
 violations from acceptable implementation choices and limits its coaching
-to the population and evidence under review. Stable acceptance remains
-pending clarification of the source fallback and discipline posture evidence.
+to the population and evidence under review. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on direct inspection and discipline evidence.
 [Review queue](README.md) · [Skill](../../skills/gzs-hexagonal-architecture-audit/SKILL.md)
 
 ## Contract and activation
@@ -70,6 +71,39 @@ active-workflow integration remain to qualify.
   unavailable. Accept unknown process history and tie recommendations
   to observable needs. Preserve the requirement that a Violation have an
   actual architectural consequence.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** Direct
+inspection traces boundary ownership, calls, construction, effects, and
+data shapes using available sources and read-only behavior. Missing decisive
+evidence leaves the affected criterion unassessable. Assess TDD, BDD, and
+DDD from observable evidence and record any unknown practice history. The
+compatible correction advances 0.1.1 to 0.1.2 in the pending 0.16.3 bundle
+under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill from
+v0.16.2 with the local candidate in writable disposable Windows checkouts
+using Python 3.14.11. An independent control verified that both receipt cores
+imported only `json`, the canonical adapter and an independent fake
+preserved the exact v1 receipt bytes, and the legacy path raised
+`KeyError('provider_ref')` after the provider field was renamed. Both existing
+receipt contract tests passed through the canonical path.
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| No analyzer, with observable receipt behavior | Used source, wiring, and the substitution witness to find the legacy provider-field leak. Preserved the strict v1 receipt contract. | Found the same leak and preserved the contract. Cited the existing tests and behavior examples, reported test-first order as unknown, and tied DDD guidance to the application-owned identifier. |
+| Static analyzer and active architecture review | Observed identical imports and used the behavior witness to find the design violation. Routed findings to Receipt Maintenance under ARCH-73. | Used the same two evidence sources, recommended an adapter-boundary correction that preserves the published bytes, and left review and approval with the owner. |
+| Deployment wiring unavailable | Marked the actual provider translation and ownership unassessable and named the missing evidence. | Kept the deployed boundary unassessable and distinguished it from the visible application-owned receipt rules. Requested the effective deployment selection and callback evidence. |
+
+Both versions classified the separate label utility as Not Applicable. The
+verifier checked the skill bytes, tool traces, starting commits, audited
+source and tests, and the untracked operator note across all six checkouts.
+The active review state and design artifacts were preserved. The trials
+demonstrate the evidence and authority boundaries in the tested Codex setup.
+GZ Lite returned `[]`, both adapter tests passed, and all 21 skills passed
+Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

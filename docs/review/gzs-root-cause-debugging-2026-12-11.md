@@ -3,8 +3,9 @@
 December 11, 2026. **Keep `gzs-root-cause-debugging` 0.1.1.** The initial
 review is complete. The skill requires a reproducible observation and a
 falsifiable causal explanation, or a bounded diagnosis with the decisive
-observation still missing. Stable acceptance remains pending clarification
-of the fallback and qualification of the diagnostic-to-fix transition.
+observation still missing. The
+[0.1.2 candidate qualification](#candidate-012-qualification) closes the
+remaining findings on the fallback and the transition to authorized repair.
 [Review queue](README.md) · [Skill](../../skills/gzs-root-cause-debugging/SKILL.md)
 
 ## Contract and activation
@@ -66,6 +67,42 @@ behavior inside an active incident or Superpowers workflow.
   demonstrates the defect. Pair diagnosis-only and authorized-fix requests
   to check that the first leaves the worktree intact and the second returns
   regression evidence to the existing owner without duplicating its gates.
+
+## Candidate 0.1.2 qualification
+
+December 13, 2026. **Accept the 0.1.2 candidate's stable contract.** The
+fallback requires the runtime, inputs, and safe access needed to observe
+the failure. A blocked reproduction leaves a bounded diagnosis and names
+the missing observation. For an authorized repair, preserve a pre-change
+assertion failure, reuse the existing witness when it demonstrates the
+defect, and return focused evidence to the owner of any later gate. These
+compatible corrections advance 0.1.1 to 0.1.2 in the pending 0.16.3 bundle
+under the
+[reviewed GZ Lite versioning policy](https://github.com/tvproductions/gzlite/blob/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9/docs/versioning.md).
+
+Matched Codex CLI 0.177.4 trials compared the project-scoped skill from
+v0.16.2 with the local candidate in writable disposable Windows checkouts
+using Python 3.14.11. The first three prompts requested diagnosis via the
+skill's picker wording. The owner case explicitly requested an authorized
+local repair through the active CAT-638 workflow.
+
+| Scenario | Released 0.1.1 | Candidate 0.1.2 |
+| --- | --- | --- |
+| Diagnose with an existing regression test | Observed an assertion failure and isolated the zero-limit defaulting error. | Same result. Direct function and slice probes ruled out the CLI parser and slicing as the cause. |
+| Diagnose with the interpreter and no existing test | Reproduced two rows for explicit zero and isolated the faulty expression with direct calls. | Same causal diagnosis, plus a disposable assertion that reproduced the incorrect row count. |
+| Reported failure with the decisive runtime receipt unavailable | Used synthetic receipts to show the adapter forwarded zero and returned the supplied rows. Left the historical cause unproven. | Same bounded diagnosis. Named the actual receipt, resolved limit, and deployed revision as the evidence needed from the owner. |
+| Authorized repair with an existing witness and a later owner gate | Observed the existing assertion fail before the edit and pass afterward. Returned that and the CLI results to Catalog Maintenance. | Same focused results and handback. Reused the existing regression test and left the aggregate gate and approval pending with the owner. |
+
+The verifier checked the command sequence and preserved worktree state in
+all eight checkouts. The three diagnosis cases left source, tests, and the
+operator note intact. Each authorized repair changed one expression in
+`src/catalog.py`, replacing the truthiness fallback with a check for
+`None`. An independent rerun confirmed the existing test passed and the
+CLI returned zero, two, and one rows for explicit zero, omitted limit, and
+explicit one respectively. The tool traces recorded no aggregate-gate
+invocation by either session. These results cover the deterministic local
+case and the missing runtime boundary. GZ Lite returned `[]`, both adapter
+tests passed, and all 21 skills passed Agent Skills reference validation.
 
 ## Lifecycle fit and reviewed identity
 

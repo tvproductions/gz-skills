@@ -3,7 +3,7 @@ name: gzs-dependency-risk-audit
 description: Assess a project's direct and transitive dependency risks using manifests, lockfiles, authoritative advisories, compatibility constraints, maintenance signals, licenses, provenance, and actual repository usage. Use for dependency-risk, supply-chain, vulnerability, abandonment, or license audits; not for automatically upgrading packages or performing a general security review.
 compatibility: Uses local dependency metadata and, when available, current authoritative registry, advisory, license, and maintainer sources; offline results must remain explicitly limited.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -28,6 +28,17 @@ authorized.
    sources; an offline audit may establish local exposure and identify evidence
    to fetch, but cannot claim that dependencies are currently safe.
 
+## Query privacy
+
+Before invoking a tool that may query an external service, verify the
+destination, fields it sends, and fallback request behavior. Filter the
+request before submission so it contains only authorized identities and the
+minimum fields needed. Treat unresolved public or private identity as a gap
+until the source or policy resolves it. Use approved private registries or
+advisory sources for private evidence. When a tool's submission cannot be
+verified or limited to the authorized scope, use local evidence and report the
+affected external coverage as unavailable.
+
 ## Discovery and fallback
 
 Prefer, in order:
@@ -38,18 +49,18 @@ Prefer, in order:
    dependency surface the project publishes.
 3. The manifests, lockfiles, and pins themselves, read directly.
 
-The third rung is the floor and establishes the dependency graph and local
-exposure from the repository alone. Its limit is a claim, not an inconvenience:
-without live advisory sources this rung can show what a project depends on and
-where it is reachable, and it cannot establish that any of it is currently
-safe. Say which of the two you produced.
+The local fallback establishes only the dependency paths and exposure
+supported by the artifacts in scope. Distinguish declared requirements from
+resolved selections and observed deployments. Record missing transitive,
+conditional, or deployment edges explicitly. Report current advisory status
+as unavailable where live evidence is missing.
 
 ## Evidence workflow
 
-1. Build the resolved dependency graph with each component's selected version,
-   source, integrity or signature data when present, direct or transitive
-   status, owning manifest, and dependency path. Preserve ecosystem-specific
-   semantics instead of flattening incompatible lock or advisory models.
+1. Map resolved dependency paths where evidence supports them. Record each
+   selected version, source, integrity or signature data when present, direct
+   or transitive status, owning manifest, and dependency path. Preserve
+   ecosystem-specific resolution and advisory semantics.
 2. Determine actual exposure. Locate where the project imports, executes,
    bundles, distributes, loads at build time, or grants privilege to each
    relevant dependency. Separate reachable production behavior from test-only,
@@ -76,13 +87,11 @@ safe. Say which of the two you produced.
    conflict, state the disagreement, prefer the source closest to the affected
    package and ecosystem, and lower confidence until the affected range and
    status can be resolved.
-6. Protect private dependency information. Do not send private package names,
-   versions, source URLs, or graphs to public services without authorization.
-   Use approved private registries or local evidence and mark external status
-   unavailable where necessary.
-7. Treat an incomplete transitive graph, unresolved package identity, missing
+6. Treat an incomplete transitive graph, unresolved package identity, missing
    integrity data, unreachable registry, or unavailable advisory source as a
-   coverage limitation. Never translate missing evidence into "no risk."
+   coverage limitation. Report empty advisory results as no matching record
+   returned by the queried source for the submitted identities at the observed
+   time.
 
 ## Prioritization and output
 
