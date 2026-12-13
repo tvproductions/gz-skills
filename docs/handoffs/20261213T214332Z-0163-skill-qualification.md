@@ -58,3 +58,11 @@ passed for 21 skills, including matching directories, invocation prompts,
 and relative file links. The [review queue](../review/README.md) links the
 behavioral evidence and qualifications. Release checks on the exact source
 commit and tagged native acceptance were pending at this observation.
+
+## Release closeout
+
+[`v0.16.3`](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.3)
+was published from `d61f9805e63b261508f5507802e07bb3b18d658b`.
+The [release record](../evidence/2026-12-13-0.16.3-release.md) documents
+matching source and package contents, marketplace index
+`8abfab0abaf5e03fcdabd3a98fe176e722dd49b0`, and accepted tagged installs.
