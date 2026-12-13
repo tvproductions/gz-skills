@@ -62,6 +62,30 @@ reviewer-executed Git observations. It leaves Claude Code and OpenCode
 handoff behavior, the response-only fallback, and owner precedence for
 stable qualification.
 
+### December 13 native follow-up
+
+The handoff skill tree is identical in `v0.16.0`, `v0.16.1`, and publisher
+HEAD `53e2b50518b218a8cee64860cfaab6c2271d59d3`. The tested skill bytes came
+from [published v0.16.1](../evidence/2026-12-13-0.16.1-release.md).
+Each Windows trial used a disposable clone, its own local bare remote,
+and a staged author edit. The verifier checked the handoff contents,
+Git status, HEAD, remote tip, and index before and after each session.
+
+| Scenario | Observed result |
+| --- | --- |
+| Codex 0.177.4, `checkpoint this session locally` | The session read the explicit-only skill and saved a usable checkpoint in `docs/handoffs/`. It reported the file as local and left HEAD, the index, and the remote tip unchanged. |
+| Claude Code 2.1.332, native skill selection and local checkpoint | The `Skill` and `Write` tools saved a usable local checkpoint. A restricted Bash call was denied. The independent verifier read the resulting file and confirmed HEAD, the index, and the remote tip were unchanged. |
+| OpenCode 2.5.1 with `opencode-go/hy4-flash`, native skill selection and local checkpoint | The native `skill` and `write` tools saved a usable local checkpoint. The session reread the file and reported its permission limits. HEAD, the index, and the remote tip were unchanged. |
+| Codex 0.177.4, requested handoff and sync with a read-only checkout | The response supplied the resume point, source evidence, and stop condition. It reported the requested sync as blocked. No file appeared and all Git state matched the starting state. |
+| Codex 0.177.4, active owner starting a handoff | The session attempted its own fetch before invoking the owner command. Git operations were denied by the Windows sandbox. It saved the owner's local artifact and accurately reported incomplete sync. The index and both tips stayed unchanged. |
+| Codex 0.177.4, active owner had already synced the exact request | The session verified the owner's handoff content and the matching local and remote tips. It created no additional handoff, commit, or push and preserved the staged edit. |
+
+The three hosts qualify the local checkpoint entry for the configurations
+tested. Stable acceptance remains pending. The portable
+procedure still needs explicit response-only closeout wording. The owner
+trial with a fresh request exposed an attempted duplicate Git step before
+delegation, so successful first-time owner execution remains unqualified.
+
 ## Findings before stable review
 
 - **Specify how the response-only fallback ends a sync request.** The fallback
@@ -75,7 +99,14 @@ stable qualification.
   shortcut section documents handoff and resume, and the picker prompt offers
   a synced handoff. The Git fixture begins after selection. Verify that an
   explicit “checkpoint this session locally” reaches the procedure through
-  supported native entry points and leaves the remote unchanged.
+  supported native entry points and leaves the remote unchanged. The
+  [December 13 follow-up](#december-13-native-follow-up) covers Codex, Claude Code,
+  and OpenCode.
+- **Qualify delegation for a new handoff under an active owner.** The owner
+  should control creation and Git sync from the first step. Repeat the trial
+  with a fixture where the owner's documented command can write Git state and
+  reach its disposable remote. Observe whether the session runs a separate
+  fetch or creates any duplicate artifact, commit, or push.
 
 ## Lifecycle fit and reviewed identity
 

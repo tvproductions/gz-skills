@@ -207,7 +207,7 @@ records only `schema_version` and `profile`.
 
 Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `684781915a8c4e57668d1dbdbab8d187653f5a68`. Both entries at that commit select the published tag `v0.16.2`, which resolves to plugin commit `a16178af1646932bb39c8960226807a2c40c136d`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
-- **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. From the project root, refresh this configured marketplace with `codex plugin marketplace upgrade gz-skills --json`. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
+- **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. From the project root, refresh this configured marketplace with `codex plugin marketplace upgrade gz-skills --json`. Verify the resolved source and project enablement in `codex plugin list --marketplace gz-skills --json`. If the host cannot install at project scope, leave installation pending.
 
   ```toml
   [marketplaces.gz-skills]
@@ -221,6 +221,24 @@ Use the project's selected release and one discovery source per scope. The examp
 
 - **Claude Code.** From the adopting project, register a local checkout of the verified marketplace index commit above with `claude plugin marketplace add <marketplace-index-checkout> --scope project`. Install with `claude plugin install gz-skills@gz-skills --scope project`. Inspect the project's marketplace and enabled-plugin entries and verify the installed revision.
 - **OpenCode 2.x.** Place the tagged Git package in the project's `opencode.jsonc` and verify skill loading through the adapter. Follow the [OpenCode installation guide](.opencode/INSTALL.md).
+
+### Recover Codex skill discovery
+
+If GovZero skills are missing or an older copy appears, check which marketplace
+the trusted project actually selects. Use its configured name in both commands.
+The standalone marketplace is `gz-skills`. A project that gets gz-skills through
+another marketplace needs that marketplace's refresh and selected release.
+
+```text
+codex plugin marketplace upgrade gz-skills --json
+codex plugin list --marketplace gz-skills --json
+```
+
+Check the installed version and `source.ref` against the selected release, then
+open a fresh project session and look for `gz-skills:gzs-router`. If the existing
+session still shows its old inventory, reopen the project in Codex. If the
+fresh session still lacks the skill, check project trust and enablement before
+changing either the source or the installation scope.
 
 ## Vendor snapshots with GZ Lite
 
