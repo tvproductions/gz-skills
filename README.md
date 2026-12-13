@@ -205,7 +205,7 @@ records only `schema_version` and `profile`.
 
 ## Install a released native plugin
 
-Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `29a83e40e0c21f56d553d70e9a2c808678d1fbd1`. Both entries at that commit select the published tag `v0.16.0`, which resolves to plugin commit `cc58fd8f50b456f5ea2dca385a3d78147f8fd4f5`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
+Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `1c895a756e1dd53297fa997eb25490904879f189`. Both entries at that commit select the published tag `v0.16.1`, which resolves to plugin commit `e9f3cbd3357df4494e09744215aef95674ecf531`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
 - **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. From the project root, refresh this configured marketplace with `codex plugin marketplace upgrade gz-skills --json`. Verify the resolved source and project enablement in `codex plugin list --json`. If the host cannot install at project scope, leave installation pending.
 
@@ -213,7 +213,7 @@ Use the project's selected release and one discovery source per scope. The examp
   [marketplaces.gz-skills]
   source_type = "git"
   source = "https://github.com/tvproductions/gz-skills.git"
-  ref = "29a83e40e0c21f56d553d70e9a2c808678d1fbd1"
+  ref = "1c895a756e1dd53297fa997eb25490904879f189"
 
   [plugins."gz-skills@gz-skills"]
   enabled = true
@@ -225,7 +225,7 @@ Use the project's selected release and one discovery source per scope. The examp
 ## Vendor snapshots with GZ Lite
 
 Projects that own checked-in skill copies can use the GZ Lite CLI. The
-0.16.0 vendor check used GZ Lite 0.14.1. Use the plugin release commit as the
+0.16.1 vendor check used GZ Lite 0.22.0. Use the plugin release commit as the
 vendor source revision, retain the project lock, and keep a single copy per
 discovery scope.
 

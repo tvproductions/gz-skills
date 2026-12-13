@@ -43,3 +43,6 @@ starts with the shipped handoff contract and existing native evidence.
 Apply the actual project approvals when resuming and record any unavailable
 harness as an evidence gap. [Repository instructions](../../AGENTS.md#session-continuity)
 · [Publication sequence](../packaging.md#publish-a-bundle)
+
+The [0.16.1 release record](../evidence/2026-12-13-0.16.1-release.md)
+records the completed publication and tagged channel checks.
