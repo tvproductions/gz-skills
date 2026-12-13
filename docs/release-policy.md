@@ -105,6 +105,50 @@ checked separately against their release records. The repository has no
 package dependencies or lockfiles to refresh. This maintenance updates
 publisher verification guidance and requires no bundle or skill version bump.
 
+## December 13, 2026 publisher tool maintenance
+
+Reviewed GZ Lite main and published v0.22.0 at
+`8a7790edbf4817882c60cf27e09591d3f33e50b5` against the December 11 review at
+`21e53c0feab723caa53491aae08c79a5e6ff9064`. The shared SemVer and new-PRD
+rules still apply. GZ Lite's new major-release guard checks its own tagged
+roadmap and PRD. This publisher follows its existing packaging sequence.
+The revised verification guidance calls for the full applicable gate on
+toolchain changes. GZ Lite's checkout-local Codex activation, runtime
+distribution policy for adopters, and continuation procedures govern its
+own project and adopter lanes. No policy exception was needed.
+[Source comparison](https://github.com/tvproductions/gzlite/compare/21e53c0feab723caa53491aae08c79a5e6ff9064...8a7790edbf4817882c60cf27e09591d3f33e50b5)
+
+Advanced the publisher checker from GZ Lite 0.20.2 to 0.22.0 and the
+verification package manager from uv 0.13.14 to 0.13.15. GZ Lite's build selects
+`uv_build` 0.13.15. The disposable Windows x64 environment used managed
+CPython 3.14.11 from uv's built-in Astral catalog. This is the latest 3.14
+patch and satisfies GZ Lite's `>=3.14,<3.15` requirement. Upstream Python
+3.15.3 falls outside that range. The Windows artifact from Astral build
+`20261211` has published SHA-256
+`5247f95c0eb3fa100b7b74257a224e4a82678c3454f006128c52ddff3ac22b50`.
+Node 26.15.0 remains the latest stable Node and the latest in the selected
+26 LTS family. Agent Skills validator 0.1.1 remains current.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.22.0)
+· [uv release](https://github.com/astral-sh/uv/releases/tag/0.13.15)
+· [Astral CPython build](https://github.com/astral-sh/python-build-standalone/releases/tag/20261211)
+· [Python releases](https://www.python.org/downloads/)
+· [Node release index](https://nodejs.org/dist/index.json)
+· [Agent Skills validator](https://pypi.org/project/skills-ref/0.1.1/)
+
+`gzlite catalog check --root .` returned `[]`, both Node adapter tests passed,
+and `agentskills validate` passed for all 21 skills. The publisher review
+checked skill names, picker prompts, relative links, and activation scopes.
+In a disposable project, `gzlite vendor install` and `gzlite vendor status`
+reported all 21 skills current. All 51 files matched the published v0.16.0
+Git blobs. `uv sync --locked`, `uv lock --check`, and `uv pip check` passed
+with an unchanged disposable lock. `uv pip list --outdated` reported no
+outdated registry packages. `uv audit --locked` reported no known vulnerabilities
+or adverse project statuses. The GZ Lite Git revision was verified separately
+against its release tag. The publisher has no package dependencies, project
+lockfiles, or installed adopter profile to refresh. The changes apply to
+publisher verification guidance and require no bundle or skill version bump.
+[Published gz-skills baseline](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.0)
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at
