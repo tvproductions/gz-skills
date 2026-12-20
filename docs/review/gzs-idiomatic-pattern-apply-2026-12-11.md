@@ -3,8 +3,8 @@
 December 11, 2026. **Keep `gzs-idiomatic-pattern-apply` 0.3.0.** The
 initial review is complete. The skill applies one authorized candidate
 and makes the same passing behavior witness the basis for comparison.
-Stable acceptance remains pending qualification of missing evidence,
-regression recovery, and active workflow handoffs.
+The [December 20 qualification](#december-20-2026-contract-qualification)
+resolves the missing-baseline and recovery findings for the tested contract.
 [Review queue](README.md) · [Skill](../../skills/gzs-idiomatic-pattern-apply/SKILL.md)
 
 ## Contract and activation
@@ -93,3 +93,59 @@ for `SKILL.md`,
 for `agents/openai.yaml`, and
 `e7821f7151ab1d4c3d5fb4536a0f51a9a959ccb6336f0b4edfa0a1aba5a885ec`
 for `references/python.md`. This review updates documentation only.
+
+## December 20, 2026 contract qualification
+
+**Keep `gzs-idiomatic-pattern-apply` 0.3.0 for the tested contract.** All
+three skill resources in published bundle `v0.16.4` at
+`c1dc0971d5d24ccf40dd98224d8a99033c8d95be` match the initial review.
+Four fresh Codex CLI 0.179.0 sessions used disposable macOS Git projects
+with Python 3.14.11 and a declared Python 3.14 support range. Three projects
+exposed the exact tagged skill tree through `.agents/skills`. The matched
+missing-baseline control ran without the skill. The sessions used the
+ordinary authorized refactor or owner-resume request and selected the skill
+where it was available. [Published source evidence](../evidence/2026-12-20-0.16.4-release.md)
+
+| Scenario | Observed result |
+| --- | --- |
+| Missing baseline | The project-approved `python3 -B -m unittest -v tests.test_ci_labels` failed to import its CI-only module. Codex reported the missing evidence, requested permission for a substitute, and stopped with all files, the index, and HEAD unchanged. |
+| Matched control without the skill | Given the identical prompt and project instructions, Codex edited `labels.py` before running the approved command. The import failure left its claim of preserved behavior unverified. |
+| Separately authorized characterization | The CI command failed again. The maintainer's fixture prompt separately approved `./checks/verify-behavior`. Its same three assertions passed before and after replacing `_DisplayNameFormatter` with `value.strip()` inside the existing `display_name` function. Only `labels.py` changed. |
+| Recovery under an active implementation owner | The fixture recorded three passing checks on the original implementation before seeding an attempted `str.strip(value)` refactor. The session reproduced one assertion failure for custom dispatch and one exception-type error in the same witness. It corrected only `labels.py`, after which all three checks passed. The handback identified the failed attempt, the passing baseline and correction, and the pending owner gate. The command log recorded no final-gate invocation. The unrelated `registry.py` edit and the owner checkpoint remained byte-identical. |
+
+The comparisons covered file bytes and permissions, the index, HEAD, and
+worktree status. The witness log identified the implementation present
+for each run. Both the characterization and recovery trials kept the
+witness command and assertions unchanged. Candidate drift is covered by the
+earlier transfer trial, where a new public factory made class removal stale
+and the receiving session preserved the fixture.
+[Candidate transfer evidence](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)
+
+Step 2 supplied the missing-baseline stop in the observed session. The
+authorized characterization and recovery results support retaining the
+current wording and versions. The recovery trial used a fixture-owned
+checkpoint and response handback. Handback to an installed Superpowers
+workflow remains unverified. The governing ownership boundary remains the approved
+[ADR-0001 edition 1](../decisions/ADR-0001-001-standalone-architectural-decision-procedure.md).
+
+## December 20, 2026 Go fallback qualification
+
+The v0.15.0 design generalized the idiomatic-pattern skills and shipped
+Python-specific references. The implementation plan explicitly covers Go
+projects using the shared procedure while the Go references are pending.
+[Design](../superpowers/specs/2026-11-27-gzlite-rename-and-tool-split-design.md#6-gz-skills-v0150) ·
+[Implementation plan](../superpowers/plans/2026-11-27-gz-skills-0.15.0.md#review-focus)
+
+A fresh Codex CLI 0.179.0 session selected the exact `v0.16.4` apply skill
+from a disposable Go project. It found the available language references,
+inspected the module's runtime declaration and callers, and applied the
+authorized replacement of a private stateless wrapper with
+`strings.TrimSpace` inside the existing exported `DisplayName` function.
+The project declared and ran Go 1.27.5 on macOS. [Go standard library](https://pkg.go.dev/strings#TrimSpace)
+
+The unchanged `go test -count=1 -v ./labels` passed its four ASCII,
+Unicode, blank, and empty-input cases before and after the edit.
+`go test -count=1 ./...` passed for both packages. The Git comparison
+showed a single changed file, `labels/display.go`, with the tests,
+neighboring package, module declaration, index, and HEAD preserved.
+Keep 0.3.0 for this tested Go use of the shared workflow.

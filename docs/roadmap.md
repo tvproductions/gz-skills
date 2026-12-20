@@ -151,7 +151,7 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [detection qualification](#completed-increment-qualify-idiomatic-pattern-detection) accepted the tested 0.3.0 contract. Idiomatic pattern application is the next unstarted qualification in the [review queue](review/README.md). |
+| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [architectural decisions qualification](#completed-increment-qualify-architectural-decisions) accepted the tested 0.1.0 contract. The open test-driven change qualification concerns ordinary Codex task selection. [Review queue](review/README.md) |
 | 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
 | 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
 | 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
@@ -231,6 +231,24 @@ verified read-only selection in a mixed Python and Go project and transferred
 the actual detection report to an authorized, bounded refactor. The stale
 candidate trial preserved the project after the receiving workflow found a new
 caller. This evidence-only increment retains the published versions.
+
+### Completed increment: qualify idiomatic pattern application
+
+Keep `gzs-idiomatic-pattern-apply` 0.3.0 from bundle `v0.16.4`. The
+[Codex trials](review/gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-contract-qualification)
+verified the missing-baseline stop, a separately authorized behavior witness,
+and recovery that preserved unrelated local work. The implementation owner
+received the focused evidence and retained the final gate. The published
+versions cover the tested contract. A [Go trial](review/gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-go-fallback-qualification)
+verified the shared workflow with the project's test commands.
+
+### Completed increment: qualify architectural decisions
+
+Keep `gzs-architectural-decisions` 0.1.0 from bundle `v0.16.4`. The
+[qualification](review/architectural-decisions-2026-11-15.md#december-20-2026-contract-qualification)
+verified that the published skill matches the full behavior matrix and
+added Codex trials for exact approval and content, approved continuation,
+and independent local work when dependent work stops.
 
 ## uv_build migration acceptance
 

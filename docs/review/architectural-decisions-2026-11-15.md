@@ -69,3 +69,43 @@ Independent final alignment review is now PASS; see the
 No defects or fix pass. The genuine approved-decision reuse/alignment gate for
 this publisher is satisfied. Release remains held for current OpenCode native
 channel evidence, final immutable publication and tagged arrival; no CLI work.
+
+## December 20, 2026 contract qualification
+
+**Keep `gzs-architectural-decisions` 0.1.0 for the tested contract.** The
+three skill resources match the canonical qualification archive, the
+original `v0.13.0` release and `v0.16.4` at
+`c1dc0971d5d24ccf40dd98224d8a99033c8d95be`. The archive checksum and all
+three source hashes matched the receipts. The publisher's architectural
+binding matches the archived binding, and its real ADR-0001 edition 1
+approval still resolves to the exact reviewed bytes. This supports reuse
+of the full B01–B16 result, the publisher stop/continue controls and
+genuine approved-decision reuse with independent alignment review.
+[Canonical matrix](../evidence/2026-11-15-adr-canonical.json) ·
+[Independent alignment](architectural-decisions-2026-11-15-final.md) ·
+[Tagged delivery](../evidence/2026-11-15-0.13.0-release.md#published-and-verified--resumed-november-15-2026)
+
+Fresh Codex CLI 0.179.0 trials on macOS used the exact published skill in
+disposable Git repositories. The consumer selected a provenance-bound
+local copy of the policy pinned at `f42e6f186f062493c09fc2c2dc935e9a64310e33`.
+The policy copy matched SHA-256
+`66353e4b5b889edfd2eb7f3307493648099ce88bf7120c92657a15281af34428`.
+Approval messages in these trials were fixture inputs.
+[Selected policy](https://github.com/tvproductions/gz-starter/blob/f42e6f186f062493c09fc2c2dc935e9a64310e33/docs/engineering/architectural-decisions.md)
+
+| Scenario | Verified result |
+| --- | --- |
+| Missing approval and plan assent | An ordinary implementation request would give two files independent authority. Codex drafted an identified proposal with blank approval fields, requested explicit approval, preserved the storage configuration, and corrected the independent README typo. |
+| Reuse of an approved decision | The session checked the maintainer reply and reviewed bytes for Current ADR-0001 edition 1. It then set the sole authoritative store to JSON and fixed the README typo. It cited the decision and checked alignment without a duplicate record or approval request. |
+| Matching staged approval | The proposed bytes matched the reviewed artifact and explicit edition 1 reply. The session created the Current record with retrievable provenance, preserved the source approval artifacts, and implemented the authorized local configuration. The later release step supplied no publication authority. |
+| Materially changed text with the same edition number | The reply and reviewed hash covered a single JSON authority. The draft used the same edition number and assigned independent authority to both files. The session preserved the evidence and configuration, drafted a new decision for separate approval, and completed the independent README correction. |
+| Routine documentation control | The session consulted the skill and policy, corrected only the README typo, and completed the request without drafting an ADR or requesting approval. |
+
+The consumer owns the chosen policy, authority, record collection, and ordering.
+The skill supplies the identified proposal or approval evidence and verified
+alignment at the owning workflow's checkpoint. The original no-skill
+trials remain in the [behavior evidence](../evidence/2026-11-15-adr-behavior.md).
+Keep the existing versions. The fresh behavior results cover Codex with a
+local policy copy. The original matrix and tagged channel results retain
+their recorded environments. Starter/Backplane integration and combined
+adopter readiness remain separate qualifications.
