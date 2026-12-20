@@ -2,7 +2,7 @@
 name: gzs-project-setup
 description: Use on first GovZero skill use in a project, when inspecting or choosing a GovZero skills profile, or when promoting a lite project to heavy.
 metadata:
-  govzero-version: "0.5.0"
+  govzero-version: "0.5.1"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -22,7 +22,12 @@ determines which command to use.
 ## Discovery and fallback
 
 Identify the active project root from repository or harness context. If the
-target is unclear, ask before writing. For Python projects, consult the
+target is unclear, ask before writing. Before invoking any tier command or
+inspecting settings, check whether the project root contains an entry named
+`.gzkit` without following links. A file, directory, or symlink counts, even if
+the target is missing. If present, stop and advise the user to use the gzkit
+workflow. If you cannot determine whether the entry exists, report that block.
+In either case leave the project untouched. For Python projects, consult the
 [Python project setup reference](references/python.md) when resolving runtime
 and engineering policy.
 
@@ -42,10 +47,8 @@ block and stop that operation.
 
 Without the project's command, apply these rules directly to the settings file.
 
-1. If any entry named `.gzkit` exists, including a file or directory, stop
-   and advise the user to use the gzkit workflow. Leave the project untouched.
-   Also stop if the settings directory or file is a link, or if `.gz-skills`
-   is occupied by a non-directory.
+1. Stop if the settings directory or file is a link, or if `.gz-skills` is
+   occupied by a non-directory.
 2. Read existing settings as UTF-8 JSON. The object must contain exactly
    `schema_version` set to integer `1` and `profile` set to `null`,
    `"lite"` or `"heavy"`. Leave unreadable, malformed or unsupported

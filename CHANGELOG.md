@@ -6,6 +6,12 @@ fleet updates.
 
 ## Unreleased
 
+## 0.16.4 - 2026-12-20
+
+- Bundle **0.16.4** updates `gzs-project-setup` from 0.5.0 to 0.5.1. The skill
+  checks for a `.gzkit` entry before delegating setup to a tier command. A
+  dangling symlink blocks setup before the tier can create GovZero settings.
+
 ## 0.16.3 - 2026-12-13
 
 - Bundle **0.16.3** updates `gzs-session-handoff` from 0.3.0 to 0.3.1.

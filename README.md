@@ -255,7 +255,17 @@ gzlite vendor update --lock <project>/gz-skills.lock.json --revision <gz-skills-
 
 Review the update preview before any authorized apply. A newly named skill requires explicit reconciliation of the old copy and lock entry. A retired ID can remain unavailable while other clean entries update during apply. Preserve local edits. See the [provenance contract](docs/provenance.md).
 
-GZ Lite adopters preview tier updates with `gzlite freshen --project <project> --starter-ref <published-gzlite-commit>`. Projects migrating from GZ Starter use `gzlite migrate` with the same arguments. Select a released tier revision that actually pins the desired bundle. Standalone plugin subscribers update through their native project configuration.
+## Update an adopted GZ Lite starter
+
+In a project with a GZ Lite adoption lock, use `gzl-update` or the reviewed
+`gzlite freshen` workflow. Select a published GZ Lite commit that pins the desired
+bundle. Export a three-way update candidate with `--candidate`, review the
+proposed changes with `--review`, and apply using `--apply --fingerprint` with
+the fingerprint from the approved review. The GZ Lite guide covers
+prerequisites, legacy GZ Starter migration, and rollback.
+[GZ Lite update guide](https://github.com/tvproductions/gzlite/blob/v0.28.2/docs/updating.md#review-and-undo-an-update)
+
+Standalone plugin subscribers update through their native project configuration.
 
 ## Future public directory listings
 
@@ -312,16 +322,21 @@ become portable merely because several projects copied it.
 ## Validate
 
 Run these checks at the repository root. Publisher verification uses GZ Lite
-0.22.0 and Node 26 LTS, verified with Node 26.15.0.
-[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.22.0) ·
-[Node release](https://nodejs.org/en/blog/release/v26.15.0)
+0.28.2 and Node 26 LTS, verified with Node 26.15.1. The fingerprint-based
+starter update runs in an adopting project against its adoption lock.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.28.2) ·
+[Node release](https://nodejs.org/en/blog/release/v26.15.1) ·
+[Publisher toolchain](docs/release-policy.md#december-20-2026-publisher-tool-maintenance)
 
 ```text
 gzlite catalog check --root .
 node --test tests/opencode_adapter.test.mjs
 ```
 
-Expect an empty catalog findings list and passing adapter tests. Validate each skill directory with the Agent Skills reference validator and check relative links. See [packaging](docs/packaging.md) for native acceptance and release checks.
+Expect an empty catalog findings list and passing adapter tests. Validate each
+skill directory with the Agent Skills reference validator (`skills-ref` 0.1.1)
+and check relative links. See [packaging](docs/packaging.md) for native
+acceptance and release checks.
 
 ## License
 

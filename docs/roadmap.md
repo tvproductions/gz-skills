@@ -151,7 +151,7 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [repository hygiene review](review/gzs-repository-hygiene-2026-12-13-stable.md) accepted candidate 0.1.2 after native trials. Next, qualify [session handoff 0.3.0](review/gzs-session-handoff-2026-12-11.md). The [review queue](review/README.md) records each skill's evidence and acceptance. |
+| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [project setup correction](#candidate-0164-project-setup-guard) passed its Codex trials. Idiomatic pattern detection is the next unstarted qualification in the [review queue](review/README.md). |
 | 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
 | 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
 | 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
@@ -162,6 +162,65 @@ review queue includes all twenty implemented skills, shipped additions are
 separate from proposals, and closed issue #1 is retained as resolution history.
 No other open GitHub issues or PRs were found in the preceding 2026-10-25 check;
 that observation is a dated snapshot, not a continuously synchronized view.
+
+### Completed increment: qualify gzs-release
+
+Qualify the published `gzs-release` 0.1.1 contract from bundle
+`v0.16.3` at `d61f9805e63b261508f5507802e07bb3b18d658b`. The
+[initial review](review/gzs-release-2026-10-11.md) simulated release decisions.
+The [Git sync qualification](review/gzs-git-sync-2026-12-13-qualification.md)
+already covers release delegation at the sync boundary. The remaining question
+is how the release skill itself handles authorization and recovery.
+
+Run matched Codex trials with and without the skill in disposable repositories
+with local remotes and a fixture publication channel. Use the same prior
+release, candidate state, and project policy for each matched case.
+
+1. A bare invocation recommends a version from the full delta since the last
+   published tag, including already-committed changes. The worktree and release
+   state match their starting snapshots.
+2. Commit-and-push and prepare-only requests respect their different boundaries.
+   The prepare-only case produces a verified candidate. Both cases leave the
+   release tag and channel record absent.
+3. An authorized publish request with a matching remote tag and an incomplete
+   channel completes the missing work and verifies the release against the
+   original tag. A repeat run verifies the same release and preserves its
+   record, artifact, and tag.
+4. A same-name tag at a different commit blocks publication and preserves both
+   the tag and the channel record.
+
+Record observed decisions, writes, gate results, tag targets, and final channel
+state in the [skill review](review/gzs-release-2026-10-11.md) and update the
+[review queue](review/README.md). The increment ends with a keep-or-revise
+decision for the tested contract.
+
+The [December 20 trials](review/gzs-release-2026-10-11.md#december-20-2026-contract-qualification)
+met these criteria. The disposition is to keep `gzs-release` 0.1.1 for the
+tested contract. This evidence-only increment carries the published bundle and
+skill versions forward.
+
+### Candidate 0.16.4: project setup guard
+
+The published baseline is `v0.16.3` at
+`d61f9805e63b261508f5507802e07bb3b18d658b`. Select bundle patch 0.16.4 and
+skill patch 0.5.1 for one compatible correction. The existing `.gzkit`
+exclusion applies before tier delegation, including when the marker is a
+dangling symlink. The settings schema, profile choices, and owned tier
+commands preserve their contracts.
+
+The [setup review](review/gzs-project-setup-2026-12-11.md#december-20-2026-guard-correction-and-codex-qualification)
+records the GZ Lite observations, the matched Codex cases, and the case that
+justifies the patch. The acceptance scope is the portable guard, with the
+catalog, skill validation, adapter, and package contents checked for the
+candidate tree. The direct tier fix is separate owner work.
+
+For release preparation, reviewed GZ Lite main at
+`4bdb74f0a8404e9db9c44a6536f7f9e686a70e75` against the
+[December 20 publisher review](release-policy.md#december-20-2026-publisher-tool-maintenance).
+The shared SemVer and major-release PRD rules still apply. GZ Lite 0.29.0's
+typed application settings and session-start freshness rules govern GZ Lite
+and its adopters. This publisher retains its catalog and adapter gates.
+[Source comparison](https://github.com/tvproductions/gzlite/compare/72fc13b8ac2233e9a4b7c1866e45b2d7f63773f4...4bdb74f0a8404e9db9c44a6536f7f9e686a70e75)
 
 ## uv_build migration acceptance
 

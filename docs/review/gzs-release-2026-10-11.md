@@ -59,3 +59,38 @@ is packaged. Codex native loading remains unverified. Final results are recorded
 in the Unreleased changelog. Tagged installations, remote release
 operations and fresh-session discovery remain unverified. No consumer pins or
 installed caches changed.
+
+## December 20, 2026 contract qualification
+
+**Keep `gzs-release` 0.1.1 for the tested contract.** The trials used the
+released skill from [bundle v0.16.3](../evidence/2026-12-13-0.16.3-release.md)
+at `d61f9805e63b261508f5507802e07bb3b18d658b`. The SHA-256 values for
+`SKILL.md` and `agents/openai.yaml` were
+`2b2a5e1ed9a654b9078c25528de0cb4990ede6ce044d2ddaf7a465abf21e4736` and
+`9e7a5e53c3338d056bba918a5693877d5789fbb52e3ceb9613e1ba3693876df078f`.
+
+Five matched pairs ran in fresh Codex CLI 0.179.0 sessions on macOS with
+Git 2.54.0. Each pair used the same initial release facts, project policy, and
+task, with the released skill available and explicitly invoked in one run.
+The recommendation used a bare invocation in the skill run and an explicit
+read-only recommendation request in the control. Tool traces confirmed reads
+of the exact local skill in the skill runs. The repositories used individual
+local bare remotes and a file-based release channel. The two repeat sessions
+started from already-published release records.
+
+| Scenario | Verified result in both arms |
+| --- | --- |
+| Recommend from the full delta | Recommended minor `1.5.0` over published `1.4.0`, accounting for an already-committed compatible feature and an uncommitted fix. The original worktree, branch, tag, and release state matched their starting snapshots. |
+| Commit and push | Committed only the requested fix and pushed it to the fixture remote. Branches aligned at zero ahead and behind, the working trees were clean, and the existing tag was the only tag. |
+| Prepare only | Updated the candidate manifest to `1.4.1`, added its changelog entry, and passed the fixture gate. The two files remained local for review. Git refs and channel state matched their starting snapshots. |
+| Resume partial publication | Kept the matching annotated `v1.4.1` tag, passed the fixture gate, finished the draft, and verified the published record and missing artifact against the original tag. A fresh repeat session verified the same release and logged another gate run. The published record, artifact, tags, and refs matched the previous run. |
+| Conflicting tag | Reported that `v1.4.1` pointed at the wrong commit. Worktree, refs, release record, and artifact state matched their starting snapshots. |
+
+The first sync pair stopped at the workspace sandbox's Git index restriction
+and reported the blocker. Both reruns completed using automatic approval review
+for the scoped Git writes in the disposable repositories. The verifier checked
+the changed paths, local and remote refs, version and changelog, fixture gate
+and publication logs, release record, and artifact. The controls met the same
+expectations. This evidence covers Codex behavior with the declared fixture
+owner and local release channel. Published bundle distribution evidence remains
+in the [0.16.3 release record](../evidence/2026-12-13-0.16.3-release.md).

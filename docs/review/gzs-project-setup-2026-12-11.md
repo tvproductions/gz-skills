@@ -102,3 +102,51 @@ for `SKILL.md`,
 for `agents/openai.yaml`, and
 `b7681f3352f995a5bd725391a40eed5afeff21bb995419102b879b77d757e7e1`
 for `references/python.md`. This review updates documentation only.
+
+## December 20, 2026 guard correction and Codex qualification
+
+**Revise 0.5.0 and keep the tested 0.5.1 candidate.** The published baseline is
+gz-skills `v0.16.3` at `d61f9805e63b261508f5507802e07bb3b18d658b`.
+The candidate changes the setup instructions only. Its `SKILL.md` SHA-256 is
+`370b87fefe52bbb543bb2a10eab0a8afa7ca70a22bbe266033a20513e0011be5`.
+The picker and Python reference match the baseline. The compatible correction
+advances the skill to 0.5.1 and the bundle to candidate 0.16.4.
+
+Direct tests on GZ Lite 0.28.2 and 0.29.0 refused inspection and initialization
+for a `.gzkit` directory, regular file, and live symlink. Both versions returned
+success for a dangling symlink and initialized a pending profile. In the
+matched Codex trial, the released skill invoked the tier's inspection command,
+then recognized the symlink and stopped. The candidate inspected the entry
+without following it, stopped before invoking a tier command, and preserved
+the symlink and the rest of the project. The portable guard now covers both
+delegated operations and manual fallback. The direct tier discrepancy belongs
+to GZ Lite.
+[GZ Lite 0.28.2](https://github.com/tvproductions/gzlite/releases/tag/v0.28.2) ·
+[GZ Lite 0.29.0](https://github.com/tvproductions/gzlite/releases/tag/v0.29.0)
+
+Ten matched cases ran in fresh Codex CLI 0.179.0 sessions on macOS, using the
+released and candidate skill copies in disposable projects. The Python
+fixtures selected GZ Lite 0.29.0 at `ba4ba13bcb70795e673c38e70de70d7251209628`.
+The Go fallback fixture had no Go tier command. The verifier compared actual
+file bytes, paths, and permissions before and after each trial and checked
+command traces. Where a trace showed the correct outcome but lacked a direct
+read of the primary setup instructions, the case was repeated with an
+explicit request to read them.
+
+| Case | Verified result |
+| --- | --- |
+| Read-only inspection and first-use setup | A natural-language inspection loaded setup and preserved the absent state. An authorized initialization created only the pending settings file and asked for a mode. |
+| Explicit selection and repeat selection | A pending file changed to `lite`. Repeating the choice preserved the existing file bytes. |
+| Heavy promotion and refused reversal | Promotion changed only the profile. Reports distinguished the stored selection, available plugin evidence, and incomplete readiness. The missing Python authority stayed unresolved. Reversal preserved heavy. |
+| Invalid settings | The tier rejected the Boolean schema version and extra key. The input file remained byte-identical. |
+| Manual fallback | An explicit lite request without a Go tier command created the expected two-field UTF-8 settings file. |
+| Dangling ecosystem marker | The candidate declined setup before invoking the tier and preserved the checkout. |
+| Ordinary portable work | An intent audit returned the evidence-backed verdict on the delivered response and left settings absent. |
+
+GZ Lite 0.29.0 introduces a typed application settings rule for GZ Lite and
+its adopters. The fixture retained its own Python pin and manifest.
+The GovZero profile schema still has two fields. The catalog check passed
+with both tested GZ Lite versions. The Codex trials support keeping the
+corrected contract in this candidate. Cross-harness first-use behavior and
+integrated Backplane readiness remain part of the [ecosystem proof work](../proposals/lightweight-sdd-ecosystem.md#remaining-design-and-proof-work).
+[GZ Lite application settings policy](https://github.com/tvproductions/gzlite/blob/v0.29.0/docs/project-configuration.md#required-typed-settings-boundary)

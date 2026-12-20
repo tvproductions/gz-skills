@@ -149,6 +149,51 @@ lockfiles, or installed adopter profile to refresh. The changes apply to
 publisher verification guidance and require no bundle or skill version bump.
 [Published gz-skills baseline](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.0)
 
+## December 20, 2026 publisher tool maintenance
+
+Reviewed GZ Lite main at `72fc13b8ac2233e9a4b7c1866e45b2d7f63773f4` against
+the [0.16.3 release review](evidence/2026-12-13-0.16.3-release.md#policy-and-source-checks)
+at `6f59f3e87a43e291f849c9fcae851f0fa7c06ed9`. Reviewed `AGENTS.md`,
+`CHANGELOG.md`, `docs/versioning.md`, `docs/baseline-policy.md`, and the
+Astral, Python, and verification guidance under `docs/engineering/`. Shared
+SemVer and the major-release PRD rule still apply. GZ Lite's release records,
+adopter Python layout, and hook and CI recipes govern their owning projects.
+The publisher applies the changed-tool and affected-consumer checks through
+its existing catalog, adapter, reference validator, and packaging checks.
+No policy exception was needed.
+[Source comparison](https://github.com/tvproductions/gzlite/compare/6f59f3e87a43e291f849c9fcae851f0fa7c06ed9...72fc13b8ac2233e9a4b7c1866e45b2d7f63773f4)
+
+Advanced the documented catalog checker from GZ Lite 0.22.0 to the published
+0.28.2 at `385ef7895dff4e4aed3325bb5cd8e3bae9f777e4`. The 0.23.0 observation
+records the earlier 0.16.3 release checks. The new checker build selects
+`uv_build` 0.14.0 and requires Python `>=3.14,<3.15`. Used uv 0.14.0, up from
+0.13.15, and CPython 3.14.11 from Astral's December 15 macOS ARM64 build.
+CPython 3.14.11 remains the latest patch in the selected family. Python 3.15.3
+falls outside the checker range. Advanced Node 26 LTS from 26.15.0 to 26.15.1,
+the latest stable Node release. Node 27 is in alpha. The reference validator
+`skills-ref` remains at 0.1.1. Downloaded platform archives passed the
+publishers' SHA-256 integrity checks.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.28.2)
+· [uv release](https://github.com/astral-sh/uv/releases/tag/0.14.0)
+· [Astral CPython build](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215)
+· [Python release index](https://www.python.org/doc/versions/)
+· [Node release](https://nodejs.org/en/blog/release/v26.15.1)
+· [Agent Skills validator](https://pypi.org/project/skills-ref/0.1.1/)
+
+The disposable uv lock recheck produced no changes. `uv pip check` passed,
+`uv pip list --outdated` returned no entries, and `uv audit --locked` plus the
+explicit verification-tool group audit reported no known vulnerabilities or
+adverse project statuses. `gzlite catalog check --root .` returned `[]`.
+Both Node adapter tests and all 21 reference validations passed. The review
+checked skill directory names, picker prompts, relative links, and activation
+scopes. The Node package dry run listed all 57 expected files, including all
+51 skill resources. The updated checker also installed and verified all 21
+snapshots from the published gz-skills 0.16.3 commit in a disposable project.
+This publisher has no package dependencies, project lockfile, or adopted
+profile to migrate. This toolchain refresh requires no bundle or skill version
+bump.
+[Published gz-skills baseline](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.3)
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at
