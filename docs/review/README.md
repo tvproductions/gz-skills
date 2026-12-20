@@ -29,8 +29,8 @@ structural validation alone does not complete that review. See the [release prim
 | 15 | [`gzs-dependency-risk-audit`](../../skills/gzs-dependency-risk-audit/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-dependency-risk-audit-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials captured allowed advisory payloads, rejected full-graph disclosure, and kept partial graph and empty-result claims scoped. |
 | 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | 0.1.2 candidate execution qualified ([review](gzs-test-driven-change-2026-12-11.md#candidate-012-qualification)); stable acceptance pending | Codex verified assertion red, scaffold authority, and owner checkpoint reuse. Initial selection on ordinary implementation remains open. |
 | 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | 0.1.1 tested contract accepted ([review](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)) | Matched Codex trials covered version recommendations, preparation and sync authority, recovery, and immutable tag conflicts. |
-| 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | 0.5.1 candidate qualified for the tested contract ([review](gzs-project-setup-2026-12-11.md#december-20-2026-guard-correction-and-codex-qualification)) | Codex verified first-use authority, profile changes, manual fallback, and the guard before tier delegation. Direct GZ Lite guard behavior remains with its owner. |
-| 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-idiomatic-pattern-detect-2026-12-11.md)); stable acceptance pending | Fixture covers candidate, retain, defer, and supported-runtime limits. Native selection and candidate transfer remain for stable review. |
+| 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | 0.5.1 tested contract accepted ([review](gzs-project-setup-2026-12-11.md#december-20-2026-guard-correction-and-codex-qualification)) | Codex verified first-use authority, profile changes, manual fallback, and the guard before tier delegation. Direct GZ Lite guard behavior remains with its owner. |
+| 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | 0.3.0 tested contract accepted ([review](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)) | Codex verified read-only selection, Python and Go scoping, and transfer of current and stale candidates. |
 | 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | 0.3.0 initial contract review complete ([review](gzs-idiomatic-pattern-apply-2026-12-11.md)); stable acceptance pending | Unchanged witness distinguishes behavior-preserving simplification from a nominal match. Missing baseline and recovery remain for stable review. |
 | 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | 0.1.0 implementation reviewed ([independent review](architectural-decisions-2026-11-15-final.md)); stable-contract review pending | Qualify approval/content identity, editions, consumer authority and actual continuation independently of structural checks. |
 
@@ -67,5 +67,7 @@ The router's [0.9.0 stable follow-up](gzs-router-2026-12-11-stable-followup.md)
 records Codex and OpenCode evidence. The `gzs-test-driven-change` 0.1.2
 candidate has an open Codex selection decision. The
 [`gzs-release` 0.1.1 qualification](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)
-records bounded Codex evidence. The next unstarted stable qualification in this
-queue is `gzs-idiomatic-pattern-detect`.
+records bounded Codex evidence. The
+[`gzs-idiomatic-pattern-detect` 0.3.0 qualification](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)
+records its handoff evidence. The next unstarted stable qualification in this
+queue is `gzs-idiomatic-pattern-apply`.

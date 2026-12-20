@@ -151,7 +151,7 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [project setup correction](#released-0164-project-setup-guard) passed its Codex trials and shipped. Idiomatic pattern detection is the next unstarted qualification in the [review queue](review/README.md). |
+| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [detection qualification](#completed-increment-qualify-idiomatic-pattern-detection) accepted the tested 0.3.0 contract. Idiomatic pattern application is the next unstarted qualification in the [review queue](review/README.md). |
 | 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
 | 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
 | 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
@@ -222,6 +222,15 @@ The shared SemVer and major-release PRD rules still apply. GZ Lite 0.29.0's
 typed application settings and session-start freshness rules govern GZ Lite
 and its adopters. This publisher retains its catalog and adapter gates.
 [Source comparison](https://github.com/tvproductions/gzlite/compare/72fc13b8ac2233e9a4b7c1866e45b2d7f63773f4...4bdb74f0a8404e9db9c44a6536f7f9e686a70e75)
+
+### Completed increment: qualify idiomatic pattern detection
+
+Keep `gzs-idiomatic-pattern-detect` 0.3.0 from bundle `v0.16.4`. The
+[Codex trials](review/gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)
+verified read-only selection in a mixed Python and Go project and transferred
+the actual detection report to an authorized, bounded refactor. The stale
+candidate trial preserved the project after the receiving workflow found a new
+caller. This evidence-only increment retains the published versions.
 
 ## uv_build migration acceptance
 

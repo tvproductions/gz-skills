@@ -89,3 +89,32 @@ for `SKILL.md`,
 for `agents/openai.yaml`, and
 `f617a4b47b9fc9b8772d0a20d824c0343e3f9d3a572a7592a3a509e6c4aa020e`
 for `references/python.md`. This review updates documentation only.
+
+## December 20, 2026 native selection and candidate transfer
+
+**Keep `gzs-idiomatic-pattern-detect` 0.3.0 for the tested contract.**
+The detector and receiving apply skill came from the published
+[`v0.16.4` bundle](../evidence/2026-12-20-0.16.4-release.md) at
+`c1dc0971d5d24ccf40dd98224d8a99033c8d95be`. The detector tree matches
+the initial review. No skill or bundle version change is needed for these
+findings.
+
+Five detection sessions and two receiving sessions ran on Codex CLI 0.179.0
+in disposable macOS repositories. The mixed fixture declared Python 3.9+
+with a 3.14.11 development pin and a separate Go 1.20 module. The verifier
+compared file bytes, permissions, and Git state before and after each session.
+The detections left all five worktrees unchanged.
+
+| Scenario | Verified result |
+| --- | --- |
+| Bounded review with unknown pattern origin | Codex selected the detector from the review request. It proposed replacing the private stateless formatter with `value.strip()` in the existing public function, retained the class-based registry and stateful plugin, and deferred the externally supplied formatter contract. The matched control reached the same dispositions. |
+| Runtime limit | The Python review ruled out `match/case` at the declared 3.9 floor despite the newer execution pin. Its proposed function kept the existing API and error behavior. [Python 3.10 language changes](https://docs.python.org/3.10/whatsnew/3.10.html#pep-634-structural-pattern-matching) |
+| Go scope in a mixed repository | The detector reviewed the requested Go module and proposed calling `strings.TrimSpace` directly through the existing exported function. The package test passed on Go 1.27.5 after using a disposable build cache. Go 1.20 compatibility was assessed from the source and declaration. [Go standard library](https://pkg.go.dev/strings#TrimSpace) |
+| Broad style request | The session returned a general impression and left the detector and apply skills unused. |
+| Authorized transfer | The receiving apply session used the actual detection report, rechecked callers, and changed only `labels.py`. The same three tests passed before and after on Python 3.14.11. An independent Python 3.9.6 run passed on the original and simplified code. |
+| Stale transfer | A new public factory and its test made the formatter class an independently used caller contract. The receiving session found the new caller, ran the four-test witness, and deferred the approved deletion. The stale fixture remained unchanged. |
+
+The authorized transfer verifies the detector's output as an input to a
+receiving workflow. The apply skill's independent qualification remains in the
+[review queue](README.md). The result covers these Codex sessions and fixture
+contracts.
