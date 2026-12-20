@@ -74,9 +74,9 @@ The preserved raw-name summary and user-owned candidate ledger are under
 [`docs/inventory/`](docs/inventory/), and the one-by-one review queue is
 [`docs/review/README.md`](docs/review/README.md).
 Release-facing changes are maintained in [`CHANGELOG.md`](CHANGELOG.md).
-The current bundle is gz-skills 0.16.3. It includes automatic Git sync after
-`handoff` and latest-handoff selection with `resume`.
-[Release record](docs/evidence/2026-12-10-0.16.0-release.md) · [Changelog](CHANGELOG.md#0160---2026-12-10)
+The current bundle is gz-skills 0.16.4. Project setup checks for a `.gzkit`
+entry, including a dangling symlink, before invoking a tier command.
+[Release record](docs/evidence/2026-12-20-0.16.4-release.md) · [Changelog](CHANGELOG.md#0164---2026-12-20)
 
 ## Release management
 
@@ -205,7 +205,7 @@ records only `schema_version` and `profile`.
 
 ## Install a released native plugin
 
-Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `8abfab0abaf5e03fcdabd3a98fe176e722dd49b0`. Both entries at that commit select the published tag `v0.16.3`, which resolves to plugin commit `d61f9805e63b261508f5507802e07bb3b18d658b`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
+Use the project's selected release and one discovery source per scope. The examples use marketplace index commit `d5f4d66e23f07d117c7b352e57eb2e3cbbfbc000`. Both entries at that commit select the published tag `v0.16.4`, which resolves to plugin commit `c1dc0971d5d24ccf40dd98224d8a99033c8d95be`. Keep installation, revision updates and activation separately authorized. Verify the resolved revision and run the router in a fresh project session.
 
 - **Codex.** In the trusted repository's `.codex/config.toml`, configure its Git marketplace and plugin selection as below. Keep existing project entries and user defaults. From the project root, refresh this configured marketplace with `codex plugin marketplace upgrade gz-skills --json`. Verify the resolved source and project enablement in `codex plugin list --marketplace gz-skills --json`. If the host cannot install at project scope, leave installation pending.
 
@@ -213,7 +213,7 @@ Use the project's selected release and one discovery source per scope. The examp
   [marketplaces.gz-skills]
   source_type = "git"
   source = "https://github.com/tvproductions/gz-skills.git"
-  ref = "8abfab0abaf5e03fcdabd3a98fe176e722dd49b0"
+  ref = "d5f4d66e23f07d117c7b352e57eb2e3cbbfbc000"
 
   [plugins."gz-skills@gz-skills"]
   enabled = true
@@ -243,7 +243,7 @@ changing either the source or the installation scope.
 ## Vendor snapshots with GZ Lite
 
 Projects that own checked-in skill copies can use the GZ Lite CLI. The
-0.16.3 vendor check used GZ Lite 0.23.0. Use the plugin release commit as the
+0.16.4 vendor check used GZ Lite 0.28.2. Use the plugin release commit as the
 vendor source revision, retain the project lock, and keep a single copy per
 discovery scope.
 

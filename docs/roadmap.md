@@ -151,7 +151,7 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [project setup correction](#candidate-0164-project-setup-guard) passed its Codex trials. Idiomatic pattern detection is the next unstarted qualification in the [review queue](review/README.md). |
+| 1 | One-by-one stable-contract reviews | In progress; gz-skills | The [project setup correction](#released-0164-project-setup-guard) passed its Codex trials and shipped. Idiomatic pattern detection is the next unstarted qualification in the [review queue](review/README.md). |
 | 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
 | 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
 | 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
@@ -199,7 +199,7 @@ met these criteria. The disposition is to keep `gzs-release` 0.1.1 for the
 tested contract. This evidence-only increment carries the published bundle and
 skill versions forward.
 
-### Candidate 0.16.4: project setup guard
+### Released 0.16.4: project setup guard
 
 The published baseline is `v0.16.3` at
 `d61f9805e63b261508f5507802e07bb3b18d658b`. Select bundle patch 0.16.4 and
@@ -213,6 +213,7 @@ records the GZ Lite observations, the matched Codex cases, and the case that
 justifies the patch. The acceptance scope is the portable guard, with the
 catalog, skill validation, adapter, and package contents checked for the
 candidate tree. The direct tier fix is separate owner work.
+[Publication and native acceptance](evidence/2026-12-20-0.16.4-release.md)
 
 For release preparation, reviewed GZ Lite main at
 `4bdb74f0a8404e9db9c44a6536f7f9e686a70e75` against the
