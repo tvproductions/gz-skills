@@ -43,9 +43,10 @@ gives the meanings of ADR and architecturally significant requirement (ASR).
 If the owner asks for an ADR and the case fails the rule, say which condition
 failed and where the content belongs. The owner then decides.
 
-An approved requirement, criterion or plan is enough to start work. Only work
-that depends on an unapproved architecture decision waits for that decision.
-If one arises during implementation, stop there and continue the other work.
+An approved requirement, criterion or plan does not wait for an ADR. The
+project's other approvals still apply. Only work that depends on an
+unapproved architecture decision waits for that decision. If one arises during
+implementation, stop there and continue the other work.
 
 ## Discovery and fallback
 
