@@ -250,7 +250,7 @@ verified that the published skill matches the full behavior matrix and
 added Codex trials for exact approval and content, approved continuation,
 and independent local work when dependent work stops.
 
-### Candidate 0.17.0: one rule for when to write an ADR
+### Released 0.17.0: one rule for when to write an ADR
 
 The published baseline is `v0.16.4` at
 `c1dc0971d5d24ccf40dd98224d8a99033c8d95be`. Select bundle minor 0.17.0 for a
@@ -263,6 +263,7 @@ The [evaluation cases](review/architectural-decisions-2026-12-23.md) and the
 [pull request results](https://github.com/tvproductions/gz-skills/pull/3) cover
 the decision to write an ADR in Claude Code. The approval trials for 0.1.0 were
 not repeated for 0.2.0.
+[Publication and native acceptance](evidence/2026-12-23-0.17.0-release.md)
 
 For release preparation, reviewed GZ Lite main at
 `262f46aa0961d04b585e37d9607b1d5ce663bf81` against
