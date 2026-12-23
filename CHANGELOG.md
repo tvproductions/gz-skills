@@ -6,6 +6,12 @@ fleet updates.
 
 ## Unreleased
 
+- Bundle **0.17.0** updates `gzs-architectural-decisions` from 0.1.0 to 0.2.0.
+  The skill now holds one rule for when to write an ADR and says where other
+  content goes. Approved requirements, criteria and plans no longer wait for an
+  ADR.
+- `gzs-router` 0.9.0 → 0.9.1 routes to the skill by the same rule.
+
 ## 0.16.4 - 2026-12-20
 
 - Bundle **0.16.4** updates `gzs-project-setup` from 0.5.0 to 0.5.1. The skill

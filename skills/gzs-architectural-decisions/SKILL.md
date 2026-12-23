@@ -1,77 +1,84 @@
 ---
 name: gzs-architectural-decisions
-description: Use when consequential architecture choices arise during design or implementation, when reviewing alignment with approved decisions, or when creating, amending, replacing or recovering an ADR. Routine edits already covered by approved decisions and general architecture explanations do not require this workflow.
+description: Use when work must decide the system's structure or a core technology, when the user asks for an ADR, or when approving, amending, replacing, retiring or checking work against an ADR. Not for features, requirements, acceptance or release criteria, release scope, tasks, defects or guides.
 metadata:
-  govzero-version: "0.1.0"
+  govzero-version: "0.2.0"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
 
 # GovZero Architectural Decisions
 
-Make consequential choices visible before dependent work. Preserve the consuming
-project's authority and use this discipline inside its existing workflow.
+## When to write an ADR
+
+An ADR records one architecture decision. Write one only if all are true:
+
+1. It decides the system's structure or a core technology: its parts, their
+   boundaries, what depends on what, or what they are built on. What a part
+   promises to do is a requirement, even across an interface.
+2. A significant requirement or constraint makes the decision necessary. Name
+   it. If you cannot, look for it in the project's records. Do not invent one.
+   If it is not there, ask the owner before you write the ADR.
+3. There is a real alternative, and no approved ADR or adopted policy already
+   settles it. If one does, cite it.
+4. It would still matter if the feature list and release plan changed.
+
+Everything else goes to its own home:
+
+- promised behavior: a requirement, in the project's requirements or PRD
+- a significant requirement: still a requirement. It points to its ADR.
+- a pass mark: acceptance or release criteria
+- what a release includes: the release scope
+- work to do: the backlog or work record
+- how to do it: a guide or design document
+- a defect: an issue
+
+The owner's approval of a requirement, a release criterion or a plan counts in
+its own record. None of them needs an ADR in order to be approved. An ADR needs
+its own approval, and it authorizes no work.
+
+[GZKit section 13](https://github.com/tvproductions/gzkit/blob/main/docs/governance/ieee/requirements-model.md#13-the-taxonomy-the-one-home-w14)
+gives the meanings of ADR and architecturally significant requirement (ASR).
+
+If the owner asks for an ADR and the case fails the rule, say which condition
+failed and where the content belongs. The owner then decides.
+
+An approved requirement, criterion or plan does not wait for an ADR. The
+project's other approvals still apply. Only work that depends on an
+unapproved architecture decision waits for that decision. If one arises during
+implementation, stop there and continue the other work.
 
 ## Discovery and fallback
 
-Read project instructions, the selected architectural-decision policy, actual
-collection, applicable decisions and approval evidence. Resolve source revision,
-local adaptations and active workflow. An immutable source link or a
-provenance-bound local copy can supply policy; use the selected available form.
-Surface applicable local/source conflicts instead of silently selecting a winner.
-Missing policy, workflow or reviewed approval content limits affected claims;
-continue independent authorized work. Never install tooling to make records usable.
+Read the project's ADR policy, decisions and approval evidence. Map its
+conventions to the [template](references/adr-template.md). If it has none, use
+the template's defaults. Report conflicting sources and missing content; do not
+pick a winner. Install no tooling, and add no second lifecycle, index, ledger or
+approval service.
 
-Use project tools where available and readable records as the floor. Map suitable
-existing conventions to the semantics in the [template](references/adr-template.md);
-preserve legacy records and document any actual migration crossover. Do not impose
-this publisher's language, branch, tooling or release policy, require another
-plugin, or create a second lifecycle, index, ledger or approval service.
+## Write and approve
 
-## At design, execution and review
+1. Explain the scope, alternatives, rationale, consequences and uncertainty.
+   Separate facts from assumptions. Never invent certainty.
+2. Prepare a proposed edition from the template. Keep it with design material
+   and leave its approval fields empty.
+3. Present the actual content for separate, explicit approval. Approval of a
+   design, plan, test or release, or a vague "looks good", does not approve an
+   ADR. The response must identify this decision and edition, and the reviewed
+   content must match.
+4. Before you add approval metadata, preserve the reviewed bytes and the human's
+   identity, date, response and its source. A hash identifies content, never
+   approval. Do not claim that later text was reviewed.
+5. Compare the implementation with the decision even when tests pass. Correct
+   drift or get a replacement approved.
 
-1. Identify consequential ownership, interface, dependency, persistence, recovery,
-   trust, deployment or operational choices. Reuse and cite applicable approved
-   decisions with their identity, edition and constraints. Routine covered work
-   needs no new ADR. Handle human-initiated ADR requests through the same discipline.
-2. For a new or conflicting choice, explain scope, credible alternatives,
-   rationale, consequences and important uncertainty. Recover available evidence;
-   distinguish facts from assumptions. Weak justification needs a focused
-   supplement or explicit human ruling, not fabricated certainty.
-3. Prepare an identified proposed edition using the template. Keep drafts with
-   design material, without authoritative state or filled approval fields.
-   Present the actual content for separate explicit architectural approval.
-   Design, plan, tests, release assent, deadlines and vague “looks good” do not
-   approve an ADR. Verify that the human response identifies this decision and
-   edition and that the reviewed content matches; wrong-edition approval fails.
-4. Pause only dependent work until approval is evidenced. Continue independent
-   authorized tasks. When a choice emerges mid-implementation, stop at that
-   boundary, surface its impact and obtain approval before continuing it.
-5. Preserve actual approval and reviewed bytes before administrative capture.
-   Record human identity, date, source context and durable response/content
-   references, or an honest transcript with reviewed bytes/hash. A hash establishes
-   content identity, never human approval. Explain administrative metadata changes;
-   do not retroactively claim that later text was reviewed. Then resume authorized
-   dependent work and verify its behavior against the approved constraints.
-6. Review implementation alignment explicitly, even when tests are green.
-   Report drift and correct it or obtain a separately approved replacement.
-   ADR approval grants no additional migration, deployment or publication authority;
-   continue already-authorized local work without asking for those unrelated acts.
+## Keep history honest
 
-## Evolve records honestly
+Follow the template's edition rules. A material change needs a new identity and
+approval. Retirement needs explicit authority and a reason. Never overwrite an
+approval, backdate a decision or silently rename a legacy collection.
 
-Read the template's edition rules before amending or replacing a record.
-Editorial changes advance edition, date and filename while preserving identity,
-decision date, approval and prior history. Material replacement needs a new
-identity and separate approval; retirement needs explicit authority and a reason.
-Never overwrite historical approval, infer backdated decisions, or silently
-rename a legacy collection. Keep observed, inferred and unknown backfill content
-separate and seek missing approval now. Requirements, plans, evidence, product
-versions and ADR editions evolve independently.
+## Report
 
-## Completion evidence
-
-Report the applicable policy/source and decision identity/edition, actual approval
-reference, authorized continuation and alignment result. State unresolved choices,
-conflicts and unavailable evidence precisely. Configuration, installed files and
-manual source loading do not prove fresh-session native discovery or qualification.
+State the decision, edition, approval reference, alignment result, and any open
+choice or missing evidence.
