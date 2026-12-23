@@ -3,7 +3,7 @@ name: gzs-router
 description: Use for the handoff and resume prompts, for choosing or continuing an engineering workflow with standalone GovZero skills or alongside Superpowers, or for explaining workflow selection and skill discovery.
 compatibility: Works wherever the installed GovZero skills are discoverable by name.
 metadata:
-  govzero-version: "0.9.0"
+  govzero-version: "0.9.1"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -119,7 +119,7 @@ remain with their owning setup/project workflow and evidence.
 | Goal | Skill | Boundary |
 | --- | --- | --- |
 | Reduce persistent agent-instruction weight | `gzs-agent-context-diet` | Preserves binding rules while pruning or disclosing context. |
-| Surface, approve or review consequential architecture choices | `gzs-architectural-decisions` | Supports design, execution and review under consumer authority; owns no lifecycle or operation permission. |
+| Decide on, approve or check an ADR | `gzs-architectural-decisions` | Supports design, execution and review under consumer authority; owns no lifecycle or operation permission. |
 | Review a bounded implementation change | `gzs-change-review` | Reports prioritized, evidenced defects without implementing fixes or owning approval. |
 | Review code for operating-system assumptions | `gzs-cross-platform` | Uses the shared portability checklist and applicable language reference. |
 | Assess dependency and supply-chain risk | `gzs-dependency-risk-audit` | Read-first portfolio evidence; does not update packages or own risk acceptance. |
