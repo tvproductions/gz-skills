@@ -250,6 +250,27 @@ verified that the published skill matches the full behavior matrix and
 added Codex trials for exact approval and content, approved continuation,
 and independent local work when dependent work stops.
 
+### Candidate 0.17.0: one rule for when to write an ADR
+
+The published baseline is `v0.16.4` at
+`c1dc0971d5d24ccf40dd98224d8a99033c8d95be`. Select bundle minor 0.17.0 for a
+changed skill contract. `gzs-architectural-decisions` moves from 0.1.0 to 0.2.0:
+it now holds the maintainer's approved rule for when to write an ADR, and its
+trigger is narrower. `gzs-router` moves from 0.9.0 to 0.9.1 and routes by the
+same rule. No skill ID, settings schema or installation step changes.
+
+The [evaluation cases](review/architectural-decisions-2026-12-23.md) and the
+[pull request results](https://github.com/tvproductions/gz-skills/pull/3) cover
+the decision to write an ADR in Claude Code. The approval trials for 0.1.0 were
+not repeated for 0.2.0.
+
+For release preparation, reviewed GZ Lite main at
+`262f46aa0961d04b585e37d9607b1d5ce663bf81` against
+`4bdb74f0a8404e9db9c44a6536f7f9e686a70e75`. The shared SemVer and major-release
+PRD rules are unchanged. The new roadmap and changelog guidance needs no policy
+exception here. GZ Lite's ADR policy now points to this skill's rule.
+[Source comparison](https://github.com/tvproductions/gzlite/compare/4bdb74f0a8404e9db9c44a6536f7f9e686a70e75...262f46aa0961d04b585e37d9607b1d5ce663bf81)
+
 ## uv_build migration acceptance
 
 Added November 8, 2026 at the maintainer's direction. gz-skills has a strict
