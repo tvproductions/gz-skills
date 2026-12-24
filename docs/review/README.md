@@ -28,7 +28,7 @@ structural validation alone does not complete that review. See the [release prim
 | 14 | [`gzs-change-review`](../../skills/gzs-change-review/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-change-review-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials covered merge-base selection, ambiguity, patch-only review, and preservation of active review state. |
 | 15 | [`gzs-dependency-risk-audit`](../../skills/gzs-dependency-risk-audit/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-dependency-risk-audit-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials captured allowed advisory payloads, rejected full-graph disclosure, and kept partial graph and empty-result claims scoped. |
 | 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | 0.1.2 candidate execution qualified ([review](gzs-test-driven-change-2026-12-11.md#candidate-012-qualification)); stable acceptance pending | Codex verified assertion red, scaffold authority, and owner checkpoint reuse. Initial selection on ordinary implementation remains open. |
-| 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | 0.1.1 tested contract accepted ([review](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)) | Matched Codex trials covered version recommendations, preparation and sync authority, recovery, and immutable tag conflicts. |
+| 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | 0.1.1 tested contract accepted ([Windows](gzs-release-2026-12-13-qualification.md), [macOS](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)) | Codex trials covered version advice, preparation, publication and sync authority, recovery, and immutable tag conflicts. |
 | 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | 0.5.1 tested contract accepted ([review](gzs-project-setup-2026-12-11.md#december-20-2026-guard-correction-and-codex-qualification)) | Codex verified first-use authority, profile changes, manual fallback, and the guard before tier delegation. Direct GZ Lite guard behavior remains with its owner. |
 | 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | 0.3.0 tested contract accepted ([review](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)) | Codex verified read-only selection, Python and Go scoping, and transfer of current and stale candidates. |
 | 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | 0.3.0 tested contract accepted ([review](gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-contract-qualification)) | Codex verified the missing-baseline stop, a separately approved witness, scoped recovery with an owner handback, and the [shared workflow in Go](gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-go-fallback-qualification). |
@@ -66,9 +66,10 @@ links the original matrix and genuine approved-decision reuse to the
 unchanged published skill and fresh Codex trials.
 The router's [0.9.0 stable follow-up](gzs-router-2026-12-11-stable-followup.md)
 records Codex and OpenCode evidence. The `gzs-test-driven-change` 0.1.2
-candidate has an open Codex selection decision. The
-[`gzs-release` 0.1.1 qualification](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)
-records bounded Codex evidence. The
+candidate has an open Codex selection decision. The `gzs-release` 0.1.1
+[Windows trials](gzs-release-2026-12-13-qualification.md) covered publication
+and independent approval. The [macOS trials](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)
+paired each scenario with a control run. The
 [`gzs-idiomatic-pattern-detect` 0.3.0 qualification](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)
 records its handoff evidence. The
 [`gzs-idiomatic-pattern-apply` 0.3.0 qualification](gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-contract-qualification)
