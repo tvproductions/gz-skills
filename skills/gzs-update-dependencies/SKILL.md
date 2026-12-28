@@ -3,7 +3,7 @@ name: gzs-update-dependencies
 description: Update project-managed dependencies, runtime pins, tools, adopted templates, and agent plugins and verify the result under project policy. Direct invocation requests completed updates. Use for dependency maintenance, upgrades, lockfile refreshes, and toolchain updates; an explicit check, freshness review, or no-changes request remains read-only.
 compatibility: Requires network access to authoritative package and tool sources plus the package managers used by the target repository.
 metadata:
-  govzero-version: "0.5.1"
+  govzero-version: "0.5.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -94,6 +94,20 @@ is unavailable.
 retains its work progression. In `heavy` SP-BP drives work, design, and
 feature progression. Resolve dependency policy from the project's approved
 or adopted authority.
+
+## Project version during maintenance
+
+Before proposing or recording a release target, check the consuming project's
+version policy. Keep dependency versions separate from the project's version.
+When only an upgrade is established, finish the update and verification,
+record it as unreleased maintenance and leave the project version unchanged.
+Preserve an existing release scope and identify any unsupported target.
+
+If policy requires a bump for a refresh, follow its timing and authority.
+Where a patch requires a fix, cite the existing commitment, the failure and
+the check showing the upgrade restores it. For example, a passing lock check
+verifies resolution. A regression test can show a parser again accepts a
+promised input. A dependency request alone grants no publication authority.
 
 ## Workflow
 

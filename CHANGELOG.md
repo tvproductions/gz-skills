@@ -6,6 +6,16 @@ fleet updates.
 
 ## Unreleased
 
+## 0.17.1 - 2026-12-28
+
+- Bundle **0.17.1** corrects two ways a project could acquire an unsupported
+  release target. Both skills continue to follow the consumer's version policy.
+- `gzs-update-dependencies` 0.5.1 → 0.5.2 records verified maintenance without
+  assigning a project version when the refresh supplies no release grounds.
+- `gzs-release` 0.1.1 → 0.1.2 checks eligibility before release edits even
+  when the request names a version. A policy exception needs its own authority.
+- No migration is required.
+
 ## 0.17.0 - 2026-12-23
 
 - Bundle **0.17.0** updates `gzs-architectural-decisions` from 0.1.0 to 0.2.0.

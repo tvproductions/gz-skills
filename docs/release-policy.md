@@ -194,6 +194,38 @@ profile to migrate. This toolchain refresh requires no bundle or skill version
 bump.
 [Published gz-skills baseline](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.3)
 
+## December 28, 2026 release eligibility review
+
+Compared the [December 20 source](https://github.com/tvproductions/gzlite/tree/72fc13b8ac2233e9a4b7c1866e45b2d7f63773f4)
+with GZ Lite `4e557f1e1a76ce8197675d137b65ffd9d1e88eb4` and its local
+unreleased clarification. Reviewed `CHANGELOG.md`, `docs/baseline-policy.md`,
+`docs/engineering/verification-policy.md` and these working files (SHA-256):
+
+- `AGENTS.md` — `e1748ca6c8fd3c68dda04712c69904baee58876621f168f6e6c139d2cdba4b88`
+- `docs/versioning.md` — `100fd25b96629a9a4809b93eacdcd838547221e036c0feff0f573c29e04feff1`
+
+GZ Lite retains 0.31.1 for routine pin maintenance. The portable skills apply
+the consumer's eligibility rule. This corrects a failure to enforce the
+existing policy boundary. In a rehearsal, the old release guidance treated
+a named patch as an exception despite a fixes-only policy. The corrected
+guidance stopped before edits, retained a supported regression fix and
+honored a different consumer's mandatory refresh rule.
+
+On December 28, GZ Lite main at `e9eda5c9393f9087c53e1ba216ae3bd773e7eae7`
+matched both hashes above. Compared with the 0.17.0 review at
+`262f46aa0961d04b585e37d9607b1d5ce663bf81`, the baseline and verification
+policies are unchanged. The versioning clarification on main distinguishes
+routine maintenance from a correction. GZ Lite's adopter acceptance case
+belongs to that project. Its changelog still records 0.31.1 as the latest
+release. No exception is needed.
+
+From v0.17.0 at `c0ea24b8c21627cdbe87d011f99d03a4a42ce698`, bundle 0.17.1
+contains only the two compatible [corrections](../CHANGELOG.md#0171---2026-12-28).
+Invocation modes, approval requirements and distribution channels stay the
+same. Acceptance requires exact-source checks and disposable native discovery
+under the [publication procedure](packaging.md#publish-a-bundle). Consumer
+updates remain separate.
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at

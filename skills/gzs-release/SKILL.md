@@ -3,7 +3,7 @@ name: gzs-release
 description: Recommend a release version, prepare a release candidate, or publish and verify an authorized release under project policy. Use only when explicitly asked for release management or version-bump advice; ordinary commit/push requests belong to gzs-git-sync.
 compatibility: Requires repository history and project release policy; publication also requires the selected host or registry tools and credentials.
 metadata:
-  govzero-version: "0.1.1"
+  govzero-version: "0.1.2"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -68,13 +68,26 @@ not permission to fabricate a release or bypass the owning workflow.
    stable SemVer, incompatible public contracts imply major, compatible new
    capability minor, and compatible fixes patch. Do not invent a universal 0.x
    rule. Independent components may require separate version decisions.
-4. Report base release/SHA, proposed version, classification, reasons, consumer
-   impact and unresolved compatibility evidence. The highest applicable change
-   since release determines the recommendation. Honor an explicit user version
-   choice, recording a policy exception and its impact when appropriate; never
-   reuse or decrement a published version. Required project approvals still apply.
+4. **Check eligibility before editing release files or publishing.** Recheck
+   every proposed target against the full diff and current policy, even when a
+   maintainer names the version or a prior record selects it. Identify the
+   qualifying change and its evidence. Where patches require a correction,
+   cite the existing commitment, what failed or was unclear, and how to verify
+   the correction. A pin refresh can restore a failing supported input. Green
+   maintenance checks alone establish only that the refresh passed.
+5. If nothing qualifies, report no bump and leave release files, commits,
+   tags and channels untouched. If the requested version conflicts with policy,
+   proceed only with an explicit exception allowed and approved under that
+   policy. A request to publish a named version alone grants no exception.
+   Record the authority and impact of any exception. Preserve published versions.
+6. Report the base release/SHA, eligible target if any, classification, reasons,
+   consumer impact and unresolved evidence. The highest applicable change
+   since release determines the recommendation.
 
 ## Prepare the candidate
+
+Apply the eligibility check above even when starting in prepare or publish
+mode. Repeat it before publication if the scope, policy or baseline changes.
 
 Review the intended file set and preserve unrelated work. Discover every owning
 version surface, lock generator and release-note requirement; synchronize only
