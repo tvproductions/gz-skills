@@ -226,6 +226,50 @@ same. Acceptance requires exact-source checks and disposable native discovery
 under the [publication procedure](packaging.md#publish-a-bundle). Consumer
 updates remain separate.
 
+## December 28, 2026 publisher tool maintenance
+
+Updated the catalog checker and update guide from GZ Lite 0.28.2 to
+[published 0.31.1](https://github.com/tvproductions/gzlite/releases/tag/v0.31.1)
+at `6c3109f1c37d4c7b87ddb792013d8d6f042a122d`. The vendor command now reads its
+repository and cache through GZ Lite's runtime settings. Verified the default
+source with a disposable project. All 21 entries resolved to the
+[published v0.17.1](https://github.com/tvproductions/gz-skills/releases/tag/v0.17.1)
+commit `5d0259cb12f13bad8dc31951e9e3b68cf0aa562e`. All 51 skill files matched
+and every entry reported current.
+
+Rechecked [GZ Lite main](https://github.com/tvproductions/gzlite/compare/v0.31.1...e9eda5c9393f9087c53e1ba216ae3bd773e7eae7)
+at `e9eda5c9393f9087c53e1ba216ae3bd773e7eae7` against the eligibility review above.
+The same versioning clarification applies. Compared with 0.28.2, the changelog,
+baseline and engineering verification guidance cover starter settings, stack
+freshness and adopter updates. Those checks belong to the starter and its
+adopters. This publisher uses the catalog and affected consumer checks below.
+No exception was required. Routine maintenance stays unreleased against
+v0.17.1 with no version target.
+
+The checker requires Python `>=3.14,<3.15` and uv `>=0.13.5`. Retained managed
+CPython 3.14.11, uv and uv_build 0.14.0, and skills-ref 0.1.1. Python 3.15.3
+is outside that range. The disposable uv environment included the checker,
+its runtime dependencies and a separate verification group. Locked sync and
+compatibility checks passed. An upgrade dry run left the lock unchanged and
+the outdated query returned no entries. Both the project and verification
+group audits reported no known vulnerabilities or adverse project statuses.
+The Git source was checked separately against the published tag.
+[Python releases](https://www.python.org/doc/versions/) ·
+[uv release](https://github.com/astral-sh/uv/releases/tag/0.14.0) ·
+[Agent Skills reference validator](https://pypi.org/project/skills-ref/0.1.1/)
+
+Retained [Node 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1)
+with bundled npm 11.21.3. The macOS ARM64 archive matched the published
+[SHA-256](https://nodejs.org/dist/v26.15.1/SHASUMS256.txt). Node 27 is in alpha.
+The package declares no dependencies or package manager pin. The catalog
+check returned an empty list, both adapter tests passed and all 21 skills
+passed reference validation, name, prompt and link checks. Packaging with
+bundled npm and [npm 12.2.3](https://github.com/npm/cli/releases/tag/v12.2.3)
+produced the same 57 file paths in dry runs. The
+[npm 12 changes](https://github.com/npm/cli/releases/tag/v12.0.0) to JSON output
+and Git installation defaults matter for external automation. The publisher
+uses the Node distribution's bundled CLI for its package check.
+
 ## Check in with the source
 
 The November 8 backend migration rechecked starter main at

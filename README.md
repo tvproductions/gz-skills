@@ -263,7 +263,7 @@ bundle. Export a three-way update candidate with `--candidate`, review the
 proposed changes with `--review`, and apply using `--apply --fingerprint` with
 the fingerprint from the approved review. The GZ Lite guide covers
 prerequisites, legacy GZ Starter migration, and rollback.
-[GZ Lite update guide](https://github.com/tvproductions/gzlite/blob/v0.28.2/docs/updating.md#review-and-undo-an-update)
+[GZ Lite update guide](https://github.com/tvproductions/gzlite/blob/v0.31.1/docs/updating.md#review-and-undo-an-update)
 
 Standalone plugin subscribers update through their native project configuration.
 
@@ -322,11 +322,11 @@ become portable merely because several projects copied it.
 ## Validate
 
 Run these checks at the repository root. Publisher verification uses GZ Lite
-0.28.2 and Node 26 LTS, verified with Node 26.15.1. The fingerprint-based
+0.31.1 and Node 26 LTS, verified with Node 26.15.1. The fingerprint-based
 starter update runs in an adopting project against its adoption lock.
-[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.28.2) ·
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.31.1) ·
 [Node release](https://nodejs.org/en/blog/release/v26.15.1) ·
-[Publisher toolchain](docs/release-policy.md#december-20-2026-publisher-tool-maintenance)
+[Publisher toolchain](docs/release-policy.md#december-28-2026-publisher-tool-maintenance)
 
 ```text
 gzlite catalog check --root .
