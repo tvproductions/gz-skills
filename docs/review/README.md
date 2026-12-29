@@ -49,9 +49,11 @@ For each review, record:
 
 The [assurance review](assurance-roles-2026-12-29.md) found distinct uses for
 plan audit, intent audit, change review and quality gate on one export change.
-Keep all four selectable under the existing workflow owner. The next
-[lifecycle review](lifecycle-fit-2026-11-14.md#2-resolve-overlapping-development-disciplines-by-selecting-one-owner)
-covers debugging and test-first work alongside an active development workflow.
+Keep all four selectable under the existing workflow owner. The
+[debugging and test-first review](debugging-and-test-first-2026-12-29.md)
+traces how an active owner can reuse one failing assertion. Automatic
+test-first selection remains open. The [design interview draft review](design-interview-2026-12-29.md)
+is tracked separately in the [backlog](../roadmap.md#current-backlog).
 
 The `gzs-git-sync` 1.1.0 [qualification](gzs-git-sync-2026-12-13-qualification.md)
 extends the accepted 1.0.0 contract. The `gzs-update-dependencies` 0.5.1 native review

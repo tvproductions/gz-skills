@@ -1,6 +1,6 @@
 # Skill roadmap and backlog
 
-Reconciled: 2026-11-29. This is the repository's planning index; detailed
+Reconciled: 2026-12-29. This is the repository's planning index; detailed
 contracts and evidence remain in the linked records. The order below is the
 recommended next-work order, not approval to implement or publish a proposal.
 It introduces no issue graph or adopting-project lifecycle.
@@ -151,17 +151,20 @@ next minor scope is selected. Existing-consumer propagation remains separate.
 
 | Order | Work | Status and owner | Next action and completion evidence |
 | ---: | --- | --- | --- |
-| 1 | Individual stable contract reviews | In progress; gz-skills | The [ADR review](review/architectural-decisions-2026-12-23.md#december-28-approval-review) accepted the 0.2.0 contract in the tested cases. Keep natural-language test-first selection. [Codex trials](review/gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up) found an optional project rule. Recheck ordinary requests without that rule when host routing changes. [Review queue](review/README.md) |
-| 2 | Migrate Hatchling to uv_build | Delivered in v0.10.1; gz-skills | Backend and resource lookup migrated; package/CLI proof is in the [migration receipt](evidence/2026-11-08-uv-build-migration.md), and publication/tagged channel checks are in the [release receipt](evidence/2026-11-08-0.10.1-release.md). |
-| 3 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
-| 4 | Four attributed MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, adapt the four named skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
-| 5 | Opt-in repository baseline | Discussion proposal; ownership undecided | Decide source ownership, accept a baseline specification and run read-only pilots before implementing audit/apply or delivery workflows. See the [baseline handoff](proposals/repository-baseline-bootstrap.md). |
+| 1 | Design interview ([issue #4](https://github.com/tvproductions/gz-skills/issues/4)) | Draft at [`ab360c8`](https://github.com/tvproductions/gz-skills/tree/ab360c8c00d159c3f497922acc054f25c0a18698/skills/gzs-design-interview), awaiting maintainer decision | The [recorded interview replay](review/design-interview-2026-12-29.md) found a missing option to defer research. Compare the draft and published catalog on a live subject, capture the owner's corrections and confirmation cost, then record the maintainer's decisions on the six differences and proposed replacement. |
+| 2 | Debugging and test-first ownership | [Overlap reviewed](review/debugging-and-test-first-2026-12-29.md) | Keep one workflow owner. In the next combined trial, check that an accepted failure is reused once and the owner retains the final gate. |
+| 3 | Test-first selection for stable acceptance | Waiting for a host build or routing change | Rerun the [Codex cases](review/gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up) on the published catalog without the optional rule. Require zero announcements or reads for ordinary coverage, retain named and natural-language test-first entry and reuse the owner's accepted failure. |
+| 4 | First-use and heavy-profile integration | Candidate design; gz-skills with SP/SP-BP and adopter owners | Prove native discovery, direct/model-selected routing, hook-independent operation and task resumption on supported harnesses. Design and test any settings schema migration and publish a verified compatibility set. Selecting heavy alone is insufficient. |
+| 5 | Remaining MPAS adaptations | Proposed catalog additions; gz-skills | Pin upstream sources, verify attribution/licenses, resolve interview overlap under issue #4 and adapt the remaining skills, define refresh maintenance and test interactions. Follow the [ecosystem proposal](proposals/lightweight-sdd-ecosystem.md); do not require a fourth installed plugin. |
+| 6 | Opt-in repository baseline | Discussion proposal; ownership undecided | Decide source ownership, accept a baseline specification and run read-only pilots before implementing audit/apply or delivery workflows. See the [baseline handoff](proposals/repository-baseline-bootstrap.md). |
 
-Backlog reconciliation itself is complete in this documentation update: the
-review queue includes all twenty implemented skills, shipped additions are
-separate from proposals, and closed issue #1 is retained as resolution history.
-No other open GitHub issues or PRs were found in the preceding 2026-10-25 check;
-that observation is a dated snapshot, not a continuously synchronized view.
+The [published 0.17.1 catalog](evidence/2026-12-28-0.17.1-release.md) has
+21 skills. The [review queue](review/README.md) records individual acceptance
+in the tested scope for 20. Item 3 remains open for stable acceptance.
+The [assurance review](review/assurance-roles-2026-12-29.md) covered four
+roles under one workflow owner. The design interview remains outside the
+published count. The [packaging migration](evidence/2026-11-08-uv-build-migration.md)
+shipped in v0.10.1.
 
 ### Completed increment: qualify gzs-release
 
