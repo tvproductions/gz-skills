@@ -204,6 +204,14 @@ supply this discipline at its existing checkpoints; do not restart planning or
 create a second lifecycle. Completion requires actual approval/content evidence
 and implementation alignment, not a generated proposal.
 
+### Design interview
+
+Use `gzs-design-interview` when the owner asks to be interviewed about a design,
+or when the project requires an interview before a PRD or work package. With
+Superpowers installed, its own design conversation still owns a single feature.
+Completion is a record the owner has confirmed. Writing the document is separate
+work.
+
 ### Portability and idiomatic refactoring
 
 For portability work, select `gzs-cross-platform`. For a requested review of refactor candidates, select `gzs-idiomatic-pattern-detect`. Use `gzs-idiomatic-pattern-apply` once the project has selected and authorized a candidate. Each discipline consults the applicable language reference.

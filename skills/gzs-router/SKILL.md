@@ -3,7 +3,7 @@ name: gzs-router
 description: Use for the handoff and resume prompts, for choosing or continuing an engineering workflow with standalone GovZero skills or alongside Superpowers, or for explaining workflow selection and skill discovery.
 compatibility: Works wherever the installed GovZero skills are discoverable by name.
 metadata:
-  govzero-version: "0.9.1"
+  govzero-version: "0.10.0"
   govzero-portability: "portable"
   govzero-origin: "gz-skills"
 ---
@@ -123,6 +123,7 @@ remain with their owning setup/project workflow and evidence.
 | Review a bounded implementation change | `gzs-change-review` | Reports prioritized, evidenced defects without implementing fixes or owning approval. |
 | Review code for operating-system assumptions | `gzs-cross-platform` | Uses the shared portability checklist and applicable language reference. |
 | Assess dependency and supply-chain risk | `gzs-dependency-risk-audit` | Read-first portfolio evidence; does not update packages or own risk acceptance. |
+| Settle a design or PRD subject with its owner | `gzs-design-interview` | Asks one question at a time and keeps a record; approves nothing and writes no PRD, ADR or plan. |
 | Commit and publish a guarded save point | `gzs-git-sync` | Explicit-only; commits and pushes after repository gates pass. |
 | Analyze and improve hexagonal architecture boundaries | `gzs-hexagonal-architecture-audit` | Read-only design and implementation coaching; does not replace general plan, intent, or code review. |
 | Compare delivered behavior with its owning intent | `gzs-intent-audit` | Diagnoses and routes gaps; does not implement corrections unless separately requested. |

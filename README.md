@@ -40,7 +40,7 @@ handoff. The project's handoff and Git rules still apply.
 
 ## Skill catalog
 
-The catalog contains twenty-one workflows distilled primarily from `gzkit`, with
+The catalog contains twenty-two workflows distilled primarily from `gzkit`, with
 corroborating implementations from other `tvproductions` repositories:
 
 - `gzs-agent-context-diet`
@@ -48,6 +48,7 @@ corroborating implementations from other `tvproductions` repositories:
 - `gzs-change-review`
 - `gzs-cross-platform`
 - `gzs-dependency-risk-audit`
+- `gzs-design-interview`
 - `gzs-git-sync`
 - `gzs-hexagonal-architecture-audit`
 - `gzs-intent-audit`

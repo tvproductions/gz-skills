@@ -6,6 +6,13 @@ fleet updates.
 
 ## Unreleased
 
+- Bundle **0.18.0** adds one skill.
+- Added `gzs-design-interview` 0.1.0. It interviews the owner of a design one
+  question at a time and keeps a record. It is a lightweight extraction from
+  GZKit's `gz-rnd`, with ideas from Matt Pocock's `grilling` and `wayfinder`.
+- `gzs-router` 0.9.1 → 0.10.0 routes design interviews to the new skill.
+- No migration is required.
+
 ## 0.17.1 - 2026-12-28
 
 - Bundle **0.17.1** corrects two ways a project could acquire an unsupported

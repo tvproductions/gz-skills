@@ -296,3 +296,30 @@ independent authorized continuation and review alignment. Do not import GZKit
 runtime, ledger, resolver, drydock lifecycle or operator identity. See the owning
 [design](superpowers/specs/2026-11-15-architectural-decisions-design.md) for the
 source applicability and qualification boundaries.
+
+## `gzs-design-interview`
+
+- `tvproductions/gzkit` at
+  `c49fe4a0e4e6f99ba256bc51fe30601ee9d7b730`:
+  `.gzkit/skills/gz-rnd/SKILL.md` (0.10.0), its record template and
+  `docs/governance/rnd-discipline.md`
+- [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581)
+  at `558baad362af1352fb24c7998d758ba15ed8d581` (MIT, Copyright (c) 2026 Matt
+  Pocock): `skills/productivity/grilling/SKILL.md` and
+  `skills/engineering/wayfinder/SKILL.md`
+
+`gz-rnd` was itself designed from a study of Pocock's skills. Behavior retained
+from it: open the record first and write as you go, two kinds of entry, sources
+before decisions, the core of the subject first, one open question at a time
+with the recommendation underneath, a readable account at the end, and working
+out the open decisions again on resuming.
+
+Taken from Pocock: a fact is found before the question that needs it, the
+interview is not finished while a fact is unchecked, and matters too vague to
+ask are kept on their own list. The text is rewritten, not copied.
+
+Added from use: the interviewer says back each answer and waits for the owner to
+confirm it. Neither source has this step.
+
+GZKit keeps its disposition map, sign-off, hard stop, issue filing, insight
+command, ledger events and record locations.
