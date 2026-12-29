@@ -47,12 +47,11 @@ For each review, record:
    receiving owner and skip condition; show independent use and complementary
    use alongside Superpowers without duplicating the owning process.
 
-The [catalog lifecycle contribution review](lifecycle-fit-2026-11-14.md) maps all
-twenty skills and recommends the assurance cluster (plan audit, intent audit,
-change review and quality gate) as the next bounded composition review. These
-disciplines answer different questions inside a lifecycle; they are not four
-mandatory new stages. The queue above retains individual review history rather
-than treating the role map as batch acceptance.
+The [assurance review](assurance-roles-2026-12-29.md) found distinct uses for
+plan audit, intent audit, change review and quality gate on one export change.
+Keep all four selectable under the existing workflow owner. The next
+[lifecycle review](lifecycle-fit-2026-11-14.md#2-resolve-overlapping-development-disciplines-by-selecting-one-owner)
+covers debugging and test-first work alongside an active development workflow.
 
 The `gzs-git-sync` 1.1.0 [qualification](gzs-git-sync-2026-12-13-qualification.md)
 extends the accepted 1.0.0 contract. The `gzs-update-dependencies` 0.5.1 native review
