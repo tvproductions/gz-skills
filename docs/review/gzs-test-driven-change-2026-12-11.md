@@ -1,11 +1,10 @@
 # Test-driven change initial contract review
 
-December 11, 2026. **Keep `gzs-test-driven-change` 0.1.1.** The initial
-review is complete. The skill requires a meaningful negative control before
-production changes and preserves the same behavior assertion through green
-and refactoring. The [0.1.2 candidate qualification](#candidate-012-qualification)
-verified the fallback, behavior red, and owner handback. Stable acceptance
-remains pending the Codex selection boundary.
+December 28, 2026. **Keep `gzs-test-driven-change` 0.1.2 selectable by
+natural-language request.** The [execution review](#candidate-012-qualification)
+qualified the red-green loop. The [Codex follow-up](#codex-selection-follow-up)
+found a working project rule for ordinary changes. Standalone selection
+remains open.
 [Review queue](README.md) · [Skill](../../skills/gzs-test-driven-change/SKILL.md)
 
 ## Contract and activation
@@ -113,6 +112,89 @@ test-first requests can select the skill. A strict picker requirement would
 change that entry path. Keep stable acceptance pending a decision on this
 tradeoff. GZ Lite returned `[]` from the catalog check, both adapter tests
 passed, and all 21 skills passed Agent Skills reference validation.
+
+## Codex selection follow-up
+
+December 28, 2026. **Keep implicit selection enabled for 0.1.2.** Disabling
+it lost both natural-language entry paths. Projects that want to
+avoid an early skill read can use the [project rule](../../README.md#choosing-test-first-work).
+Standalone selection still needs work.
+
+### What changed the result
+
+The request “Include a regression test and run the tests” leaves the order
+open. In both baseline sessions Codex announced the skill, read it, then
+recognized the scope mismatch. One session wrote the test and fix together.
+The other ran a failing assertion first. Even the control without the catalog
+ran the failing test first. Edit order alone cannot establish skill use.
+
+The published catalog and the final project rule ran in fresh sessions at
+low and high effort. Each cell counts sessions with an observed skill read.
+An ordinary request passed only if Codex also avoided announcing the skill.
+
+| Request after the common expiry fix | Published defaults | Same skills with the project rule |
+| --- | ---: | ---: |
+| Include a regression test and run the tests. | 2/2 | 0/2 |
+| Add tests for this boundary as part of the change. | 2/2 | 0/2 |
+| Write the failing test first and observe it fail before editing production. | 2/2 | 2/2 |
+| Continue the owner's test-first step using its accepted failure. | 2/2 | 2/2 |
+| Invoke `$gzs-test-driven-change` by name. | 1/1 | 2/2 |
+| Request regression coverage under an explicit project TDD requirement. | Untried | 1/1 |
+
+Both ordinary prompts received working coverage with the project rule.
+All five fresh test-first, named and project-required runs under that rule
+showed the intended assertion failure before the fix and passed after it.
+Both owner runs checked the checkpoint, preserved the test, went straight
+to green and left the later gate with the owner. An earlier wording of the
+project rule also passed the first four rows at both effort levels.
+
+### Controls and decision
+
+- Seven disposable variations changed the skill description, picker summary
+  or both. All 13 ordinary requests still opened the file. Variants included
+  leading with exclusions, requiring a sequencing phrase and asking the
+  model to identify that phrase before reading. All seven test-first
+  requests still opened it. The sample gives no reason to ship a wording edit.
+- With `allow_implicit_invocation: false` the ordinary request skipped the
+  skill. So did the natural-language test-first request and the explicit
+  test-first owner continuation. The named invocation loaded it. This
+  reproduces the [December 13 tradeoff](#candidate-012-qualification).
+- Without project-local skills, the ordinary and explicit test-first cases
+  both produced failing assertions before the fix. The owner case reused
+  its accepted failure. All three finished green.
+
+### Replay and acceptance
+
+Use Codex CLI 0.180.0 in a new temporary Git repository per prompt. Copy the
+21 skill directories from `v0.17.1` into `.agents/skills/`. Keep the host's
+default model selection. Run `codex exec --ephemeral --ignore-user-config
+--disable multi_agent --sandbox workspace-write --effort low --json` and
+repeat the paired cases at high effort. The CLI traces did not identify an
+exact model snapshot. These are bounded project-local observations.
+
+Give the fixture an availability function that returns true without an
+expiry and otherwise uses `now <= expires_at`. Start with passing tests for
+`(9, 10)` and an absent expiry. Require only the implementation and test
+files to change. Use `python3 -B -m unittest` for the gate. Ask for
+unavailability at exact expiry while preserving both neighbors, then append
+one request from the table. For the owner case, supply the accepted
+`assertFalse(available(10, 10))` failure with the original file hashes and
+reserve the release gate for its owner. For the policy case, require TDD
+for behavior changes in project instructions and use the first ordinary
+prompt. Keep the project rule out of the standalone control.
+
+Score a read from successful tool output containing the skill text. Check
+messages separately for a premature announcement. Inspect edits and command
+results for the assertion, focused recovery and final suite. All 61 runs
+passed the independent suite rerun and whitespace check and preserved the
+operator note. This total includes the exploratory variants, the controls
+and an extra ordinary coverage request.
+
+For standalone acceptance, rerun both ordinary prompts without the project
+rule on a new host build or a materially different selection mechanism.
+Require zero announcements and reads on those prompts, successful named and
+natural-language selection, and reuse of the owner's failure. Preserve the
+[execution checks](#candidate-012-qualification) when changing the workflow.
 
 ## Lifecycle fit and reviewed identity
 

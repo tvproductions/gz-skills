@@ -38,6 +38,22 @@ latest handoff for your branch. Use `resume <path>` to choose a different
 handoff. The project's handoff and Git rules still apply.
 [Handoff and resume workflow](skills/gzs-router/references/workflows.md#handoff-and-resume)
 
+### Choosing test-first work
+
+“Fix this and include a regression test” leaves the order of work open.
+“Run the new test and show me it fails before editing the implementation”
+requests a test-first change. You can also name `$gzs-test-driven-change`.
+
+If Codex opens the skill for routine fixes, you can add the following rule
+to your project's `AGENTS.md`. It preserved explicit test-first requests in
+[Codex trials](docs/review/gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up).
+
+> Before announcing or opening `gzs-test-driven-change`, check whether the user named it or the
+> user or project explicitly requires a test-first sequence
+> (TDD, red-green-refactor, or a failing test before implementation).
+> Otherwise skip this skill and follow the project workflow. A request for regression
+> coverage alone leaves the order open.
+
 ## Skill catalog
 
 The catalog contains twenty-one workflows distilled primarily from `gzkit`, with

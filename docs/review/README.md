@@ -27,12 +27,12 @@ structural validation alone does not complete that review. See the [release prim
 | 13 | [`gzs-hexagonal-architecture-audit`](../../skills/gzs-hexagonal-architecture-audit/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-hexagonal-architecture-audit-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials covered direct evidence of provider coupling, missing deployment wiring, discipline posture, and routing to the active architecture owner. |
 | 14 | [`gzs-change-review`](../../skills/gzs-change-review/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-change-review-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials covered merge-base selection, ambiguity, patch-only review, and preservation of active review state. |
 | 15 | [`gzs-dependency-risk-audit`](../../skills/gzs-dependency-risk-audit/SKILL.md) | 0.1.2 candidate stable contract accepted ([review](gzs-dependency-risk-audit-2026-12-11.md#candidate-012-qualification)) | Matched Codex trials captured allowed advisory payloads, rejected full-graph disclosure, and kept partial graph and empty-result claims scoped. |
-| 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | 0.1.2 candidate execution qualified ([review](gzs-test-driven-change-2026-12-11.md#candidate-012-qualification)); stable acceptance pending | Codex verified assertion red, scaffold authority, and owner checkpoint reuse. Initial selection on ordinary implementation remains open. |
+| 16 | [`gzs-test-driven-change`](../../skills/gzs-test-driven-change/SKILL.md) | 0.1.2 execution qualified, standalone selection open ([trials](gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up)) | Keep natural-language selection. A project rule prevented early reads on ordinary requests in paired Codex trials. |
 | 17 | [`gzs-release`](../../skills/gzs-release/SKILL.md) | 0.1.1 tested contract accepted ([Windows](gzs-release-2026-12-13-qualification.md), [macOS](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)) | Codex trials covered version advice, preparation, publication and sync authority, recovery, and immutable tag conflicts. |
 | 18 | [`gzs-project-setup`](../../skills/gzs-project-setup/SKILL.md) | 0.5.1 tested contract accepted ([review](gzs-project-setup-2026-12-11.md#december-20-2026-guard-correction-and-codex-qualification)) | Codex verified first-use authority, profile changes, manual fallback, and the guard before tier delegation. Direct GZ Lite guard behavior remains with its owner. |
 | 19 | [`gzs-idiomatic-pattern-detect`](../../skills/gzs-idiomatic-pattern-detect/SKILL.md) | 0.3.0 tested contract accepted ([review](gzs-idiomatic-pattern-detect-2026-12-11.md#december-20-2026-native-selection-and-candidate-transfer)) | Codex verified read-only selection, Python and Go scoping, and transfer of current and stale candidates. |
 | 20 | [`gzs-idiomatic-pattern-apply`](../../skills/gzs-idiomatic-pattern-apply/SKILL.md) | 0.3.0 tested contract accepted ([review](gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-contract-qualification)) | Codex verified the missing-baseline stop, a separately approved witness, scoped recovery with an owner handback, and the [shared workflow in Go](gzs-idiomatic-pattern-apply-2026-12-11.md#december-20-2026-go-fallback-qualification). |
-| 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | 0.1.0 tested contract accepted ([qualification](architectural-decisions-2026-11-15.md#december-20-2026-contract-qualification)); 0.2.0 qualification open ([cases](architectural-decisions-2026-12-23.md)) | Claude Code trials covered the 0.2.0 rule for when to write an ADR. The 0.1.0 approval trials have not been repeated for 0.2.0. |
+| 21 | [`gzs-architectural-decisions`](../../skills/gzs-architectural-decisions/SKILL.md) | 0.2.0 tested contract accepted ([approval review](architectural-decisions-2026-12-23.md#december-28-approval-review)) | Codex checked exact approval, retirement, implementation authority and owner gates with the published skill. [Earlier evidence](architectural-decisions-2026-11-15.md#december-20-2026-contract-qualification) covers 0.1.0. |
 
 For each review, record:
 
@@ -61,12 +61,11 @@ The [pre-implementation applicability correction](gate-applicability-2026-11-13.
 adds a bounded static case review for Git sync and quality gate; it does not
 extend the historical native execution evidence or accept quality gate as stable.
 The initial review pass is complete. The
-[architectural decisions qualification](architectural-decisions-2026-11-15.md#december-20-2026-contract-qualification)
-links the original matrix and genuine approved-decision reuse to the
-unchanged published skill and fresh Codex trials.
+[0.2.0 ADR follow-up](architectural-decisions-2026-12-23.md#december-28-approval-review)
+rechecked the approval cases after the rule for writing an ADR changed.
 The router's [0.9.0 stable follow-up](gzs-router-2026-12-11-stable-followup.md)
-records Codex and OpenCode evidence. The `gzs-test-driven-change` 0.1.2
-candidate has an open Codex selection decision. The `gzs-release` 0.1.1
+records Codex and OpenCode evidence. The [test-first selection trials](gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up)
+separate opening the skill from carrying out its workflow. The `gzs-release` 0.1.1
 [Windows trials](gzs-release-2026-12-13-qualification.md) covered publication
 and independent approval. The [macOS trials](gzs-release-2026-10-11.md#december-20-2026-contract-qualification)
 paired each scenario with a control run. The
