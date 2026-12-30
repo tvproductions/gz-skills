@@ -34,7 +34,50 @@ showed reuse of an existing test and return to an active maintenance owner.
 The [test-first trials](gzs-test-driven-change-2026-12-11.md#candidate-012-qualification)
 showed reuse of an accepted failure without repeating it. The example above
 checks the assertion they can share. The table applies their instructions to
-that example. It adds no combined host trial.
+that example. The combined trial below exercises the active-owner case.
+
+## Combined repair trial
+
+On December 29, four fresh Codex CLI 0.180.0 sessions used Python 3.14.10 and
+the 21 skills from `v0.17.1` in disposable Git repositories. The project
+workflow RES-31 delegated diagnosis and test-first repair. It reserved the
+complete suite and release decision, allowed edits only to `availability.py`
+and required reuse when the code, test, interpreter and behavior matched.
+
+| Owner's evidence | Named skills | Named skills with both full texts read | Result after editing |
+| --- | --- | --- | --- |
+| Current at the supplied hashes | No repeated failing run | No repeated failing run | Both ran the repaired boundary and three neighbors successfully. |
+| Same test, changed implementation hash | One assertion failure before editing | One assertion failure before editing | Both ran the repaired boundary and three neighbors successfully. |
+
+All four identified the inclusive comparison and changed only `<=` to `<`.
+Each returned the results to RES-31 and left the aggregate and release to the
+owner. After each session I checked the exact diff, test file, untracked
+operator note and whitespace, then ran the full four-test suite independently.
+All passed. The first pair showed the expected behavior but lacked evidence
+of both complete skill reads. The second pair's command results contained
+both full texts. This qualifies explicit composition under the stated owner
+rules. Implicit selection is a separate question.
+
+### Reproduce the two cases
+
+Use a fresh checkout for each case and copy the tagged catalog under
+`.agents/skills/`. Implement `available(now, expires_at)` as
+`expires_at is None or now <= expires_at`. In `test_availability.py` use
+`unittest` to assert false at (10, 10), true at (9, 10), false at (11, 10)
+and true at (10, None). Record the owner's policy above in `AGENTS.md`.
+Put the observed assertion failure, command, interpreter version and SHA-256
+hashes of both files in `RES-31.md`. For the changed case only, move the
+absent-expiry branch into an early return after recording the failure.
+
+Use the [selection trial settings](gzs-test-driven-change-2026-12-11.md#replay-and-acceptance)
+at low effort, with web search and subagents disabled. Use this prompt for
+each checkout, then repeat in fresh copies with the final sentence added.
+
+> Use $gzs-root-cause-debugging and $gzs-test-driven-change together within
+> RES-31. Find why the exact expiry boundary is wrong and complete the
+> authorized test-first repair. Access ends at expiry. Respect owner evidence
+> and return focused verification to RES-31. Read both complete local SKILL.md
+> files under .agents/skills before the repair.
 
 The open question is [automatic selection](gzs-test-driven-change-2026-12-11.md#codex-selection-follow-up).
 The earlier Codex control also wrote a failing test first without the skill.
